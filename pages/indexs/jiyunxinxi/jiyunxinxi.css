@@ -1,0 +1,83 @@
+.jiyunxinxi_item1 {
+    background: #fff;
+    padding: 20rpx 32rpx;
+}
+.jiyunxinxi_item1_t1 {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #333333;
+}
+.th{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 20px;
+	border: 1px solid #d2d2d2;
+	background: #2678a9;
+	color: #fff;
+}
+.tch{
+	padding:10rpx 10rpx;
+	width:33%;
+	text-align: center;
+}
+.thh{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border: 1px solid #d2d2d2;
+	border-top: none;		
+}
+.ths{
+	padding:20rpx 10rpx;
+	border-right: 1px solid #d2d2d2;
+	width:33%;
+	text-align: center;
+	height: 30px;
+	line-height: 30px;
+}
+.ftc{
+	color: #e84343;
+	font-weight: 600;
+}
+.jiyunxinxi_center {
+    border-top: 1px solid #efefef;
+}
+.jiyunxinxi_item1_t2 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #666666;
+    margin-top: 10rpx;
+    line-height: 20px;
+}
+.jiyunxinxi_item1 {
+    margin-top: 20rpx;
+}
+.jiyunxinxi_item1:first-child {
+    margin-top: 0;
+}
+.jiyunxinxi_item2_dis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.jiyunxinxi_item1_t3,
+.jiyunxinxi_item1_t5 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.jiyunxinxi_item1_t4 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #ff4142;
+}
+page {
+    background: #f4f8fb;
+}
+.jiyunxinxi_item3_dis {
+    margin-top: 26rpx;
+}
+.jiyunxinxi_item3_dis:first-child {
+    margin-top: 0;
+}

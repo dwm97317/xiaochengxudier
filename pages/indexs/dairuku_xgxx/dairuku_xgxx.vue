@@ -1,0 +1,386 @@
+<template>
+	<view class="indexs">
+		<view class="header header_lan" :style="'padding-top: ' + navH + 'px;'">
+			<view class="header_height" :style="'height:' + gaodu + 'px;line-height:' + gaodu + 'px;top:' + gaodutops + 'px;'">
+				<view class="index_h_cont3">
+					<view class="index_wenben_img" @tap="jumpzuo"><image :src="imgUrl + '/dzx_img22.png'" mode="widthFix"></image></view>
+					<view class="index_wenben baise">{{ $t('page_dairuku_xgxx.modify_information') }}</view>
+				</view>
+			</view>
+			<view class="coloe_title">s</view>
+		</view>
+		<view class="index_center" :style="'padding-top:' + (navH + 50) + 'px;padding-bottom: 120rpx;'">
+			<view class="dairuku_xgxx">
+				<view class="dairuku_xgxx_item1">
+					<view class="dairuku_xgxx_item1_title">{{ $t('page_dairuku_xgxx.package_information') }}</view>
+					<view class="dairuku_xgxx_item1_list">
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img26.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.courier_name') }}</text>
+							</view>
+							<picker @change="bindKuaidiChange" :value="index" :range="kuaidirray">
+								<view class="dairuku_top_r">
+									<text>{{ indexkd == null ? arrlist.express_name : kuaidirray[indexkd] }}</text>
+									<image :src="imgUrl + '/dzx_img25.png'"></image>
+								</view>
+							</picker>
+						</view>
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img27.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.parcel_no') }}</text>
+							</view>
+							<view class="dairuku_top_r"><input type="text" :value="baoguodanhao" @input="baoguodanhaoFun" /></view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont" @tap="guojiatz">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img23.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.sending_country') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ guojiaid == '' ? arrlist.country.title : guojianame }}</text>
+								<image :src="imgUrl + '/dzx_img25.png'"></image>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img24.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.consolidation_warehouse') }}</text>
+							</view>
+							<picker @change="bindPickerChange" :value="index" :range="cangkuarray">
+								<view class="dairuku_top_r">
+									<text>{{ index == null ? arrlist.storage.shop_name : cangkuarray[index] }}</text>
+									<image :src="imgUrl + '/dzx_img25.png'"></image>
+								</view>
+							</picker>
+						</view>
+					</view>
+				</view>
+
+				<view class="dairuku_xgxx_item1">
+					<view class="dairuku_xgxx_item1_title">{{ $t('page_dairuku_xgxx.goods_info') }}</view>
+					<view class="dairuku_xgxx_item1_list">
+						<view class="dairuku_xgxx_item1_cont" @tap="shangpinpinlei">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img28.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.commodity_category') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ shangpinids == '' ? arrlist.shop : shangpinnames }}</text>
+								<image :src="imgUrl + '/dzx_img25.png'"></image>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img29.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.commodity_value') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ price_mode.unit }}</text>
+								<input type="text" style="width: 35%" placeholder="0.00" :value="shangpinjiazhi" @focus="onInput" @input="shangpinjiazhiFun" />
+							</view>
+						</view>
+						<view class="baoguo_item2_cont2">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img30.png'"></image>
+								<text>{{ $t('page_dairuku_xgxx.commodity_remarks') }}</text>
+							</view>
+							<view class="baoguo_item2_cont_txt"><textarea @input="shangpinbeizhuFun" :value="shangpinbeizhu" name="" id="" cols="30" rows="10"></textarea></view>
+						</view>
+					</view>
+				</view>
+				<view class="baoguo_btns">
+					<view class="baoguo_btns_posi">
+						<view class="baoguo_btn" @tap="tijiao">{{ $t('page_dairuku_xgxx.edit_package') }}</view>
+					</view>
+				</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+// pages/shouye/shouye_zkc/shouye_zkc.js
+const app = getApp();
+
+let request = require('../../../utils/require');
+
+export default {
+	data() {
+		return {
+			navH: app.globalData.navHeight,
+			gaodu: app.globalData.height,
+			gaodutops: app.globalData.top,
+			imgUrl: app.globalData.imgUrl,
+			guojiaid: '',
+			guojianame: '选择国家',
+			cangkuarray: [],
+			index: null,
+			kuaidirray: [],
+			indexkd: null,
+			shangpinids: '',
+			shangpinnames: '请选择商品品类',
+			baoguodanhao: '',
+			price_mode: uni.getStorageSync('price_mode'),
+			//包裹单号
+			shangpinjiazhi: '',
+
+			//商品价值
+			shangpinbeizhu: '',
+
+			//商品备注
+			//详情
+			arrlist: {
+				express_name: '',
+
+				country: {
+					title: ''
+				},
+
+				storage: {
+					shop_name: ''
+				},
+
+				shop: ''
+			},
+
+			optionsid: '',
+			kuaidilist: '',
+			cangkuarr: ''
+		};
+	},
+	/**
+	 * 生命周期函数--监听页面加载
+	 */ onLoad(options) {
+		var that = this;
+		that.optionsid = options.id
+		that.dairuku_xq();
+	},
+	onShow() {
+		var that = this;
+		that.cangkulist();
+		that.kuaidilistFun(); //返回国家id
+
+		let pages = getCurrentPages();
+		let currPage = pages[pages.length - 1];
+
+		if (currPage.guojiaid) {
+			this.guojiaid = currPage.guojiaid
+			this.guojianame = currPage.guojianame
+		}
+
+		if (currPage.ids) {
+			this.shangpinids = currPage.ids
+			this.shangpinnames = currPage.names
+		}
+	},
+	/**
+	 * 生命周期函数--监听页面初次渲染完成
+	 */
+	onReady: function() {},
+	/**
+	 * 生命周期函数--监听页面隐藏
+	 */
+	onHide: function() {},
+	/**
+	 * 生命周期函数--监听页面卸载
+	 */
+	onUnload: function() {},
+	/**
+	 * 页面相关事件处理函数--监听用户下拉动作
+	 */
+	onPullDownRefresh: function() {},
+	/**
+	 * 页面上拉触底事件的处理函数
+	 */
+	onReachBottom: function() {},
+	/**
+	 * 用户点击右上角分享
+	 */
+	onShareAppMessage: function() {},
+	methods: {
+		onInput(e) {
+			if (this.shangpinjiazhi == '0.00') {
+				console.log(333);
+				this.shangpinjiazhi= ' '
+			}
+		},
+
+		dairuku_xq() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token'),
+				id: that.optionsid,
+				method: 'edit'
+			};
+			request.post(`index.php?s=/api/package/details&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.arrlist= res.data.data
+					that.shangpinjiazhi= res.data.data.price
+					that.shangpinbeizhu= res.data.data.remark
+					that.baoguodanhao= res.data.data.express_num
+					console.log(res, 're??');
+				}
+			});
+		},
+
+		//提交预报
+		tijiao() {
+			var that = this;
+			var guojiaid = '';
+			var kuaidiid = '';
+			var cangkuid = '';
+			var shangpin = '';
+
+			if (that.guojiaid == '') {
+				guojiaid = that.arrlist.country.id;
+			} else {
+				guojiaid = that.guojiaid;
+			}
+
+			if (that.indexkd == null) {
+				kuaidiid = that.arrlist.express_id;
+			} else {
+				kuaidiid = that.kuaidilist[that.indexkd].express_id;
+			}
+
+			if (that.index == null) {
+				cangkuid = that.arrlist.storage.shop_id;
+			} else {
+				cangkuid = that.cangkuarr[that.index].shop_id;
+			}
+
+			if (that.shangpinids == '') {
+				shangpin = that.arrlist.shop_ids;
+			} else {
+				shangpin = that.shangpinids;
+			}
+			console.log(that.baoguodanhao, 77777);
+			var data = {
+				country_id: guojiaid,
+				//国家id
+				express_id: kuaidiid,
+				//快递id
+				storage_id: cangkuid,
+				//仓库id
+				express_sn: that.baoguodanhao,
+				//包裹单号
+				class_ids: shangpin,
+				//物品品类
+				price: that.shangpinjiazhi,
+				//物品价值
+				remark: that.shangpinbeizhu,
+				//商品备注
+				token: uni.getStorageSync('token'),
+				//token用户登录凭证
+				id: that.optionsid //id
+			};
+			request.post(`index.php?s=/api/package/packageUpdate&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					uni.showToast({
+						title: res.data.data
+					});
+					setTimeout(() => {
+						uni.navigateBack({
+							delta: 0
+						});
+					}, 1000);
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+			});
+		},
+
+		//商品备注
+		shangpinbeizhuFun(e) {
+			this.shangpinbeizhu= e.detail.value
+		},
+
+		//商品价值
+		shangpinjiazhiFun(e) {
+			this.shangpinjiazhi= e.detail.value
+		},
+
+		//包裹单号
+		baoguodanhaoFun(e) {
+			this.baoguodanhao= e.detail.value
+		},
+
+		//商品品类
+		shangpinpinlei() {
+			uni.navigateTo({
+				url: '/pages/indexs/shangpinpinlei/shangpinpinlei'
+			});
+		},
+
+		//选择国家
+		guojiatz() {
+			uni.navigateTo({
+				url: '/pages/indexs/baoguoyg_guojia/baoguoyg_guojia'
+			});
+		},
+
+		//快递列表
+		kuaidilistFun() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.get(`index.php?s=/api/package/express&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					var arrlist = [];
+
+					for (var i = 0; i < res.data.data.length; i++) {
+						arrlist.push(res.data.data[i].express_name);
+					}
+
+					this.kuaidirray= arrlist
+					this.kuaidilist= res.data.data
+				}
+			});
+		},
+
+		//仓库列表
+		cangkulist() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.get(`index.php?s=/api/package/storage&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					var arrlist = [];
+
+					for (var i = 0; i < res.data.data.length; i++) {
+						arrlist.push(res.data.data[i].shop_name);
+					}
+					this.cangkuarray= arrlist
+					this.cangkuarr= res.data.data
+				}
+			});
+		},
+
+		//选择快递
+		bindKuaidiChange: function(e) {
+			console.log('picker发送选择改变，携带值为', e.detail.value);
+			this.indexkd= e.detail.value
+		},
+
+		//选择仓库
+		bindPickerChange: function(e) {
+			console.log('picker发送选择改变，携带值为', e.detail.value);
+			this.index= e.detail.value
+		},
+
+		jumpzuo() {
+			uni.navigateBack();
+		}
+	}
+};
+</script>
+<style>
+@import './dairuku_xgxx.css';
+</style>

@@ -1,0 +1,88 @@
+.my_yue_center {
+    padding: 20rpx 32rpx;
+}
+.my_yue_item1 {
+    position: relative;
+    width: 100%;
+    font-size: 0;
+}
+.my_yue_item1 image {
+    width: 100%;
+    height: 278rpx;
+}
+.my_yue_item1_txt {
+    position: absolute;
+    top: 44rpx;
+    width: 100%;
+}
+.my_yue_item1_t1 {
+    font-size: 28rpx;
+    margin-left: 30rpx;
+    font-weight: 400;
+    color: #66431d;
+}
+.my_yue_item1_dis {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}
+.my_yue_item1_t2 {
+    font-size: 60rpx;
+    font-weight: 800;
+    color: #66431d;
+    margin-left: 30rpx;
+    line-height: 86rpx;
+}
+.my_yue_item1_t3 {
+    font-size: 32rpx;
+    padding: 14rpx 48rpx;
+    background: linear-gradient(90deg, #653e1c 0%, #976735 100%);
+    border-radius: 50rpx;
+    margin-right: 24rpx;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 22px;
+}
+.my_yue_item2_list {
+    padding-top: 18rpx;
+}
+.my_yue_item2_cont {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 34rpx 0;
+    border-bottom: 1px solid #efefef;
+}
+.my_yue_item2_cont:last-child {
+    border-bottom: none;
+}
+.my_yue_item2_l {
+    display: flex;
+    align-items: center;
+}
+.my_yue_item2_l image {
+    width: 40rpx;
+    height: 40rpx;
+}
+.my_yue_item2_l text {
+    font-size: 28rpx;
+    margin-left: 26rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.my_yue_item2_r {
+    font-size: 0;
+    display: flex;
+    align-items: center;
+}
+.my_yue_item2_r image {
+    width: 16rpx;
+    height: 26rpx;
+}
+.my_yue_item2_r text {
+    font-size: 28rpx;
+    margin-right: 18rpx;
+    font-weight: 400;
+    color: #666666;
+}

@@ -1,0 +1,87 @@
+.baoguo_renling_top {
+    padding: 24rpx 42rpx;
+}
+.baoguo_renling_inputs {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    width: 100%;
+    padding: 10rpx 0;
+    border-radius: 50rpx;
+}
+.baoguo_renling_inputs image {
+    width: 32rpx;
+    height: 32rpx;
+    padding-left: 34rpx;
+}
+.baoguo_renling_inputs input {
+    font-size: 28rpx;
+    width: 90%;
+    margin-left: 20rpx;
+    font-weight: 400;
+    color: #999999;
+}
+.baoguo_renling_bottom {
+    background: #f7fafc;
+    border-radius: 28rpx 28rpx 0px 0px;
+}
+.baoguo_renling_cont {
+    background: #fff;
+    margin-top: 20rpx;
+    padding: 36rpx 32rpx;
+    /* display: flex; */
+/*    align-items: center;
+    justify-content: space-between; */
+}
+.baoguo_renling_l {
+    display: flex;
+    align-items: flex-start;
+}
+.baoguo_renling_l image {
+    width: 46rpx;
+    height: 46rpx;
+    margin-right: 16rpx;
+}
+.baoguo_renling_t1 {
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-bottom: 16rpx;
+    color: #333333;
+}
+.baoguo_renling_t2 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #999999;
+}
+.baoguo_renling_t2 text {
+    font-size: 28rpx;
+    margin-left: 4rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.baoguo_renling_r {
+    font-size: 28rpx;
+    padding: 14rpx 44rpx;
+    background: linear-gradient(180deg, #3b7bff 0%, #1360ff 100%);
+    border-radius: 50rpx;
+    font-weight: 400;
+    color: #ffffff;
+}
+.baoguo_renling_cont:first-child {
+    border-radius: 28rpx 28rpx 0px 0px;
+}
+.baoguo_renling_cont_top{
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.baoguo_renling_2 image{
+	width: 100%;
+	height:50px;
+}
+.imagelink{
+	display: inline-block;
+	width: 30%;
+}
+.baoguo_renling_2{display:flex;padding: 10px 35px;}

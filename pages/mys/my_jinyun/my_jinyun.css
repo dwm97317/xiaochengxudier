@@ -1,0 +1,48 @@
+.my_jinyun_cont {
+    display: flex;
+    align-items: center;
+    padding: 36rpx 0;
+    border-bottom: 1px solid #efefef;
+}
+.my_jinyun_list {
+    padding: 0 32rpx;
+	margin-top: 10px;
+}
+.my_jinyun_cont:last-child {
+    border-bottom: none;
+}
+.my_jinyun_cont image {
+    width: 44rpx;
+    height: 44rpx;
+}
+.my_jinyun_cont text {
+    font-size: 32rpx;
+    margin-left: 26rpx;
+    font-weight: 400;
+    color: #333333;
+    line-height: 46rpx;
+}
+.my_jinyun_cont_new{
+	background: white;
+	border-radius: 5px;
+	margin-bottom: 10px;
+	height: 150px !important;
+	overflow: hidden;
+	position: relative;
+}
+
+.my_jinyun_cont_new image {
+    width: 100% !important;
+	padding-right: 10px;
+}
+
+.my_jinyun_cont_new text{
+	font-weight: 600;
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    /* left: 10px; */
+    padding: 5px 10px;
+    background: #3462bf94;
+    color: #fff;
+}

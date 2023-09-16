@@ -1,0 +1,157 @@
+page {
+    background: #f4f8fb;
+}
+.shenqingdb_item1 {
+    background: #e1edff;
+    padding: 20rpx 38rpx;
+}
+.shenqingdb_item1_txt {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.shenqingdb_item1_txt image {
+    width: 30rpx;
+    height: 30rpx;
+}
+.shenqingdb_item1_txt text {
+    font-size: 24rpx;
+    margin-left: 14rpx;
+    font-weight: 400;
+    color: #006efe;
+}
+
+.shenqingdb_item2_t {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 0;
+    justify-content: space-between;
+    width: 100%;
+}
+.shenqingdb_item2_t_l {
+    display: flex;
+    align-items: center;
+}
+.shenqingdb_item2_t_limg {
+    font-size: 0;
+    margin-right: 30rpx;
+}
+.shenqingdb_item2_t_limg image {
+    width: 42rpx;
+    height: 42rpx;
+}
+.shenqingdb_item2_t_txt {
+    display: flex;
+    align-items: center;
+}
+.shenqingdb_item2_t_txt image {
+    width: 46rpx;
+    height: 46rpx;
+}
+.shenqingdb_item2_t_txt text {
+    font-size: 28rpx;
+    margin-left: 16rpx;
+    font-weight: 600;
+    color: #333333;
+}
+.shenqingdb_item2_t_r {
+    display: flex;
+    align-items: center;
+}
+.shenqingdb_item2_t_r image {
+    width: 16rpx;
+    height: 26rpx;
+}
+.shenqingdb_item2_t_r text {
+    font-size: 24rpx;
+    margin-right: 10rpx;
+    font-weight: 400;
+    color: #666666;
+}
+.shenqingdb_item2_cont {
+    padding: 0 32rpx;
+    margin-top: 20rpx;
+    background: #fff;
+}
+.shenqingdb_item2_c {
+    padding: 30rpx 0;
+    border-top: 1px solid #efefef;
+    border-bottom: 1px solid #efefef;
+}
+.shenqingdb_item2_b {
+    padding: 14rpx 0 20rpx;
+}
+.shenqingdb_item2_bcont {
+    display: flex;
+    align-items: center;
+    margin-top: 20rpx;
+}
+.shenqingdb_item2_bcont:first-child {
+    margin-top: 0;
+}
+.shenqingdb_item2_b1 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #999999;
+}
+.shenqingdb_item2_b2 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #333333;
+}
+
+.shenqingdb_item3 {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #fff;
+}
+.shenqingdb_item3_dis {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 32rpx;
+}
+.shenqingdb_item3_txt {
+    display: flex;
+    align-items: center;
+}
+.shenqingdb_item3_txt image {
+    width: 42rpx;
+    height: 42rpx;
+}
+.shenqingdb_item3_txt text {
+    font-size: 28rpx;
+    margin-left: 16rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.shenqingdb_item3_btns {
+    font-size: 32rpx;
+    padding: 20rpx 74rpx;
+    background: linear-gradient(180deg, #3b7aff 0%, #1462ff 100%);
+    border-radius: 50rpx;
+    font-weight: 400;
+    color: #ffffff;
+}
+.shenqingdb_center2 {
+    padding-top: 218rpx;
+    width: 100%;
+}
+.shenqingdb_center2_txt image {
+    widows: 594rpx;
+    height: 234rpx;
+}
+.shenqingdb_center2_txt text {
+    font-size: 28rpx;
+    margin-top: 28rpx;
+    font-weight: 400;
+    color: #666666;
+}
+.shenqingdb_center2_txt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

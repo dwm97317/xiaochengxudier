@@ -1,0 +1,112 @@
+.my_shenqingcy_input {
+    padding: 10rpx 48rpx 28rpx;
+}
+.my_shenqingcy_inputs {
+    background: #fff;
+    border-radius: 50rpx;
+    padding: 14rpx 0;
+    display: flex;
+    align-items: center;
+}
+.my_shenqingcy_inputs image {
+    width: 32rpx;
+    height: 32rpx;
+    margin-left: 34rpx;
+    margin-bottom: 4rpx;
+}
+.my_shenqingcy_inputs input {
+    font-size: 28rpx;
+    font-weight: 400;
+    margin-left: 22rpx;
+    width: 80%;
+    color: #999999;
+}
+page,
+.mys_shenqingcy_list {
+    background: #f7fafc;
+}
+.mys_shenqingcy_list {
+    border-radius: 28rpx 28rpx 0px 0px;
+}
+.mys_shenqingcy_cont_title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 0;
+    border-bottom: 1px solid #efefef;
+}
+.mys_shenqingcy_cont {
+    padding: 0 34rpx;
+    background: #fff;
+    margin-top: 22rpx;
+}
+.mys_shenqingcy_cont:first-child {
+    margin-top: 0;
+    border-radius: 28rpx 28rpx 0px 0px;
+}
+.mys_shenqingcy_cont_l {
+    display: flex;
+    align-items: center;
+}
+.mys_shenqingcy_cont_l image {
+    width: 46rpx;
+    height: 46rpx;
+    margin-right: 16rpx;
+}
+.mys_shenqingcy_cont_l text {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #333333;
+    line-height: 42rpx;
+}
+.mys_shenqingcy_cont_r {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #f33653;
+    line-height: 42rpx;
+}
+.mys_shenqingcy_cont_dis {
+    padding: 14rpx 0 20rpx 0;
+}
+.mys_shenqingcy_cont_t1 {
+    display: flex;
+    align-items: center;
+    font-size: 28rpx;
+    font-weight: 400;
+    margin-top: 18rpx;
+    color: #999999;
+    line-height: 42rpx;
+}
+.mys_shenqingcy_cont_t1:first-child {
+    margin-top: 0;
+}
+.mys_shenqingcy_cont_t1 text {
+    color: #333333;
+    margin-left: 6rpx;
+}
+
+.mys_shenqingcy_cont_bottom {
+    border-top: 1px solid #efefef;
+    padding: 24rpx 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.mys_shenqingcy_cont_b1 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #333333;
+    line-height: 42rpx;
+}
+.mys_shenqingcy_cont_b1 text {
+    color: #ff4444;
+}
+.mys_shenqingcy_cont_b2 {
+    font-size: 24rpx;
+    padding: 12rpx 32rpx;
+    background: linear-gradient(180deg, #3a7aff 0%, #1361ff 100%);
+    border-radius: 50rpx;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 17px;
+}

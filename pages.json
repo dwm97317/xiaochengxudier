@@ -1,0 +1,459 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {}
+    },
+    {
+      "path": "pages/pintuan/pintuan",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/baoguoyg/baoguoyg",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/baoguoappointment/baoguoyg",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/baoguoyg_guojia/baoguoyg_guojia",
+      "style": {}
+    },
+	{
+	  "path": "pages/mys/login/zhuce/zhuce",
+	  "style": {}
+	},
+    {
+      "path": "pages/indexs/dairuku/dairuku",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+	{
+	  "path": "pages/pintuans/zitidian/zitidian",
+	  "style": {
+	    "navigationBarTextStyle": "white"
+	  }
+	},
+	{
+	  "path": "pages/pintuans/zitidian/zitidiandetail",
+	  "style": {
+	    "navigationBarTextStyle": "white"
+	  }
+	},
+    {
+      "path": "pages/indexs/dairuku_xgxx/dairuku_xgxx",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/dairuku_xq/dairuku_xq",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/shangpinpinlei/shangpinpinlei",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/shenqingdb/shenqingdb",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/shenqingdb_renling/shenqingdb_renling",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/shenqingdb_renling_details/shenqingdb_renling_details",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/cangkudizhi/cangkudizhi",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/cangkudizhi_list/cangkudizhi_list",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/yunfeigusuan/yunfeigusuan",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/chaxunjieguo/chaxunjieguo",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/jiyunxinxi/jiyunxinxi",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/luxianxinxi/luxianxinxi",
+      "style": {}
+    },
+    {
+      "path": "pages/indexs/hotpinlun/hotpinlun",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/my_dingdan/my_dingdan",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/my_dingdan_details/my_dingdan_details",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/indexs/my_dingdan_qpj/my_dingdan_qpj",
+      "style": {}
+    },
+    {
+      "path": "pages/chaxun/chaxun",
+      "style": {}
+    },
+    {
+      "path": "pages/my/my",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_yue/my_yue",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_chongzhi/my_chongzhi",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_sharp/my_sharp",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_sms/my_sms",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_zhanghu/my_zhanghu",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_tixian/my_tixian",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_huikuan/my_huikuan",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_huikuan_pinzheng/my_huikuan_pinzheng",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_pinzhenglist/my_pinzhenglist",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_yhq/my_yhq",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_usercoupon/my_yhq",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_jifen/my_jifen",
+      "style": {}
+    },
+
+    {
+      "path": "pages/mys/my_bangdingemil/my_bangdingemil",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_shenqingcy/my_shenqingcy",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_cupponcenter/my_cupponcenter",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_fenxiao/my_fenxiao",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_yongbingmx/my_yongbingmx",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_tixianmx/my_tixianmx",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_tuandui/my_tuandui",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_fanyongdingdan/my_fanyongdingdan",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_fenxiaoewm/my_fenxiaoewm",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_querendb/my_querendb",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_xinshouxiadan/my_xinshouxiadan",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mys/my_jinyun/my_jinyun",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_jinyun_details/my_jinyun_details",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_bangdaifu/my_bangdaifu",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_gywm/my_gywm",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/logs/logs",
+      "style": {
+        "navigationBarTitleText": "查看启动日志"
+      }
+    },
+    {
+      "path": "pages/pintuans/dsdizhi/dizhi",
+      "style": {}
+    },
+    {
+      "path": "pages/pintuans/dizhi/dizhi",
+      "style": {}
+    },
+    {
+      "path": "pages/pintuans/dizhi_add/dizhi_add",
+      "style": {}
+    },
+    {
+      "path": "pages/tankuang/tankuang",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/center",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_worker/my_worker",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_order/my_order",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_shop/my_shop",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_tixianmx/my_tixianmx",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_tixian/my_tixian",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_balancedetail/my_balancedetail",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_daigoulist/my_daigoulist",
+      "style": {
+        "navigationBarTextStyle": "white"
+      }
+    },
+	{
+	  "path": "pages/mys/my_userinfo/my_userinfo",
+	  "style": {
+	    "navigationBarTextStyle": "white"
+	  }
+	},
+    {
+      "path": "pages/order/index",
+      "style": {
+        "navigationBarTitleText": "order"
+      }
+    },
+    {
+      "path": "pages/webview/webview",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_dealer/dealer_index/dealer_index",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_worker/worker_index/worker_index",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_worker/worker_apply/apply",
+      "style": {}
+    },
+    {
+      "path": "pages/mys/my_dealer/dealer_apply/apply",
+      "style": {}
+    },
+	{
+	  "path": "pages/mys/login/login",
+	  "style": {}
+	},
+	{
+	  "path": "pages/mys/login/yanzhengmalogin/yanzhengmalogin",
+	  "style": {}
+	},
+    {
+      "path": "pages/sharing/user",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/user_modify",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/create",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/verify",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/sharing_manage",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/sharing_order",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/sharing_order_detail",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/sharing_order_detail_join",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/sharing_order_center",
+      "style": {}
+    },
+	{
+	  "path": "pages/mys/login/zhaohuimima/findpassword",
+	  "style": {}
+	},
+    {
+      "path": "pages/sharing/sharing_order_near",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/sharing_order_reject",
+      "style": {}
+    },
+    {
+      "path": "pages/sharing/my_dingdan/my_dingdan",
+      "style": {}
+    },
+    {
+      "path": "pages/shopadmin/my_worker/worker_edit/worker_edit",
+      "style": {
+        "navigationBarTitleText": "",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/switchLanguage/index",
+      "style": {}
+    }
+  ],
+  "style": "v2",
+  // "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "globalStyle": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "集运系统",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom",
+	"dynamicRpx":true,
+	"maxWidth":400,
+	"rpxCalcMaxDeviceWidth":750,
+	"rpxCalcBaseDeviceWidth": 375,
+	"rpxCalcIncludeWidth": 750
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示" // 高速公路行驶持续后台定位
+    }
+  },
+  "condition" : { //模式配置，仅开发期间生效
+  		"current": 0, //当前激活的模式(list 的索引项)
+  		"list": [
+  			{
+  				"name": "数据统计", //模式名称
+  				"path": "pages/cangkuyuans/cangkuyuan_dataScreen/cangkuyuan_dataScreen", //启动页面，必选
+  				"query": "" //启动参数，在页面的onLoad函数里面得到
+  			}
+  		]
+  	},
+  "subPackages": []
+}

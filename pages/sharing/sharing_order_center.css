@@ -1,0 +1,102 @@
+
+page{background: #F4F8FB;}
+.pintuangc_item1_input{display: flex;align-items: center;
+  background: #F4F4F4;
+  border-radius: 50rpx;padding: 16rpx 34rpx;}
+.pintuangc_item1_input image{width: 32rpx;height: 32rpx;}
+.pintuangc_item1_input input{font-size: 28rpx;width: 100%;margin-left: 20rpx;
+  font-weight: 400;
+  color: #999999;}
+.pintuangc_item1,.pintuangc_item2{padding: 10rpx 32rpx 6rpx;background: #fff;}
+.pintuangc_item2{padding-top: 24rpx;}
+.pintuangc_item2_title{display: flex;align-items: center;}
+.pintuangc_item2_t1{font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuangc_item2_t2{display: flex;align-items: center;}
+.pintuangc_item2_t2 image{width: 26rpx;height: 30rpx;}
+.pintuangc_item2_t2 text{font-size: 28rpx;margin-left: 14rpx;
+  font-weight: 400;
+  color: #006EFE;}
+.pintuangc_item2_list{display: flex;align-items: center;flex-wrap: wrap;padding-bottom: 26rpx;}
+.pintuangc_item2_cont{font-size: 24rpx;width: 131rpx;padding: 10rpx 0;background: #F5F5F3;
+  border-radius: 50rpx;text-align: center;border: 1px solid #F5F5F3;
+  font-weight: 400;margin-top: 24rpx;margin-right: 20rpx;
+  color: #666666;}
+.ons{border-color: #006EFE;color: #006EFE;background: #EFF6FE;}
+
+
+.pintuan_item4_title{display: flex;align-items: center;padding: 18rpx 0;
+  border-bottom: 1px solid #EFEFEF;}
+.pintuan_item4_title_banner{padding:  0 32rpx;background: #fff;}
+.pintuan_item4_title image{width: 22rpx;height: 26rpx;}
+.pintuan_item4_title text{font-size: 36rpx;margin-left: 16rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuan_item4_cont{background: #fff;padding: 26rpx 0;
+  border-top: 1px solid #EFEFEF;}
+.pintuan_item4_top{display: flex;align-items: center;justify-content: space-between;
+}
+.pintuan_item4_l,.pintuan_item4_r{display: flex;align-items: center;}
+.pintuan_item4_l image{width: 46rpx;height: 46rpx;margin-right: 16rpx;}
+.pintuan_item4_l text{font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuan_item4_r image{width: 26rpx;height: 30rpx;}
+.pintuan_item4_r text{font-size: 28rpx;margin-left: 18rpx;
+  font-weight: 400;
+  color: #999999;}
+.pintuan_item4_cent{width: 100%;font-size: 28rpx;display: flex;align-items: flex-start;
+  font-weight: 400;line-height: 42rpx;margin-top: 12rpx;
+  color: #999999;}
+.pintuan_item4_cent text{color: #333333;width: 70%;}
+.pintuan_item4_bottom{padding:20rpx 0 0 0;display: flex;align-items: center;justify-content: flex-end;}
+.pintuan_item4_b1{font-size: 28rpx;margin-right: 20rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuan_item4_b1 text{color: #F33653;}
+.pintuan_item4_btns{font-size: 24rpx;background: linear-gradient(180deg, #3A7AFF 0%, #1361FF 100%);
+  border-radius: 50rpx;padding: 14rpx 40rpx;
+  font-weight: 400;
+  color: #FFFFFF;}
+
+
+
+ /* swiper选项卡 */
+ .mys_xians{    width: 58rpx;
+  height: 10rpx;
+  background: #006EFE;
+  border-radius: 8rpx;}
+.mys_xians_po{position: absolute;text-align: center;bottom: 20rpx;display: flex;justify-content: center;
+  transition: all .3s linear;
+}
+ .mall_dis{display: flex;flex-direction: column;justify-content: center;width: 15%;
+  align-items: center;padding: 24rpx 0 32rpx 0;position: relative;}
+ .mall_t1{font-size: 32rpx;
+  font-weight: 600;
+  color: #333;}
+.mall_t2{font-size: 24rpx;background: #fff;
+  border-radius: 50rpx;padding: 4rpx 15rpx;
+  font-weight: 400;margin-top: 10rpx;
+  color: #999999;}
+.mall_on view{color: #006EFE !important;font-size: 32rpx;}
+.mall_xian{position: absolute;right: 0;top: 8rpx;width: 2rpx;
+  height: 30rpx;
+  background:#D8D8D8;}
+.mall_dis:last-child .mall_xian{display: none;}
+.mall_on{color: #FF6647;}
+.mall_banner{background: #FF6647;color: #fff;}
+ .index_cont1_top{background: #fff;border-top-right-radius: 50rpx;padding: 32rpx 0 26rpx 0;border-top-left-radius: 50rpx;}
+ .swiper {width: 100%;}
+ .index_swiper{position: relative;}
+ .index_title {display: flex;align-items: center;margin-top: 20rpx;
+  background: #fff;position: relative;}
+ .index_imgs_i{transition: all .3s linear;position: absolute;text-align: center;top: 25rpx;}
+ .index_imgs_i image{width: 42rpx;height: 8rpx;}
+ .index_txt{font-size: 28rpx;color: #333;font-weight: bold;}
+ .index_on{font-size: 32rpx;color: #333;font-weight: bold;}
+ .goldimg{width: 26rpx;height: 26rpx;margin-left: 8rpx;}
+ .index_lists{padding: 40rpx 0;}
+ 
+ .index_list{padding: 0 32rpx;background: #fff;}
+

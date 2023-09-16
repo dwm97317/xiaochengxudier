@@ -1,0 +1,72 @@
+page {
+    background: #f4f8fb;
+}
+
+.dairuku_top_l,
+.dairuku_top_r {
+    display: flex;
+    align-items: center;
+}
+.dairuku_top_r {
+    justify-content: flex-end;
+}
+.dairuku_top_l image {
+    width: 46rpx;
+    height: 46rpx;
+}
+.dairuku_top_l text {
+    font-size: 28rpx;
+    margin-left: 18rpx;
+    font-weight: 600;
+    color: #333333;
+}
+.dairuku_top_r image {
+    width: 14rpx;
+    height: 24rpx;
+    margin-left: 10rpx;
+}
+.dairuku_top_r text,
+.dairuku_top_r input {
+    font-size: 26rpx;
+    font-weight: 400;
+    text-align: right;
+    color: #666666;
+}
+.baoguo_item2_cont2 {
+    padding: 30rpx 0;
+    border-top: 1px solid #efefef;
+}
+.baoguo_item2_cont_txt {
+    margin-left: 62rpx;
+    background: #f5f5f5;
+    padding: 12rpx 24rpx;
+    border-radius: 10rpx;
+    margin-top: 16rpx;
+}
+.baoguo_item2_cont_txt textarea {
+    font-size: 28rpx;
+    font-weight: 400;
+    width: 100%;
+    height: 120rpx;
+    color: #666666;
+    line-height: 40rpx;
+}
+
+.dairuku_xgxx_item1_cont {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #efefef;
+    padding: 30rpx 0;
+}
+.dairuku_xgxx_item1_title {
+    font-size: 36rpx;
+    padding: 28rpx 0;
+    font-weight: 600;
+    color: #333333;
+}
+.dairuku_xgxx_item1 {
+    background: #fff;
+    padding: 0 32rpx;
+    margin-top: 20rpx;
+}

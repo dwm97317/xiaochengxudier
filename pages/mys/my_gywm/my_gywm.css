@@ -1,0 +1,33 @@
+.my_jinyun_details {
+    border-top: 1px solid #efefef;
+    padding: 22rpx 32rpx;
+}
+.my_jinyun_details_t1 {
+    font-size: 36rpx;
+    font-weight: 600;
+    color: #333333;
+    line-height: 46rpx;
+}
+.my_jinyun_details_t2 {
+    font-size: 24rpx;
+    margin-top: 8rpx;
+    font-weight: 400;
+    color: #999999;
+    line-height: 36rpx;
+}
+.my_jinyun_details_img {
+    font-size: 0;
+    margin: 22rpx 0 40rpx 0;
+}
+.my_jinyun_details_img image {
+    width: 100%;
+    height: 368rpx;
+}
+.my_jinyun_details_txt {
+    font-size: 30rpx;
+    font-weight: 400;
+    color: #333333;
+    margin-top: 22rpx;
+    line-height: 50rpx;
+}
+.my_jinyun_details img{width:100%;}

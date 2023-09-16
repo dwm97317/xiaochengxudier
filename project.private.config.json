@@ -1,0 +1,72 @@
+{
+  "setting": {},
+  "condition": {
+    "plugin": {
+      "list": []
+    },
+    "game": {
+      "list": []
+    },
+    "gamePlugin": {
+      "list": []
+    },
+    "miniprogram": {
+      "list": [
+        {
+          "name": "pages/mys/my_bangdaifu/my_bangdaifu",
+          "pathName": "pages/mys/my_bangdaifu/my_bangdaifu",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/cangkuyuan/cangkuyuan",
+          "pathName": "pages/cangkuyuan/cangkuyuan",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "pages/my/my",
+          "pathName": "pages/my/my",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/indexs/baoguoyg_guojia/baoguoyg_guojia",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/indexs/shangpinpinlei/shangpinpinlei",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/indexs/my_dingdan/my_dingdan",
+          "query": "id=1",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/pintuans/dizhi/dizhi",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/cangkuyuan/cangkuyuan",
+          "query": "juese=1",
+          "scene": null
+        },
+        {
+          "name": "",
+          "pathName": "pages/indexs/my_dingdan_details/my_dingdan_details",
+          "query": "id=2",
+          "scene": null
+        }
+      ]
+    }
+  }
+}

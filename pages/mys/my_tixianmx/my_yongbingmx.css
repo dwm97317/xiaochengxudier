@@ -1,0 +1,124 @@
+page {
+    background: #f4f8fb;
+}
+.my_yongbingmx_center {
+    padding: 20rpx 32rpx;
+}
+.my_yongbingmx_item1 {
+    background: #fff;
+    border-radius: 14rpx;
+}
+.my_yongbingmx_item1_top {
+    padding: 38rpx 44rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.my_yongbingmx_item1_top_t1 {
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 42rpx;
+    color: #333333;
+}
+.my_yongbingmx_item1_top_t2 {
+    font-size: 52rpx;
+    font-weight: 600;
+    margin-top: 6rpx;
+    color: #006efe;
+    line-height: 76rpx;
+}
+.my_yongbingmx_item1_bottom {
+    padding: 22rpx 30rpx;
+    border-top: 1px solid #efefef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.my_yongbingmx_item1_bottom_l {
+    display: flex;
+    align-items: center;
+}
+.my_yongbingmx_item1_bottom_l image {
+    width: 28rpx;
+    height: 16rpx;
+}
+.my_yongbingmx_item1_bottom_l text {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #666666;
+    margin-right: 16rpx;
+    line-height: 42rpx;
+}
+
+.my_yongbingmx_item2_list {
+	background: #ffffff;
+    border-radius: 14rpx;
+    width: 90%;
+    margin: 0 auto;
+    min-height: 120px;
+}
+.my_yongbingmx_item2_padding {
+    padding-top: 22rpx;
+}
+.my_yongbingmx_item2_cont {
+    display: flex;
+    align-items: center;
+    padding: 32rpx 30rpx;
+    justify-content: space-between;
+    border-bottom: 1px solid #efefef;
+}
+.my_yongbingmx_item2_cont:last-child {
+    border-bottom: none;
+}
+.my_yongbingmx_item2_t1 {
+    font-size: 32rpx;
+    font-weight: 400;
+    color: #333333;
+    line-height: 46rpx;
+}
+.my_yongbingmx_item2_t2 {
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-top: 8rpx;
+    color: #999999;
+    line-height: 34rpx;
+}
+.my_yongbingmx_item2_cont_r {
+    font-size: 32rpx;
+    font-weight: 400;
+    color: #333333;
+    line-height: 46rpx;
+}
+
+.my_yongbingmx_item2 {
+    position: relative;
+    width: 100%;
+}
+.my_yongbingmx_tan {
+    position: absolute;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    top: 0;
+}
+.my_yongbingmx_tan_cont {
+    padding: 26rpx 30rpx;
+    display: flex;
+    background: #fff;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #efefef;
+}
+.my_yongbingmx_tan_t1 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #333333;
+    line-height: 20px;
+}
+.my_yongbingmx_tan_t2 {
+    font-size: 0;
+}
+.my_yongbingmx_tan_t2 image {
+    width: 38rpx;
+    height: 38rpx;
+}

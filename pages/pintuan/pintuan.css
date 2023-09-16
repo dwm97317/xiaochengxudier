@@ -1,0 +1,76 @@
+@import '../../components/diy/index.css'; /* diy组件 */
+
+page {
+    background: #fff !important;
+}
+
+/* 轮播图 */
+/* swiper轮播图 */
+.xiche_img{border-radius: 10px;padding: 20rpx 30rpx 0;}
+.xiche_img image{width: 100%;border-radius: 10rpx;height: 100%;}
+.swiper .wx-swiper-dot{border-radius: 30rpx;}
+
+page{background: #F4F8FB;}
+.pintuan_item2_list{display: flex;align-items: center;justify-content: space-between;}
+.pintuan_item2{padding: 24rpx 44rpx 26rpx 44rpx;}
+.pintuan_item2_cont{display: flex;flex-direction: column;justify-content: center;align-items: center;}
+.pintuan_item2_cont image{width: 90rpx;height: 90rpx;}
+.pintuan_item2_cont text{font-size: 24rpx;margin-top: 14rpx;
+  font-weight: 400;
+  color: #333333;}
+.pintuan_item2{background: #fff;}
+.pintuan_item3{display: flex;align-items: center;justify-content: space-between;
+padding: 28rpx 36rpx;background: #FFF3D8;}
+.pintuan_item3_l,.pintuan_item3_r{display: flex;align-items: center;}
+.pintuan_item3_l image{width: 26rpx;height: 30rpx;margin-right: 16rpx;}
+.pintuan_item3_r image{width: 26rpx;height: 26rpx;margin-left: 8rpx;}
+.pintuan_item3_l text,.pintuan_item3_r text{font-size: 28rpx;
+  font-weight: 400;
+  color: #FF9E00;}
+
+.pintuan_item4_title{display: flex;align-items: center;padding: 18rpx 0;
+  border-bottom: 1px solid #EFEFEF;}
+.pintuan_item4_title_banner{padding:  0 32rpx;background: #fff;}
+.pintuan_item4_title image{width: 22rpx;height: 26rpx;}
+.pintuan_item4_title text{font-size: 36rpx;margin-left: 16rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuan_item4_cont{background: #fff;padding: 26rpx 32rpx;margin-bottom: 20rpx;}
+.pintuan_item4_top{display: flex;align-items: center;justify-content: space-between;
+}
+.pintuan_item4_l,.pintuan_item4_r{display: flex;align-items: center;}
+.pintuan_item4_l image{width: 46rpx;height: 46rpx;margin-right: 16rpx;}
+.pintuan_item4_l text{font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuan_item4_r image{width: 26rpx;height: 30rpx;}
+.pintuan_item4_r text{font-size: 28rpx;margin-left: 18rpx;
+  font-weight: 400;
+  color: #999999;}
+.pintuan_item4_cent{width: 100%;font-size: 28rpx;display: flex;align-items: flex-start;
+  font-weight: 400;line-height: 42rpx;margin-top: 12rpx;
+  color: #999999;}
+.pintuan_item4_cent text{color: #333333;width: 70%;}
+.pintuan_item4_bottom{padding:30rpx 0 0 0;display: flex;align-items: center;justify-content: flex-end;}
+.pintuan_item4_b1{font-size: 28rpx;margin-right: 20rpx;
+  font-weight: 600;
+  color: #333333;}
+.pintuan_item4_b1 text{color: #F33653;}
+.pintuan_item4_btns{font-size: 24rpx;background: linear-gradient(180deg, #3A7AFF 0%, #1361FF 100%);
+  border-radius: 50rpx;padding: 14rpx 40rpx;
+  font-weight: 400;
+  color: #FFFFFF;}
+.pintuan_item5{width: 100%;text-align: center;font-size: 24rpx;
+  font-weight: 400;padding-top: 10rpx;
+  color: #666666;}
+
+.pintuan_item6{display: flex;flex-direction: column;justify-content: center;align-items: center;
+padding-top: 54rpx;}
+.pintuan_item6 image{width: 594rpx;height: 296rpx;}
+.pintuan_item6 text{font-size: 28rpx;margin-top: 10rpx;
+  font-weight: 400;
+  color: #666666;}
+.pintuan_item6_btns{font-size: 24rpx;
+  font-weight: 400;padding: 14rpx 40rpx;background: linear-gradient(180deg, #3A7AFF 0%, #1361FF 100%);
+  border-radius: 50rpx;margin-top: 46rpx;
+  color: #FFFFFF;}

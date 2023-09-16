@@ -1,0 +1,37 @@
+.indexs{background: #fff;}
+.baoguoyg_guojia_cont_t1 {
+    background: #f4f8fb;
+    color: #adb1b4;
+    font-size: 28rpx;
+    padding: 15rpx 30rpx;
+}
+.baoguoyg_guojia_cont_cont {
+    color: #333;
+    font-size: 32rpx;
+    padding: 25rpx 30rpx;
+    border-top: 1px solid #f4f8fb;
+}
+.baoguoyg_guojia_cont_cont:first-child {
+    border: none;
+}
+
+.baoguoyg_guojia_inputs {
+    padding: 20rpx 30rpx;
+}
+.baoguoyg_guojia_input {
+    background: #f3f7fe;
+    display: flex;
+    align-items: center;
+    padding: 15rpx 30rpx;
+    border-radius: 50rpx;
+}
+.baoguoyg_guojia_input image {
+    width: 30rpx;
+    height: 32rpx;
+}
+.baoguoyg_guojia_input input {
+    font-size: 32rpx;
+    color: #333;
+    margin-left: 15rpx;
+    width: 90%;
+}

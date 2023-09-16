@@ -1,0 +1,77 @@
+.dizhi_add_list {
+    border-top: 1px solid #efefef;
+    padding: 0 32rpx;
+}
+.dizhi_add_conts {
+    padding: 36rpx 0;
+}
+.dizhi_add_cont {
+    border-bottom: 1px solid #efefef;
+    padding: 36rpx 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.dizhi_add_cont:last-child {
+    border: none;
+}
+.dizhi_add_cont_t1 {
+    font-size: 32rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.dizhi_add_cont_r {
+    display: flex;
+    align-items: center;
+}
+.dizhi_add_cont_r text,
+.dizhi_add_cont_r input {
+    font-size: 28rpx;
+    font-weight: 400;
+    text-align: right;
+    color: #666666;
+}
+.dizhi_add_cont_r image {
+    width: 14rpx;
+    height: 24rpx;
+    margin-left: 14rpx;
+}
+.dizhi_add_btn {
+    padding: 20rpx 16rpx;
+}
+.dizhi_add_btns {
+    font-size: 32rpx;
+    padding: 20rpx 0;
+    background: linear-gradient(180deg, #3174ff 0%, #1b66ff 100%);
+    border-radius: 50rpx;
+    text-align: center;
+    font-weight: 400;
+    color: #ffffff;
+}
+.bitian{
+	color:red;
+	padding-right: 5px;
+}
+.uni-form-item{
+	padding:20rpx 0rpx;
+	display: flex;
+	flex-flow: wrap;
+}
+.check{
+	width:200rpx;
+}
+.uni-form-item label{
+	width: 200rpx;    display: flex;
+}
+.checkbos{
+	width:40rpx;
+	height:20rpx;
+	border:1px solid #3174ff ;
+	margin-right: 10rpx;
+	border-radius: 3px;
+}
+.dizhi_add_cont_rr {
+    display: flex;
+    align-items: center;
+    flex-flow: wrap;
+}

@@ -1,0 +1,93 @@
+page {
+    background: #f4f8fb;
+}
+.my_huikuan_center {
+    padding: 22rpx 30rpx;
+}
+.my_huikuan_item1_title {
+    display: flex;
+    text-align: center;
+}
+.my_huikuan_item1_title image {
+    width: 46rpx;
+    height: 46rpx;
+    margin-right: 16rpx;
+}
+.my_huikuan_item1_title text {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #333333;
+}
+
+.my_huikuan_pinzheng_item1_list {
+    background: #fff;
+    padding: 28rpx 14rpx 36rpx 14rpx;
+    border-radius: 10rpx;
+    margin-top: 28rpx;
+}
+.my_huikuan_pinzheng_item1_cont {
+    margin-top: 36rpx;
+}
+.my_huikuan_pinzheng_item1_t1 {
+    display: flex;
+    align-items: center;
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #333;
+    line-height: 42rpx;
+}
+.my_huikuan_pinzheng_item1_cont:first-child {
+    margin-top: 0;
+}
+.my_huikuan_pinzheng_item1_t1 text {
+    color: #f32544;
+}
+.my_huikuan_pinzheng_item1_input {
+    padding: 26rpx 30rpx;
+    background: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 10rpx;
+    margin-top: 14rpx;
+}
+.my_huikuan_pinzheng_item1_input input {
+    font-size: 28rpx;
+    font-weight: 400;
+    width: 100%;
+    color: #666666;
+    line-height: 42rpx;
+}
+.my_huikuan_pinzheng_item1_input image {
+    width: 28rpx;
+    height: 16rpx;
+}
+.my_huikuan_pinzheng_item1_input text {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #666666;
+    line-height: 42rpx;
+}
+.my_huikuan_pinzheng_item1_imglist {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 14rpx 20rpx 0;
+}
+.my_huikuan_pinzheng_item1_imgcont {
+    font-size: 0;
+    margin-right: 14rpx;
+}
+.my_huikuan_pinzheng_item1_imgcont image {
+    width: 146rpx;
+    height: 134rpx;
+}
+.cangkuyuan_saomaruku_item2_r5_img {
+    font-size: 0;
+	padding-right: 5px;
+	padding-top: 5px;
+}
+.cangkuyuan_saomaruku_item2_r5_img image {
+    width: 146rpx;
+    height: 134rpx;
+}
