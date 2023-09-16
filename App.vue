@@ -8,6 +8,7 @@ const tabBarLinks = [
 import siteinfo from "./siteinfo.js"; // 工具类
 import { getSceneData } from "./core/app";
 import util from "@/utils/util.js";
+let request = require('./utils/require');
 // app.js
 export default {
   data() {
@@ -16,7 +17,7 @@ export default {
   onLaunch() {
 	  console.log(111111111);
     // this.globalData.checkLocalLanguage();
-	// this.globalData.getLangPackage();
+	  this.globalData.getLangPackage();
     // 展示本地存储能力
     const logs = uni.getStorageSync("logs") || [];
     logs.unshift(Date.now());
@@ -39,7 +40,6 @@ export default {
       },
     });
   },
-
   globalData: {
     payTypes: {
       WECHAT: {
@@ -552,9 +552,9 @@ export default {
 							if (resE.data.code == 1) {
 								console.log(resE.data.data,23)
 								//动态插入内容到i18n
-								that.$i18n.setLocaleMessage(res.data.data.default, resE.data.data);
+								wx.$vm.$i18n.setLocaleMessage(res.data.data.default, resE.data.data);
 								//本地语言开关切换
-								that.$i18n.locale = res.data.data.default;
+								wx.$vm.$i18n.locale = res.data.data.default;
 							}
 							uni.hideLoading();
 						});

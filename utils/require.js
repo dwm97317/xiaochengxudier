@@ -1,4 +1,5 @@
 import refreshUniacInfo from "./refreshUniacInfo";
+import siteinfo from "../siteinfo.js"; // 工具类
 
 //封装请求函数
 
@@ -8,7 +9,7 @@ async function POST(url, data) {
   parseUrl(url);
   url = parseUrl(url);
   // #endif
-  let httpurl = getApp().globalData.url;
+  let httpurl = siteinfo.siteroot;
   const promise1 = new Promise((resolve, reject) => {
     //网络请求
     uni.showLoading({
@@ -71,7 +72,7 @@ async function GET(url, data) {
   parseUrl(url);
   url = parseUrl(url);
   // #endif
-  let httpurl = getApp().globalData.url;
+  let httpurl = siteinfo.siteroot;
   const promise1 = new Promise((resolve, reject) => {
     //网络请求
     uni.showLoading({

@@ -491,7 +491,6 @@ export default {
 	onLoad(options) {
 		// that.wxapp_id = options.wxapp_id;
 		// uni.setStorageSync("web_id",that.wxapp_id)
-		this.getLangPackage()
 		this.lunboimg();
 		console.log(this.appimg, 55);
 	},
@@ -765,35 +764,10 @@ export default {
 			query.selectAll('.index_list_heji' + es).boundingClientRect();
 			query.exec(res => {
 				console.log('.index_list_heji' + es, 'res?');
-				var listHeight = res[0][0].height;
-				that.height= listHeight + 'px'
-				that.heights= res[0]
+				var listHeight = res?.[0]?.[0]?.height;
+				if (listHeight) that.height = listHeight + 'px'
+				that.heights= res?.[0]
 			});
-		},
-		//获取默认语言
-		getLangPackage() {
-			let that = this
-			request.get(`index.php?s=/api/page/getLangSetting&wxapp_id=` + uni.getStorageSync('web_id')).then(res => {
-				if (res.data.code == 1) {
-						const that = this;
-						console.log(res.data.data.default,789)
-						request
-							.post(`index.php?s=/api/page/getLangPackage&wxapp_id=` + uni.getStorageSync('web_id'), {
-								type: res.data.data.default
-							})
-							.then(resE => {
-								if (resE.data.code == 1) {
-									console.log(resE.data.data,23)
-									//动态插入内容到i18n
-									that.$i18n.setLocaleMessage(res.data.data.default, resE.data.data);
-									//本地语言开关切换
-									that.$i18n.locale = res.data.data.default;
-								}
-								uni.hideLoading();
-							});
-					
-				}
-			}); 
 		},
 		//设置
 		kefulistFun() {

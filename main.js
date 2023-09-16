@@ -33,6 +33,7 @@ const app = new Vue({
   ...App,
 });
 app.$mount();
+wx.$vm = app
 // #endif
 
 // #ifdef VUE3
