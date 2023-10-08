@@ -76,10 +76,10 @@
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.item_information') }}：</view>
 								<view class="dairuku_center_t2">{{ item.class_name }}</view>
 							</view>
-							<view class="dairuku_center_cont" v-if="item.inpack != ''" @click="chakanxq(item.inpack.id)">
+							<view class="dairuku_center_cont" v-if="item.inpack !== null" @click="chakanxq(item.inpack.id)">
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.order_sn') }}：</view>
 								<view class="dairuku_center_t2" style="color:#006efe">
-									{{ item.inpack ? item.inpack.order_sn : '' }}</view>
+									{{ item.inpack!==null ? item.inpack.order_sn : '' }}</view>
 							</view>
 							<view class="dairuku_center_cont">
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.reporting_time') }}：</view>
@@ -151,7 +151,8 @@
 				total: {
 					nocount: 0,
 					yescount: 0,
-					procount: 0
+					procount: 0,
+					yetsend:0
 				}
 			};
 		},

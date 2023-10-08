@@ -143,7 +143,7 @@
 				scode:null,
 				times:60,
 				smsState: false,
-				checkagree:true,
+				checkagree:false,
 				article_content: '',
 				guizes: {
 				    article_title: ''

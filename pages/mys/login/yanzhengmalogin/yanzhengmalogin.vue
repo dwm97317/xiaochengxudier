@@ -3,7 +3,7 @@
 		<view class="logintitle">验证码登录</view> 
 		<image :src="imgUrl+'icon2.png'" mode="aspectFit" class="logo"></image>
 		<view class="img_small">
-			大快头集运
+			<!-- 大快头集运 -->
 		</view>
 		<view class="inputword">
 			<view class="flex">
@@ -114,7 +114,7 @@
 				smsState: false,
 				// 倒计时
 				times:60,
-				checkagree:true,
+				checkagree:false,
 				article_content: '',
 				guizes: {
 				    article_title: ''

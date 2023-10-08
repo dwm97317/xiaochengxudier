@@ -966,6 +966,7 @@ console.log(currPage,9999);
 
     quzhifu(e) {
       var that = this;
+	  console.log(e,987);
       uni.showModal({
         title: "提示",
         content: "确认是否支付？",
@@ -1002,6 +1003,7 @@ console.log(currPage,9999);
             }
           }
         },
+		
       });
     },
 

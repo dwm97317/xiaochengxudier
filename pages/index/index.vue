@@ -20,7 +20,7 @@
 						:indicator-active-color="colors"
 						:circular="circular"
 					>
-						<swiper-item v-for="(item, index) in lunboarr" :key="index">
+						<swiper-item v-for="(item, index) in lunboarr" :key="index" v-if="lunboarr.length > 0">
 							<image :src="item.image.file_path" class="slide-image" :data-type="item.redirect_type" :data-url="item.url" mode="widthFix" @tap="bannertiaozhuan" />
 						</swiper-item>
 					</swiper>
@@ -72,7 +72,7 @@
 						class="index_item3"
 						@tap="tiaozhuan"
 						:data-url="item.url"
-						v-if="kefulist.is_yaoqing == 1"
+						v-if="kefulist.is_yaoqing == 1 && adviseBanner.length > 0"
 					>
 						<image :src="item.image.file_path"></image>
 					</view>
@@ -90,8 +90,9 @@
 							<swiper-item>
 								<view :class="'index_item4_list index_list_heji' + index">
 									<view class="index_item4_cont" @tap="goluxian" :data-id="items.id" v-for="(items, index1) in item" :key="index1">
-										<view class="index_item4_cont_l"><image :src="items.image.file_path" mode="aspectFill"></image></view>
-
+										<view class="index_item4_cont_l" v-if="items.image">
+											<image :src="items.image.file_path" mode="aspectFill"></image>
+										</view>
 										<view class="index_item4_cont_r">
 											<view class="index_item4_cont_r_t1">
 												{{ items.name }}({{ $t('page_index.aging') }}：{{ items.limitationofdelivery }} {{ $t('page_index.day') }})
@@ -149,16 +150,16 @@
 									</view>
 									<view class="index_item5_cont_bottom">
 										<view class="index_item5_cont_bottom_txt">{{ item.content }}</view>
-										<view class="index_item5_cont_bottom_img" :data-url="item" v-if="item.file_path != ''" @click="previewImage">
+										<view class="index_item5_cont_bottom_img" :data-url="item" v-if="item.image != ''" @click="previewImage">
 											<view
 												class="index_item5_cont_bottom_imgs"
-												v-for="(item, index1) in item.image"
+												v-for="(itemk, index1) in item.image"
 												:key="index1"
-												:data-url="item"
+												:data-url="itemk"
 												:data-index="index1"
 												@click="getIndex"
 											>
-												<image :src="item.file_path" mode="aspectFill"></image>
+												<image :src="itemk.file_path" mode="aspectFill"></image>
 											</view>
 										</view>
 									</view>
@@ -274,6 +275,7 @@
 					:key="index"
 					@tap="tiaozhuan"
 					:data-url="noticeBanner.url"
+					v-if="noticelength>0"
 				></image>
 				<view v-if="noticeBanner.title != ''" class="baoguo_guize_title" :data-type="noticeBanner.redirect_type" :key="index" @tap="tiaozhuan" :data-url="noticeBanner.url">
 					{{ noticeBanner.title }}
