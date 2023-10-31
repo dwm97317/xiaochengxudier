@@ -71,6 +71,7 @@ export default {
     //用户端静态文件全部存于此，减少小程序体积
     imgUrl: siteinfo.siteroot + "assets/api/images/",
     user_id: null,
+	uniacid:siteinfo.uniacid,
     // api地址
     api_root: siteinfo.siteroot + "index.php?s=/api/",
     /**

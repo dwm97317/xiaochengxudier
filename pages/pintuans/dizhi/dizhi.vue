@@ -205,10 +205,11 @@ export default {
 		},
 
 		xuanze(e) {
-			
+			// #ifdef MP-WEIXIN
 			if (this.type == 'xuanze') {
 				var pages = getCurrentPages();
 				var prevPage = pages[pages.length - 2];
+				console.log(prevPage,89765)
 				console.log(prevPage.data.address_id,9999);
 				prevPage.data.address_id = e.currentTarget.dataset.id;
 				prevPage.data.ischoose = 1;
@@ -216,6 +217,20 @@ export default {
 					delta: 1
 				});
 			}
+			// #endif
+			// #ifdef H5
+			if (this.type == 'xuanze') {
+				var pages = getCurrentPages();
+				var prevPage = pages[pages.length - 2];
+				console.log(prevPage,89765)
+				console.log(prevPage.address_id,9999);
+				prevPage.address_id = e.currentTarget.dataset.id;
+				prevPage.ischoose = 1;
+				uni.navigateBack({
+					delta: 1
+				});
+			}
+			// #endif
 		}
 	}
 };

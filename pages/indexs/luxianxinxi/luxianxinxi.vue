@@ -112,7 +112,7 @@ export default {
 				length_limit: '',
 				line_content: ''
 			},
-
+			line_content:'',	
 			ids: ''
 		};
 	},

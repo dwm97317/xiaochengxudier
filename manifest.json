@@ -42,7 +42,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wx0193fb9dfbb2e818",
+        "appid" : "wxac95b4c433858a53",
         "setting" : {
             "urlCheck" : true,
             "minified" : true,
@@ -78,7 +78,7 @@
         // },
         "router" : {
             "mode" : "history",
-            "base" : "/html5/"
+            "base" : "/html5"
         },
         "devServer" : {
             "port" : 8080

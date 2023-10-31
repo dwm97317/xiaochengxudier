@@ -7,7 +7,7 @@
 		</view>
 		<view class="inputword">
 				<view class="flex">
-					<view style="width: 65px; border-right: 1px solid #d9d9d9;">
+					<view v-if="is_phone==1" style="width: 65px; border-right: 1px solid #d9d9d9;">
 							<picker mode="selector" :value="defaultIndex" :range="columns" range-key="cname"  @change="pickerConfirm">
 								<view>+ {{searchForm.searchMatterEnumCode}}</view>
 							</picker>
@@ -142,6 +142,7 @@
 				code:null,
 				scode:null,
 				times:60,
+				is_phone:0,
 				smsState: false,
 				checkagree:false,
 				article_content: '',

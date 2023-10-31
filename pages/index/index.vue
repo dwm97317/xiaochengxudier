@@ -498,6 +498,9 @@ export default {
 	},
 	onShow() {
 		this.kefulistFun();
+		uni.setNavigationBarTitle({
+		      title: uni.getStorageSync("setting").name +' - ' +uni.getStorageSync("setting").title
+		});
 	},
 	methods: {
 		previewImage(e) {

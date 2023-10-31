@@ -84,7 +84,9 @@
 									<view class="my_top_item1_t1">{{ $t('page_my.not_logged_in') }}</view>
 								</view>
 							</view>
-							<view class="my_top_item1_r" @tap="loginChange" data-url="/pages/mys/my_chongzhi/my_chongzhi">{{ $t('page_my.please_log_in_first') }}</view>
+							<view class="my_top_item1_r" @tap="loginChange" data-url="/pages/mys/my_chongzhi/my_chongzhi">
+								{{ $t('page_my.please_log_in_first') }}
+							</view>
 						</view>
 						<!-- #endif -->
 
@@ -395,6 +397,11 @@
 				<button type="primary" @tap="changephone()">{{ $t('page_my.save_phone_number') }}</button>
 			</view>
 		</view>
+		<view v-if="showPrivacy">
+		  <view>隐私弹窗内容....</view>
+		  <button id="agree-btn" open-type="agreePrivacyAuthorization" @agreeprivacyauthorization="handleAgreePrivacyAuthorization"
+>同意</button>
+		</view>
 	</view>
 </template>
 
@@ -466,6 +473,7 @@ export default {
 			copyright: uni.getStorageSync('copyright'),
 			code: '',
 			is_passwordlogin: 0,
+			showPrivacy:false,
 		};
 	}, //滑动显示顶部
 	onPageScroll: function(e) {
@@ -494,7 +502,8 @@ export default {
 			this.codes = sceneArr.code;
 			uni.setStorageSync('referee_id', sceneArr.user);
 		}
-		this.getLangPackage()
+		this.getLangPackage();
+		
 	},
 	onShow() {
 		var that = this;
@@ -559,6 +568,9 @@ export default {
 		};
 	},
 	methods: {
+		handleAgreePrivacyAuthorization(){
+			console.log(34567)
+		},
 		//获取默认语言
 		getLangPackage() {
 			let that = this
@@ -837,7 +849,7 @@ export default {
 			console.log(e,435)
 			that.userphone = e.detail.value
 		},
-
+		
 		//登录/注册
 		loginChange: function(e) {
 			let that = this;
@@ -847,27 +859,28 @@ export default {
 				})
 				return;
 			}
-			uni.getUserProfile({
-				desc: '用于完善会员资料',
-				success: result => {
+			// uni.getUserProfile({
+				// desc: '用于完善会员资料',
+				// success: result => {
 					uni.login({
 						success: res => {
+							console.log(res,7865)
 							// 发送 res.code 到后台换取 openId, sessionKey, unionId
 							if (res.code) {
 								//发起网络请求
 								let code = res.code; // console.log(code)
-								uni.setStorageSync('userInfo', result.userInfo);
+								// uni.setStorageSync('userInfo', result.userInfo);
 								let userInfo = uni.getStorageSync('userInfo');
 								let data = {
 									code: code,
 									//login获取code
-									user_info: userInfo,
+									// user_info: userInfo,
 									//用户信息
-									from: 'common',
-									encrypted_data: result.encryptedData,
+									// from: 'common',
+									// encrypted_data: result.encryptedData,
 									//加密信息
-									iv: result.iv,
-									signature: result.signature,
+									// iv: result.iv,
+									// signature: result.signature,
 									referee_id: uni.getStorageSync('referee_id') // invited_id:wx.getStorageSync('sceneArr').user_id,
 								};
 								request.post(`index.php?s=/api/user/login&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
@@ -891,15 +904,16 @@ export default {
 							}
 						}
 					}); //获取用户登录信息
-				},
-				fail: res => {
-					uni.showToast({
-						title: '您没有登录，将无法使用部分功能！',
-						icon: 'none',
-						duration: 2000
-					});
-				}
-			});
+				// },
+				// fail: res => {
+				// 	console.log(res,7865)
+				// 	uni.showToast({
+				// 		title: '您没有登录，将无法使用部分功能！',
+				// 		icon: 'none',
+				// 		duration: 2000
+				// 	});
+				// }
+			// });
 		},
 		checkAuthMobile() {
 			var that = this;

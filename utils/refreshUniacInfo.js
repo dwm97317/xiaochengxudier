@@ -58,9 +58,7 @@ function getUniacInfo() {
 		function _getUniacInfo() {
 			uni.request({
 				url: getApp().globalData.url +
-					`index.php?s=api/user/getSiteUrl&wxapp_id=${uni.getStorageSync(
-            "web_id"
-          )}`,
+					`index.php?s=api/user/getSiteUrl&wxapp_id=` + getApp().globalData.uniacid,
 				data: {},
 				method: "POST",
 				header: {

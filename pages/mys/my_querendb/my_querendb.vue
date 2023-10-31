@@ -254,8 +254,7 @@ export default {
 		
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
-		console.log(pages, 555555);
-		console.log(currPage.data.address_id, 121212);
+		// #ifdef MP-WEIXIN
 		if (currPage.data && currPage.data.address_id) {
 			if (this.currentTab == 1) {
 				this.address_id = currPage.data.address_id
@@ -263,6 +262,16 @@ export default {
 				this.address_zt_id = currPage.data.address_id
 			}
 		}
+		// #endif
+		// #ifdef H5
+		if (currPage && currPage.address_id) {
+			if (this.currentTab == 1) {
+				this.address_id = currPage.address_id
+			} else if (this.currentTab == 2 && currPage.ischoose == 2) {
+				this.address_zt_id = currPage.address_id
+			}
+		}
+		// #endif
 		this.dizhilist();
 		this.dldlist();
 	},
