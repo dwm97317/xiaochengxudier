@@ -169,14 +169,19 @@
 				uni.setClipboardData({
 					data: dizhilist,
 					success: function(res) {
+						
 						uni.getClipboardData({
 							success: function(res) {
+								console.log(res,9999)
 								uni.showToast({
 									title: "复制成功",
 								});
 							},
 						});
 					},
+					fail: function(res) {
+						console.log(res,999)
+					}
 				});
 			},
 

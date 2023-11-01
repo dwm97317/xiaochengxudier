@@ -521,7 +521,7 @@
 			guizeshows() {
 				this.guizeshow = true
 			},
-			//验货规则
+			//隐私协议
 			guize() {
 			    var that = this;
 			    var data = {

@@ -9,7 +9,7 @@ module.exports = {
   // siteroot:'https://www.rkhship.com/',
   // 必填: api地址/ 此处为平台编号
 
-  uniacid: "10011",
+  uniacid: "10042",
   /**
    * 是否启用H5端多开
    * 启用后将通过获取子域名中的ID作为storeId; 例如域名是 "shop10001.baidu.com", 那么storeId就是10001
