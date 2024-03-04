@@ -14,16 +14,18 @@ export default {
   data() {
     return {};
   },
-  onLaunch() {
-	  console.log(111111111);
-    // this.globalData.checkLocalLanguage();
-	  this.globalData.getLangPackage();
+  onLaunch(query) {
+	  console.log(query.scene,111111111);
+	this.globalData.getLangPackage();
     // 展示本地存储能力
     const logs = uni.getStorageSync("logs") || [];
     logs.unshift(Date.now());
     uni.setStorageSync("logs", logs);
     uni.setStorageSync("web_id", siteinfo.uniacid);
     uni.setStorageSync("referee_id", "");
+	if(util.scene_decode(query.query.scene).uid >0){
+		uni.setStorageSync("referee_id", util.scene_decode(query.query.scene).uid);
+	}
     this.globalData.top = wx.getMenuButtonBoundingClientRect().top;
     this.globalData.height = wx.getMenuButtonBoundingClientRect().height;
     uni.getSystemInfo({
@@ -79,6 +81,7 @@ export default {
      */
     onStartupScene(query) {
       // 获取场景值
+	  console.log(9999999)
       let scene = this.getSceneData(query); // 记录推荐人id
       let refereeId = query.referee_id ? query.referee_id : scene.uid;
       if (refereeId > 0) {
@@ -104,6 +107,7 @@ export default {
      * 获取场景值(scene)
      */
     getSceneData(query) {
+		console.log(query,77565)
       return query.scene ? util.scene_decode(query.scene) : {};
     },
 
@@ -541,7 +545,8 @@ export default {
 	//获取默认语言
 	getLangPackage() {
 		let that = this
-		request.get(`index.php?s=/api/page/getLangSetting&wxapp_id=` + uni.getStorageSync('web_id')).then(res => {
+		var wxapp_id = siteinfo.uniacid
+		request.get(`index.php?s=/api/page/getLangSetting&wxapp_id=` + wxapp_id).then(res => {
 			if (res.data.code == 1) {
 					const that = this;
 					console.log(res.data.data.default,789)

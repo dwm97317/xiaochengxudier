@@ -76,6 +76,10 @@
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.item_information') }}：</view>
 								<view class="dairuku_center_t2">{{ item.class_name }}</view>
 							</view>
+							<view class="dairuku_center_cont" v-if="item.usermark && setting.is_usermark==1">
+								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.usermark') }}：</view>
+								<view class="dairuku_center_t2">{{ item.usermark }}</view>
+							</view>
 							<view class="dairuku_center_cont" v-if="item.inpack !== null" @click="chakanxq(item.inpack.id)">
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.order_sn') }}：</view>
 								<view class="dairuku_center_t2" style="color:#006efe">
@@ -140,6 +144,7 @@
 				gaodu: app.globalData.height,
 				gaodutops: app.globalData.top,
 				imgUrl: app.globalData.imgUrl,
+				setting:'',
 				//分页
 				page: 1,
 				ispage: true,
@@ -166,6 +171,7 @@
 		},
 		onShow() {
 			var that = this;
+			that.settingFun();
 			that.page = 1
 			that.ispage = true
 		},
@@ -199,6 +205,34 @@
 		 */
 		onShareAppMessage: function() {},
 		methods: {
+			//设置
+			settingFun() {
+				var that = this;
+				var data = {
+					token: uni.getStorageSync('token')
+				};
+				request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					if (res.data.code == 1) {
+						that.setting = res.data.data.values;
+						uni.setStorageSync('setting', res.data.data.values);
+						uni.setStorageSync('paytype', res.data.data.paytype);
+						uni.setStorageSync('copyright', res.data.data.copyright);
+						uni.setStorageSync('userclient', res.data.data.userclient);
+						uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
+						uni.setStorageSync('price_mode', res.data.data.values.price_mode);
+						uni.setStorageSync('appname', res.data.data.values.name);
+						uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
+						uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
+						uni.setStorageSync('address_setting', res.data.data.values.address_setting);
+						uni.setStorageSync('menu_type', res.data.data.values.menu_type);
+					} else {
+						uni.showToast({
+							title: res.data.msg,
+							icon: 'none'
+						});
+					}
+				});
+			},
 			chakanxq(e) {
 				uni.navigateTo({
 					url: '/pages/indexs/my_dingdan_details/my_dingdan_details?id=' + e

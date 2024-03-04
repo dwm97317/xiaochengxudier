@@ -67,6 +67,17 @@
 									<view class="shenqingdb_item2_b1">{{ $t('page_shenqingdb.remarks') }}：</view>
 									<view class="shenqingdb_item2_b2">{{ item.remark }}</view>
 								</view>
+								<view class="cangkuyuan_baoguoliebiao_item3_w1 pcicang" v-if="item.packageimage != ''">
+									<view class="baoguopic">{{ $t('page_indexs_dairuku.package_image') }}：</view>
+									<!-- <text @click="previewImage">查看图片</text> -->
+									<view class="index_item5_cont_bottom_img" :data-url="item" @click="previewImage">
+										<view class="index_item5_cont_bottom_imgs"
+											v-for="(items, index1) in item.packageimage" :key="index1" :data-url="items"
+											:data-index="index1" @click="getIndex">
+											<image :src="items.file_path" mode="aspectFill"></image>
+										</view>
+									</view>
+								</view>
 							</view>
 						</view>
 					</view>
@@ -109,23 +120,28 @@ export default {
 			current: [],
 			//勾选数组
 			isshows: false,
-			weight: [] //重量
+			weight: [] ,//重量
+			artimages: [],
+			imgindex: 0,
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad() {
-		var that = this;
-	},
-	onShow() {
+	 */ 
+	onLoad() {
 		var that = this;
 		that.current = []
 		that.weight =  []
 		that.arrlist= []
-		that.page= 1
-		that.isshows= false
 		that.shangpinpinlei();
 		that.checkuserinfo();
+	},
+	onShow() {
+		var that = this;
+
+		that.page= 1
+		that.isshows= false
+	
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -157,6 +173,21 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		getIndex(e) {
+			this.imgindex = e.currentTarget.dataset.index
+		},
+		previewImage(e) {
+			var len = e.currentTarget.dataset.url.packageimage.length;
+			console.log(len, 88888);
+			var artimages = this.artimages;
+			for (var i = 0; i < len; i++) {
+				artimages[i] = e.currentTarget.dataset.url.packageimage[i].file_path;
+			}
+			uni.previewImage({
+				current: this.imgindex,
+				urls: this.artimages
+			});
+		},
 		//校验是否填写完成必填项目
 		checkuserinfo() {
 			var that = this;

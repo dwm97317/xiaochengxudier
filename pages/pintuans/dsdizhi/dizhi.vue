@@ -111,16 +111,29 @@ export default {
 		},
 
 		xuanze(e) {
+			// #ifdef MP-WEIXIN
 			if (this.type == 'xuanze') {
 				var pages = getCurrentPages();
 				var prevPage = pages[pages.length - 2];
-
+			
+				prevPage.data.address_id= e.currentTarget.dataset.id
+				prevPage.data.ischoose= 2
+				uni.navigateBack({
+					delta: 1
+				});
+			}
+			// #endif
+			// #ifdef H5
+			if (this.type == 'xuanze') {
+				var pages = getCurrentPages();
+				var prevPage = pages[pages.length - 2]
 				prevPage.address_id= e.currentTarget.dataset.id
 				prevPage.ischoose= 2
 				uni.navigateBack({
 					delta: 1
 				});
 			}
+			// #endif
 		}
 	}
 };

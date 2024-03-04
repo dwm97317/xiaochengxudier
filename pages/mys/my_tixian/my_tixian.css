@@ -12,6 +12,22 @@
     top: 44rpx;
     width: 100%;
 }
+.form-item {
+		position: relative;
+		margin-top: 15rpx;
+		min-height: 80rpx;		
+},
+.form-item input {
+	font-size: 28rpx;
+	height: 80rpx;
+	color: #999;
+	border-bottom:1px solid #928f8f;
+	background: rgba(255, 255, 255, 0.4);
+}
+.form-item .tips-label { height: 30px; font-size: 14px; color:#000000;}
+.form-item .form-label { height: 80rpx; line-height: 80rpx; color: #999;font-size: 14px;}
+.form-item .form-content { position: absolute; top:0; right:0px;}
+.form-item .form-content text {line-height: 80rpx; font-size: 13px;color:#CE563A;}
 .my_yue_item1_t1 {
     font-size: 28rpx;
     margin-left: 30rpx;
@@ -85,6 +101,7 @@
 }
 .my_tixian_item3 {
     padding: 0 14rpx;
+	margin-top: 30px;
 }
 .my_tixian_item3_btns {
     font-size: 32rpx;

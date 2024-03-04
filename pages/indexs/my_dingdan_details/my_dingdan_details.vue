@@ -146,7 +146,7 @@
             <image :src="imgUrl + '/dzx_img51.png'"></image>
             <text
               >{{ $t("page_my_dingdan_details.payment_mode")
-              }}{{ xiangqingdetail.pay_type_title }}</text
+              }}{{ xiangqingdetail.pay_type.text }}</text
             >
           </view>
           <view class="my_dingdan_details_item2_dis">
@@ -1021,7 +1021,7 @@ console.log(currPage,9999);
           if (res.confirm) {
             request
               .post(
-                `index.php?s=/api/package/cancle_pack&wxapp_id=` +
+                `index.php?s=/api/package/canclePack&wxapp_id=` +
                   uni.getStorageSync("web_id"),
                 data
               )

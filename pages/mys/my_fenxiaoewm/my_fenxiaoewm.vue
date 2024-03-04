@@ -14,7 +14,7 @@
 				<view class="loading-tips" v-if="!shareImage">
 					<view class="loading-text-h">{{ $t('page_my_fenxiaoewm.Share_poster_generation') }}</view>
 				</view>
-				<view class="my_fenxiaoewm_item1" v-if="shareImage"><image mode="widthFix" :src="urlimg + shareImage" @longpress="longpress"></image></view>
+				<view @click="longpress" class="my_fenxiaoewm_item1" v-if="shareImage"><image mode="widthFix" :src="shareImage"></image></view>
 				<button class="saveposter" @tap="longpress">{{ $t('page_my_fenxiaoewm.save') }}</button>
 			</view>
 		</view>
@@ -97,7 +97,8 @@ export default {
 		savePhoto() {
 			uni.downloadFile({
 				//下载文件资源到本地,返回文件的本地临时路径
-				url: this.urlimg + this.shareImage, //网络图片路径
+				url: this.shareImage, //网络图片路径
+				// url: this.urlimg + this.shareImage, //网络图片路径
 				success: res => {
 					var imageUrl = res.tempFilePath; //临时文件路径
 					uni.saveImageToPhotosAlbum({
@@ -113,6 +114,10 @@ export default {
 							console.log('图片保存失败');
 						}
 					});
+				},fail: res =>{
+					uni.showToast({
+						title: res
+					});
 				}
 			});
 		},
@@ -124,11 +129,15 @@ export default {
 			var data = {
 				token: uni.getStorageSync('token')
 			};
-			request.get(`index.php?s=/api/user/share&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+			// request.get(`index.php?s=/api/user/share&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				request.get(`index.php?s=/api/user.dealer.qrcode/poster&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
-					that.code= res.data.data.shareData.code
-					that.user= res.data.data.shareData.user_id
-					that.shareImage= res.data.data.src
+					// that.code= res.data.data.shareData.code
+					// that.user= res.data.data.shareData.user_id
+					// that.shareImage= res.data.data.src
+					// that.code= res.data.data.shareData.code
+					// that.user= res.data.data.shareData.user_id
+					that.shareImage= res.data.data.qrcode
 				}
 			});
 		}

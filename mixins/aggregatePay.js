@@ -37,6 +37,20 @@ const aggregatePayMixins = {
           }
         });
     },
+	getBalancePaySetting() {
+	  const web_id = uni.getStorageSync("web_id");
+	  request
+	    .post(`index.php?s=/api/page/getBalancePaySetting&wxapp_id=${web_id}`)
+	    .then((res) => {
+	      if (res.data.code === 1) {
+	        const datas = Object.values(res.data.data);
+	        this.payTypes = datas.filter(
+	          (e) => !!Number(e.is_open) && !!Number(e.platfrom[platfrom])
+	        );
+	        this.paytype = this.payTypes.find((e) => e.is_open).value;
+	      }
+	    });
+	},
     paytypeChange(e) {
       this.paytype = e.currentTarget.dataset.type
     },

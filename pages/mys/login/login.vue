@@ -35,6 +35,12 @@
 						<text>微信登录</text>
 					</view>
 					 <!-- #endif -->
+					 <!-- #ifdef APP-PLUS -->
+					 <view @click="loginApp">
+					 	<image src="../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
+					 	<text>微信登录</text>
+					 </view>
+					  <!-- #endif -->
 					 <view v-if="platfrom == 'H5-WEIXIN'"  @click="H5weixinChange">
 					 	<image src="../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
 					 	<text>微信登录</text>
@@ -289,6 +295,30 @@
 				var r = window.location.search.substr(1).match(reg);
 				if (r != null) return unescape(r[2]);
 				return null;
+			},
+			loginApp(){
+				let that = this;
+				uni.login({
+					"provider": "weixin",
+					"onlyAuthorize": true, // 微信登录仅请求授权认证
+					success: (res) => {
+						 console.log((res))
+						 var data = {
+						  code: res.code
+						 };
+						 console.log(data)
+						 request.post(`index.php?s=/api/user/loginwxopen&wxapp_id=` + uni.getStorageSync('web_id'), data).then(result => {
+							console.log(result,9999)
+							if(result.data.code==1){
+								uni.removeStorageSync('token');
+								uni.setStorageSync('token', result.data.data.token);
+								uni.navigateTo({
+									url:"/pages/my/my"
+								})
+							}
+						 });
+				    }
+				}); //获取用户登录信息
 			},
 			//登录/注册
 			loginChange(){

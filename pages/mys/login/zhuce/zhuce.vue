@@ -465,15 +465,7 @@
 				});
 			},
 			getEmail(){
-				var reg_tel = /^[a-zA-Z0-9]+([-_.][A-Za-zd]+)*@([a-zA-Z0-9]+[-.])+[A-Za-zd]{2,5}$/;
-				if(!this.email){
-					uni.showToast({
-					    title: '请输入邮箱',
-					    icon: 'none',
-					    duration: 2000
-					});
-					return false
-				}
+				var reg_tel = /^(?!_)\w+([\.-]?\w+)*@(?!_)\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 				if(!reg_tel.test(this.email)){
 					uni.showToast({
 					    title: '邮箱格式错误',
@@ -482,6 +474,15 @@
 					});
 					return false
 				}
+				if(!this.email){
+					uni.showToast({
+					    title: '请输入邮箱',
+					    icon: 'none',
+					    duration: 2000
+					});
+					return false
+				}
+				
 				let data = {
 					form:{
 						email:this.email,

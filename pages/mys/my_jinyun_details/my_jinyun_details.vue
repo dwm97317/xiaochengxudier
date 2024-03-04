@@ -10,7 +10,10 @@
 			<view class="coloe_title">s</view>
 		</view>
 		<view class="index_center" :style="'padding-top:' + (navH + 50) + 'px;'">
-			<view class="my_jinyun_details"><rich-text :nodes="article_content"></rich-text></view>
+			<view class="my_jinyun_details">
+				<!-- <rich-text :nodes="article_content"></rich-text> -->
+				<mp-html :content="article_content" />
+			</view>
 		</view>
 	</view>
 </template>
@@ -83,6 +86,7 @@ export default {
 				if (res.data.code == 1) {
 					var article_content = res.data.data.detail.article_content;
 					article_content = article_content.replace(/<img/gi, '<img style="max-width:100%;height:auto;display:block" ');
+					article_content = article_content.replace(/<video/gi, '<video style="width:100vh;height:80vh !important;" ');
 					that.xiangqing = res.data.data.detail
 					that.article_content = article_content
 					console.log(res, 'ressss');

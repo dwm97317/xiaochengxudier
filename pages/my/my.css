@@ -1,7 +1,10 @@
 page {
     background: #f4f8fb;
 }
-
+.cangkuyuan_saomaruku_item1_cont_l{
+	align-self: center;
+	margin-right:40rpx;
+}
 .wechat-auth{
 	display: flex;
 	align-items: center;
@@ -71,6 +74,12 @@ page {
 	width: 120rpx !important;
 	height: 120rpx !important;
 	border-radius: 50%;
+}
+.avatarUrlsf{
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	margin: 20px;
 }
 .my_top_item1_l_txt {
 	width: 200px;
@@ -307,7 +316,7 @@ page {
 .mobile_tips { width: 80%; margin: 0 auto; margin-top: 25px; font-size: 15px; color:#666; padding:5px;}
 .mobile_bind button{width: 80%;}
 .nickname_bind{
-	height: 200px;
+	height: 280px;
 	width: 80%;
 	border-radius: 8px;
 	position: absolute;

@@ -147,6 +147,7 @@ export const zhHans = {
     shipping_country: "寄送国家",
     unknown: "未知",
     item_information: "物品信息",
+	usermark:"唛头",
     reporting_time: "报备时间",
     package_image: "包裹图片",
     cancel_forecast: "取消预报",

@@ -56,25 +56,49 @@
 					<!-- #endif -->
 					<!-- 新手区 -->
 					<view v-if="kefulist.is_newhand == 1" class="index_item2" :style="kefulist.is_navigation == 0 ? 'margin-top:30px' : ''">
-						<view class="index_item2_list">
+						<view class="index_item2_list" v-if="guide && guide.is_default==1">
 							<view class="index_item2_cont" @tap="tiaozhuan" data-url="/pages/mys/my_xinshouxiadan/my_xinshouxiadan">
 								<image :src="imgUrl + '/dzx_img10.png'"></image>
 							</view>
-							<view class="index_item2_cont" @tap="tiaozhuan" data-url="/pages/mys/my_jinyun/my_jinyun?type=0"><image :src="imgUrl + '/dzx_img11.png'"></image></view>
-							<view class="index_item2_cont" @tap="tiaozhuan" data-url="/pages/mys/my_jinyun/my_jinyun?type=1"><image :src="imgUrl + '/dzx_img12.png'"></image></view>
+							<view class="index_item2_cont" @tap="tiaozhuan" data-url="/pages/mys/my_jinyun/my_jinyun?type=0">
+								<image :src="imgUrl + '/dzx_img11.png'"></image>
+							</view>
+							<view class="index_item2_cont"  @tap="tiaozhuan" data-url="/pages/mys/my_jinyun/my_jinyun?type=1">
+								<image :src="imgUrl + '/dzx_img12.png'"></image>
+							</view>
+						</view>
+						<view class="index_item2_list" v-if="guide && guide.is_default==0">
+							<view class="index_item2_cont" :data-type="guide.first_url_type"  @tap="tiaozhuan" :data-url="guide.first_url">
+								<image :src="guide.first_image"></image>
+							</view>
+							<view class="index_item2_cont" :data-type="guide.second_url_type"  @tap="tiaozhuan" :data-url="guide.second_url">
+								<image :src="guide.second_image"></image>
+							</view>
+							<view class="index_item2_cont" :data-type="guide.third_url_type"  @tap="tiaozhuan" :data-url="guide.third_url">
+								<image :src="guide.third_image"></image>
+							</view>
 						</view>
 					</view>
 					<!-- 广告图 -->
 					<view
-						v-for="(item, index) in adviseBanner"
-						:data-type="item.redirect_type"
-						:key="index"
 						class="index_item3"
 						@tap="tiaozhuan"
-						:data-url="item.url"
 						v-if="kefulist.is_yaoqing == 1 && adviseBanner.length > 0"
 					>
-						<image :src="item.image.file_path"></image>
+					<swiper
+						:indicator-dots="indicatorDots"
+						:vertical="vertical"
+						:autoplay="autoplay"
+						:duration="duration"
+						:interval="interval"
+						:indicator-color="color"
+						:indicator-active-color="colors"
+						:circular="circular"
+					>
+						<swiper-item v-for="(item, index) in adviseBanner" :key="index">
+							<image :src="item.image.file_path" class="slide-image" :data-type="item.redirect_type" :data-url="item.url" mode="widthFix" @tap="bannertiaozhuan" />
+						</swiper-item>
+					</swiper>
 					</view>
 				</view>
 
@@ -265,22 +289,43 @@
 			<!-- #endif -->
 		</view>
 		<!-- 弹窗公告 -->
-		<view :style="'display:' + display" class="baoguo_guize" v-if="kefulist.jumpbox && (kefulist.jumpbox.mode == 10 || kefulist.jumpbox.mode == 20) && noticelength > 0">
+		<view :style="'display:' + display" class="baoguo_guize"  v-if="kefulist.jumpbox && (kefulist.jumpbox.mode == 10 || kefulist.jumpbox.mode == 20) && noticelength > 0">
 			<view class="baoguo_guize_banner">
 				<image
 					:src="noticeBanner.image.file_path"
 					mode="widthFix"
 					style="max-height: 60vh; width: 100%"
 					:data-type="noticeBanner.redirect_type"
+					:data-src="noticeBanner.image.file_path"
 					:key="index"
 					@tap="tiaozhuan"
 					:data-url="noticeBanner.url"
-					v-if="noticelength>0"
 				></image>
 				<view v-if="noticeBanner.title != ''" class="baoguo_guize_title" :data-type="noticeBanner.redirect_type" :key="index" @tap="tiaozhuan" :data-url="noticeBanner.url">
 					{{ noticeBanner.title }}
 				</view>
 				<view class="baoguo_guize_btns" @tap="isguizeshows" :data-id="noticeBanner.id">
+					<view class="baoguo_guize_btns_txt">{{ $t('page_index.ISee') }}</view>
+				</view>
+			</view>
+		</view>
+		<!-- 微信公众号 -->
+		<view  :style="'display:' + gzhdisplay" class="baoguo_guize" v-if="wechatlength>0">
+			<view class="baoguo_guize_banner">
+				<image
+					:src="wechatBanner.image.file_path"
+					mode="widthFix"
+					style="max-height: 60vh; width: 100%"
+					:data-type="wechatBanner.redirect_type"
+					:data-src="wechatBanner.image.file_path"
+					:key="index"
+					@tap="tiaozhuan"
+					:data-url="wechatBanner.url"
+				></image>
+				<view v-if="wechatBanner.title != ''" class="baoguo_guize_title" :data-type="wechatBanner.redirect_type" :key="index" @tap="tiaozhuan" :data-url="noticeBanner.url">
+					{{ wechatBanner.title }}
+				</view>
+				<view class="baoguo_guize_btns" @tap="isgzhshows" :data-id="wechatBanner.id">
 					<view class="baoguo_guize_btns_txt">{{ $t('page_index.ISee') }}</view>
 				</view>
 			</view>
@@ -320,6 +365,7 @@ export default {
 			},
 			banertrue: false,
 			display: 'flex',
+			gzhdisplay: 'flex',
 			item1list: [
 				{
 					id: 0,
@@ -396,7 +442,7 @@ export default {
 			autoplay: true,
 
 			//自动切换的间隔
-			interval: 3000,
+			interval: 5000,
 
 			//滑动动画时长毫秒
 			duration: 1000,
@@ -407,7 +453,9 @@ export default {
 			lunboarr: [],
 			adviseBanner: [],
 			noticeBanner: [],
+			wechatBanner:[],
 			noticelength: 0,
+			wechatlength: 0,
 			//轮播图数组
 			urlimg: app.globalData.urlimg,
 			imgUrl: app.globalData.imgUrl,
@@ -439,7 +487,8 @@ export default {
 			hasUserInfo: false,
 			artimages: [],
 			navdata: [],
-			weburl: ''
+			weburl: '',
+			guide:''
 		};
 	}, //转发
 	//用户点击右上角分享朋友圈
@@ -577,16 +626,29 @@ export default {
 					that.adviseBanner= res.data.data
 				}
 			});
-
+			
+			//微信公众号
+			request.get(`index.php?s=/api/page/wechatBanner&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				console.log(res.data.data, 8886);
+				if (res.data.code == 1) {
+					that.wechatBanner= res.data.data[0]
+					var user = uni.getStorageSync('userInfo')
+					console.log(res.data.data.length,9877)
+					if(user.gzh_openid ==''){
+						that.wechatlength= res.data.data.length
+					}else{
+						that.wechatlength = 0;
+					}
+					
+				}
+			});
+			
 			//弹窗公告
 			request.get(`index.php?s=/api/page/noticeBanner&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				console.log(res.data.data, 8886);
 				if (res.data.code == 1) {
 					that.noticeBanner= res.data.data[0]
 					that.noticelength= res.data.length
-					// if(that.noticelength>0){
-					// 	uni.setStorageSync('guizeshow',10)
-					// }
 				}
 			});
 
@@ -647,16 +709,22 @@ export default {
 			console.log(e, 8888999);
 			var type = e.currentTarget.dataset.type;
 			var urlweb = e.currentTarget.dataset.url;
+			var image = e.currentTarget.dataset.src;
 			if (type == 2) {
 				uni.navigateTo({
 					url: '/pages/webview/webview?' + 'url=' + urlweb
 				});
 			}
+			if (type == 3) {
+				uni.previewImage({
+					urls:[image]
+				})
+				return;
+			}
 			uni.navigateTo({
 				url: e.currentTarget.dataset.url
 			});
 		},
-
 		bannertiaozhuan(e) {
 			console.log(e, 543);
 			var type = e.currentTarget.dataset.type;
@@ -725,6 +793,22 @@ export default {
 				}
 			});
 		},
+		isgzhshows(e) {
+			var id = e.currentTarget.dataset.id;
+			var that = this;
+			var data = {
+				id: id,
+				token: uni.getStorageSync('token')
+			};
+			if (that.kefulist.jumpbox.mode == 10) {
+				this.gzhdisplay= 'none'
+			}
+			request.post(`index.php?s=/api/page/bannerLog&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					this.gzhdisplay= 'none'
+				}
+			});
+		},
 
 		jump_personal(e) {
 			uni.reLaunch({
@@ -782,6 +866,7 @@ export default {
 			};
 			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
+					that.guide = res.data.data.userclient.guide
 					that.kefulist= res.data.data.values
 					that.menu_type=res.data.data.values.menu_type
 					that.filing_number = res.data.data.copyright.filing_number
@@ -792,7 +877,6 @@ export default {
 					uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
 					uni.setStorageSync('price_mode', res.data.data.values.price_mode);
 					uni.setStorageSync('appname', res.data.data.values.name);
-					uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
 					uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
 					uni.setStorageSync('address_setting', res.data.data.values.address_setting);
 					uni.setStorageSync('menu_type', res.data.data.values.menu_type);

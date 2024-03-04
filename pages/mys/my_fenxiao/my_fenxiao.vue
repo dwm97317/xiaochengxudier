@@ -47,7 +47,7 @@
 							<view class="my_fenxiao_item1_t2">{{ $t('page_my_fenxiao.Income_the_day') }}({{ price_mode.unit }})</view>
 						</view>
 						<view class="my_fenxiao_item1_cont">
-							<view class="my_fenxiao_item1_t1">{{ -total['week'] }}</view>
+							<view class="my_fenxiao_item1_t1">{{ total['week'] }}</view>
 							<view class="my_fenxiao_item1_t2">{{ $t('page_my_fenxiao.Earnings_week') }}({{ price_mode.unit }})</view>
 						</view>
 						<view class="my_fenxiao_item1_cont">

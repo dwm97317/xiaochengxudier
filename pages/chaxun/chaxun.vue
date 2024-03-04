@@ -76,7 +76,6 @@
 </template>
 
 <script>
-// pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
 
 let request = require('../../utils/require');

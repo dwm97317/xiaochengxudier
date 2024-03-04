@@ -85,36 +85,20 @@
 					</view>
 					<view class="cangkudizhi_item2_list">
 						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{
-                $t("page_cangkudizhi.step_one")
-              }}</view>
-							<view class="cangkudizhi_item2_t2">{{
-                $t("page_cangkudizhi.step_one_text")
-              }}</view>
+							<view class="cangkudizhi_item2_t1">{{ newuserprocess.first_title }}</view>
+							<view class="cangkudizhi_item2_t2">{{ newuserprocess.first_remark }}</view>
 						</view>
 						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{
-                $t("page_cangkudizhi.step_two")
-              }}</view>
-							<view class="cangkudizhi_item2_t2">{{
-                $t("page_cangkudizhi.step_two_text")
-              }}</view>
+							<view class="cangkudizhi_item2_t1">{{ newuserprocess.second_title }}</view>
+							<view class="cangkudizhi_item2_t2">{{ newuserprocess.second_remark }}</view>
 						</view>
 						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{
-                $t("page_cangkudizhi.step_three")
-              }}</view>
-							<view class="cangkudizhi_item2_t2">{{
-                $t("page_cangkudizhi.step_three_text")
-              }}</view>
+							<view class="cangkudizhi_item2_t1">{{ newuserprocess.third_title }}</view>
+							<view class="cangkudizhi_item2_t2">{{ newuserprocess.third_remark }}</view>
 						</view>
 						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{
-                $t("page_cangkudizhi.step_four")
-              }}</view>
-							<view class="cangkudizhi_item2_t2">{{
-                $t("page_cangkudizhi.step_four_text")
-              }}</view>
+							<view class="cangkudizhi_item2_t1">{{ newuserprocess.fourth_title }}</view>
+							<view class="cangkudizhi_item2_t2">{{ newuserprocess.fourth_remark }}</view>
 						</view>
 					</view>
 				</view>
@@ -153,6 +137,7 @@
 
 				wenben: "",
 				optionsid: "",
+				newuserprocess:''
 			};
 		},
 		/**
@@ -165,6 +150,7 @@
 		},
 		onShow() {
 			var that = this;
+			that.settingFun();
 		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成
@@ -191,6 +177,34 @@
 		 */
 		onShareAppMessage: function() {},
 		methods: {
+			//设置
+			settingFun() {
+				var that = this;
+				var data = {
+					token: uni.getStorageSync('token')
+				};
+				request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					if (res.data.code == 1) {
+						that.newuserprocess= res.data.data.userclient.newuserprocess
+						uni.setStorageSync('setting', res.data.data.values);
+						uni.setStorageSync('paytype', res.data.data.paytype);
+						uni.setStorageSync('copyright', res.data.data.copyright);
+						uni.setStorageSync('userclient', res.data.data.userclient);
+						uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
+						uni.setStorageSync('price_mode', res.data.data.values.price_mode);
+						uni.setStorageSync('appname', res.data.data.values.name);
+						uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
+						uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
+						uni.setStorageSync('address_setting', res.data.data.values.address_setting);
+						uni.setStorageSync('menu_type', res.data.data.values.menu_type);
+					} else {
+						uni.showToast({
+							title: res.data.msg,
+							icon: 'none'
+						});
+					}
+				});
+			},
 			//复制
 			fuzhi: function(e) {
 				var that = this;

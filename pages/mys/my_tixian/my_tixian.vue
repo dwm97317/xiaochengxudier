@@ -30,7 +30,41 @@
 						<input type="number" @input="inputMoney" :value="money" :placeholder="words.withdraw_apply.words.money_placeholder.value" />
 						<view class="my_tixian_item2_t1" @tap="all">{{ $t('page_my_tixian.Full_withdrawal') }}</view>
 					</view>
-					<view class="xuzhi">注：{{ words.withdraw_apply.words.min_money.value }}: {{ settlement.min_money }}</view>
+					<view class="xuzhi">{{ $t('page_my_tixian.zhu') }}：{{ words.withdraw_apply.words.min_money.value }}: {{ settlement.min_money }}</view>
+				</view>
+				<view class="form-item">
+					 <view class="form-label">
+					 	  {{ $t('page_my_tixian.tixianzhi') }}
+					 </view>
+					 <view class="form-content">
+						 <picker @change="bindTypePickerChange" :range="paytypestatus">
+							 <text>{{ paytypeEnum[type] }} 【{{ $t('page_my_tixian.dianjiqiehuan') }}】</text>
+						 </picker>
+					 </view>
+				</view>
+				<view class="form-group" v-if="type==20">
+					 <view class="form-item">
+						<text class="tips-label">{{ $t('page_my_tixian.xingming') }}</text> 
+				       <input type="text" @input="input" data-field="alipay_name" :placeholder="$t('page_my_tixian.xingmingremark')" value="" />				 	
+					</view>
+					 <view class="form-item">
+						 <text class="tips-label">{{ $t('page_my_tixian.zhifubao') }}</text>
+						<input type="text" @input="input" data-field="alipay_account" :placeholder="$t('page_my_tixian.zhifubaoremark')" value="" />			 	
+					 </view> 
+				</view>
+				<view class="form-group" v-if="type==30">
+					 <view class="form-item">
+						<text class="tips-label">{{ $t('page_my_tixian.xingming') }}</text> 
+						<input type="text" @input="input" data-field="bank_name" :placeholder="$t('page_my_tixian.xingmingremark')" value="" />				 	
+					 </view>
+					 <view class="form-item">
+						 <text class="tips-label">{{ $t('page_my_tixian.bank_account') }}</text>
+						<input type="text" @input="input" data-field="bank_account" :placeholder="$t('page_my_tixian.bank_account')" value="" />			 	
+					 </view>
+					 <view class="form-item">
+							<text class="tips-label">{{ $t('page_my_tixian.bank_card') }}</text>
+							<input type="text" @input="input" data-field="bank_card" :placeholder="$t('page_my_tixian.bank_cardremark')" value="" />			 	
+					 </view> 
 				</view>
 				<view class="my_tixian_item3">
 					<view class="my_tixian_item3_btns" @tap="toSubmit">{{ words.withdraw_apply.words.submit.value }}</view>
@@ -64,12 +98,17 @@ export default {
 			words: [],
 			settlement: [],
 			money: 0,
-			submsgSetting: []
+			type: 0 , 
+			submsgSetting: [],
+			paytypeEnum:[],
+			formData:[],
+			paytypestatus:[],
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad() {
+	 */ 
+	onLoad() {
 		var that = this;
 		that.getSubmsgSetting();
 	},
@@ -102,11 +141,18 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		input(e){
+			 var field = e.currentTarget.dataset.field;
+			 this.formData[field] = e.detail.value; 
+		},
+		bindTypePickerChange(e){
+			console.log(e,788656);
+			this.type = this.settlement.pay_type[e.detail.value];
+		},
 		jumpzuo() {
 			uni.navigateBack();
 		},
 		jump_txmingxi() {
-			console.log(7777);
 			uni.navigateTo({
 				url: '/pages/mys/my_tixianmx/my_tixianmx'
 			});
@@ -127,20 +173,41 @@ export default {
 				});
 				return;
 			}
+			
 			var data = {
 				token: uni.getStorageSync('token'),
-				pay_type: 40,
+				pay_type:this.type,
 				money: this.money
 			};
-			//api/user.dealer.withdraw/submit
+			switch(data.pay_type){
+				case '10':
+				  break;
+				case '20':
+				  data['alipay_name'] = this.formData['alipay_name'];
+				  data['alipay_account'] = this.formData['alipay_account'];
+				  break;
+				case '30':
+				  data['bank_name'] = this.formData['bank_name'];
+				  data['bank_account'] = this.formData['bank_account'];
+				  data['bank_card'] = this.formData['bank_card'];
+				  break;
+				case '40':
+				  break;
+			}
+			console.log(data,78765)
 			request.post(`index.php?s=/api/user.dealer.withdraw/submit&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					uni.showToast({
 						title: '提现申请成功'
 					});
+					//发起订阅消息
+					this.onRequestSubscribeMessage();
+				}else{
+					uni.showToast({
+						title: res.data.msg
+					});
 				}
-				//发起订阅消息
-				this.onRequestSubscribeMessage();
+				
 			});
 		},
 		inputMoney(e) {
@@ -203,10 +270,15 @@ export default {
 			};
 			request.get(`index.php?s=/api/user.dealer/withdraw&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
-					console.log(res.data.data.words, 88877890);
 					this.dealer = res.data.data.dealer;
 					this.words = res.data.data.words;
 					this.settlement = res.data.data.settlement;
+					this.type = res.data.data.settlement.pay_type[0];
+					this.paytypeEnum = res.data.data.payenum;
+					for (var i = 0; i < res.data.data.settlement.pay_type.length; i++) {
+						this.paytypestatus[i] = res.data.data.payenum[res.data.data.settlement.pay_type[i]];
+					}
+					console.log(this.paytypestatus,8766)
 				}
 			});
 		}

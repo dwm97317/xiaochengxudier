@@ -61,6 +61,37 @@
 				<view class="dairuku_xgxx_item1">
 					<view class="dairuku_xgxx_item1_title">{{ $t('page_dairuku_xgxx.goods_info') }}</view>
 					<view class="dairuku_xgxx_item1_list">
+						<view class="baoguo_item2_cont2" v-if="userclient.yubao.is_goodslist==1">
+							<view class="baoguo_item2_cont_l">
+								<image :src="imgUrl + '/dzx_img30.png'"></image>
+								<text>{{ $t('page_baoguoyg.goodsinformation') }}</text>
+							</view>
+							<view class="baoguo_item2_cont_txttb" >
+								<table>
+									<th>品名</th>
+									<th>单价</th>
+									<th>数量</th>
+									<th>操作</th>
+								</table>
+								<view  class="yunfeigusuan_item2_list" v-for="(goods,index) in arrlist.item">
+									<view class="yunfeigusuan_item2_cont">
+										<input type="text" :placeholder="$t('page_baoguoyg.pinming')" :data-index="index" :value="goods.goods_name" @input="pinmingFun"/>
+									</view>
+									<view class="yunfeigusuan_item2_cont">
+										<input type="digit" :placeholder="$t('page_baoguoyg.danjia')" :data-index="index" :value="goods.one_price" @input="danjiaFun"/>
+									</view>
+									<view class="yunfeigusuan_item2_cont">
+										<input type="digit" :placeholder="$t('page_baoguoyg.shuliang')" :data-index="index" :value="goods.product_num" @input="shuliangFun"/>
+									</view>
+									<view class="yunfeigusuan_item2_cont">
+										<view style="margin-right: 5px;">
+											<button @tap="deleteData(index)" class="addpack">-</button>
+										</view>
+										<view><button @tap="getData" class="addpack">+</button></view>
+									</view>
+								</view>
+							</view>
+						</view>
 						<view class="dairuku_xgxx_item1_cont" @tap="shangpinpinlei">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img28.png'"></image>
@@ -86,7 +117,7 @@
 								<image :src="imgUrl + '/dzx_img30.png'"></image>
 								<text>{{ $t('page_dairuku_xgxx.commodity_remarks') }}</text>
 							</view>
-							<view class="baoguo_item2_cont_txt"><textarea @input="shangpinbeizhuFun" :value="shangpinbeizhu" name="" id="" cols="30" rows="10"></textarea></view>
+							<view class="baoguo_item2_cont_txt"><textarea :placeholder="$t('page_dairuku_xgxx.commodity_remarkstips')" @input="shangpinbeizhuFun" :value="shangpinbeizhu" name="" id="" cols="30" rows="10"></textarea></view>
 						</view>
 					</view>
 				</view>
@@ -123,6 +154,7 @@ export default {
 			shangpinnames: '请选择商品品类',
 			baoguodanhao: '',
 			price_mode: uni.getStorageSync('price_mode'),
+			userclient: uni.getStorageSync('userclient'),
 			//包裹单号
 			shangpinjiazhi: '',
 
@@ -147,12 +179,18 @@ export default {
 
 			optionsid: '',
 			kuaidilist: '',
-			cangkuarr: ''
+			cangkuarr: '',
+			goods:{
+				goods_name:'',
+				one_price:'',
+				product_num:''
+			}
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad(options) {
+	 */ 
+	onLoad(options) {
 		var that = this;
 		that.optionsid = options.id
 		that.dairuku_xq();
@@ -200,6 +238,36 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		pinmingFun(e){
+			var index = e.currentTarget.dataset.index;
+			this.goods[index].pinming = e.detail.value;
+			console.log(this.goods,990099);
+		},
+		danjiaFun(e){
+			var index = e.currentTarget.dataset.index;
+			this.goods[index].danjia = e.detail.value;
+		},
+		shuliangFun(e){
+			var index = e.currentTarget.dataset.index;
+			this.goods[index].shuliang = e.detail.value;
+		},
+		servicesetting(){
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.userclient = res.data.data.userclient
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+				console.log(that.switchFunlist, 777);
+			});
+		},
 		onInput(e) {
 			if (this.shangpinjiazhi == '0.00') {
 				console.log(333);
@@ -232,7 +300,7 @@ export default {
 			var kuaidiid = '';
 			var cangkuid = '';
 			var shangpin = '';
-
+			console.log(this.goods,7656);
 			if (that.guojiaid == '') {
 				guojiaid = that.arrlist.country.id;
 			} else {

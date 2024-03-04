@@ -14,7 +14,7 @@
 				<view class="dairuku_xgxx_item1">
 					<view class="dairuku_xgxx_item1_title">{{ $t('page_dairuku_xq.package_information') }}</view>
 					<view class="dairuku_xgxx_item1_list">
-						<view class="dairuku_xgxx_item1_cont">
+						<view class="dairuku_xgxx_item1_cont" v-if="arrlist.express_name">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img26.png'"></image>
 								<text>{{ $t('page_dairuku_xq.courier_name') }}</text>
@@ -39,7 +39,7 @@
 								<text>{{ $t('page_dairuku_xq.sending_country') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ arrlist.country && arrlist.country.title }}</text>
+								<text>{{ arrlist.country?arrlist.country.title:$t('page_index.unknown') }}</text>
 							</view>
 						</view>
 						<view class="dairuku_xgxx_item1_cont">
@@ -49,6 +49,15 @@
 							</view>
 							<view class="dairuku_top_r">
 								<text>{{ arrlist.storage.shop_name }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont" v-if="arrlist.usermark && setting.is_usermark==1">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img26.png'"></image>
+								<text>{{ $t('page_indexs_dairuku.usermark') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ arrlist.usermark }}</text>
 							</view>
 						</view>
 					</view>
@@ -153,7 +162,8 @@ export default {
 			imgindex: 0,
 			index1: 0,
 			optionsid: '',
-			rtype: 1
+			rtype: 1,
+			setting:''
 		};
 	},
 	/**
@@ -166,6 +176,7 @@ export default {
 	},
 	onShow() {
 		var that = this;
+		that.settingFun();
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -192,6 +203,34 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		//设置
+		settingFun() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.setting = res.data.data.values;
+					uni.setStorageSync('setting', res.data.data.values);
+					uni.setStorageSync('paytype', res.data.data.paytype);
+					uni.setStorageSync('copyright', res.data.data.copyright);
+					uni.setStorageSync('userclient', res.data.data.userclient);
+					uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
+					uni.setStorageSync('price_mode', res.data.data.values.price_mode);
+					uni.setStorageSync('appname', res.data.data.values.name);
+					uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
+					uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
+					uni.setStorageSync('address_setting', res.data.data.values.address_setting);
+					uni.setStorageSync('menu_type', res.data.data.values.menu_type);
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+			});
+		},
 		//复制
 		fuzhi: function(e) {
 			var that = this;

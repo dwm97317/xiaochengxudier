@@ -16,11 +16,11 @@
 					<view class="my_yongbingmx_item1_top">
 						<view class="my_yongbingmx_item1_top_l">
 							<view class="my_yongbingmx_item1_top_t1">{{ $t('page_my_yongbingmx.Total_amount') }}（{{ price_mode.unit }}）</view>
-							<view class="my_yongbingmx_item1_top_t2">{{ total['income'] }}</view>
+							<view class="my_yongbingmx_item1_top_t2">{{ total.income }}</view>
 						</view>
 						<view class="my_yongbingmx_item1_top_l">
 							<view class="my_yongbingmx_item1_top_t1">{{ $t('page_my_yongbingmx.Accumulated_commission') }}（{{ price_mode.unit }}）</view>
-							<view class="my_yongbingmx_item1_top_t2" style="color: #333333">{{ total['income'] }}</view>
+							<view class="my_yongbingmx_item1_top_t2" style="color: #333333">{{ total.allIncome }}</view>
 						</view>
 					</view>
 					<!--                    <view class="my_yongbingmx_item1_bottom">
@@ -106,7 +106,8 @@ export default {
 			isshow: false,
 			arrlist: [],
 			price_mode: uni.getStorageSync('price_mode'),
-			isshow2: false
+			isshow2: false,
+			total:[]
 		};
 	}, //滑动显示顶部
 	onPageScroll: function(e) {

@@ -54,6 +54,7 @@
 		methods: {
 			switchLanguage(e) {
 				const type = e.type;
+				console.log(this.$i18n.locale,987)
 				if (this.$i18n.locale === type) return;
 				const that = this;
 				uni.showLoading({
@@ -72,7 +73,7 @@
 							//本地语言开关切换
 							that.$i18n.locale = type;
 							//设置本地存储
-							// localStorage.setItem("lang", e);
+							uni.setStorageSync("lang",type);
 							that.jumpzuo();
 						}
 						uni.hideLoading();

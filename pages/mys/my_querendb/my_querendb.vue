@@ -10,12 +10,12 @@
 			<view class="coloe_title">s</view>
 		</view>
 		<view class="index_center" :style="'padding-top:' + (navH + 50) + 'px;padding-bottom: 120rpx;'">
-			<view class="pack_service_tab" v-if="is_packagestation == 1">
-				<view :class="['pack_service_tab_item', currentTab == 1 ? 'active' : '']" @tap="onTabChange" data-tab="1">{{ $t('page_my_querendb.home_delivery') }}</view>
-				<view :class="['pack_service_tab_item', currentTab == 2 ? 'active' : '']" @tap="onTabChange" data-tab="2">{{ $t('page_my_querendb.selective_pickup') }}</view>
+			<view  class="pack_service_tab" v-if="packit.is_todoor!=0 || packit.is_packagestation!=0">
+				<view v-if="packit.is_todoor ==1" :class="['pack_service_tab_item', currentTab == 1 ? 'active' : '']" @tap="onTabChange" data-tab="1">{{ $t('page_my_querendb.home_delivery') }}</view>
+				<view v-if="packit.is_packagestation == 1" :class="['pack_service_tab_item', currentTab == 2 ? 'active' : '']" @tap="onTabChange" data-tab="2">{{ $t('page_my_querendb.selective_pickup') }}</view>
 			</view>
 			<view class="my_querendb_center">
-				<view class="my_querendb_item1" v-if="currentTab == 1">
+				<view class="my_querendb_item1" v-if="currentTab == 1 && packit.is_todoor==1">
 					<view class="my_querendb_item1_dis" v-if="arrlistquanbu.length == 0" @tap="tioazhuans">
 						<view class="my_querendb_item1_l">
 							<image mode="aspectFit" :src="imgUrl + '/dzx_img164.png'"></image>
@@ -41,7 +41,7 @@
 					</view>
 					<view class="my_querendb_item1_img"><image :src="imgUrl + '/dzx_img46.png'"></image></view>
 				</view>
-				<view class="my_querendb_item1" v-if="currentTab == 2">
+				<view class="my_querendb_item1" v-if="currentTab == 2 && packit.is_packagestation == 1">
 					<view class="my_querendb_item1_dis" v-if="dlslistall.length == 0" data-url="/pages/mys/select_agent/select_agent?type=xuanze" @tap="tiaozhuandadizhi">
 						<view class="my_querendb_item1_l">
 							<image :src="imgUrl + '/dzx_img164.png'"></image>
@@ -98,7 +98,7 @@
 								
 							</view>
 							<view class="my_querendb_item2_txts">
-								<view class="my_querendb_item2_wenben">{{ $t('page_my_querendb.hint') }}</view>
+								<view class="my_querendb_item2_wenben">{{ setting.service_des }}</view>
 								<view class="my_querendb_item2_txtlist">
 									<view
 										class="my_querendb_item2_txtcont"
@@ -119,7 +119,7 @@
 								</view>
 							</view>
 						</view>
-						<view class="baoguo_item2_cont" v-if="userclient.packit.is_waitreceivedmoney==1">
+						<view class="baoguo_item2_cont" v-if="packit.is_waitreceivedmoney==1">
 							<view class="baoguo_item2_cont_l">
 								<image :src="imgUrl + '/dzx_img29.png'"></image>
 								<text>{{ $t('page_baoguoyg.waitreceivedmoney') }}({{ setting.price_mode.unit }})</text>
@@ -179,10 +179,9 @@ export default {
 			gaodutops: app.globalData.top,
 			imgUrl: app.globalData.imgUrl,
 			setting:uni.getStorageSync('setting'),
-			userclient:uni.getStorageSync('userclient'),
 			weight_mode: uni.getStorageSync('weight_mode'),
 			price_mode: uni.getStorageSync('price_mode'),
-			is_packagestation: uni.getStorageSync('is_packagestation'),
+			// is_packagestation: uni.getStorageSync('is_packagestation'),
 			guizeshow: false,
 			currentTab: 1,
 			arrlist: {
@@ -230,7 +229,8 @@ export default {
 			optionssum: '',
 			shuliang: '',
 			article_content: '',
-			ischoose: 1
+			ischoose: 1,
+			packit:'',
 		};
 	},
 	/**
@@ -247,7 +247,7 @@ export default {
 		that.chuhuolistFun();
 		that.baozhuang();
 		that.guize();
-		
+		that.settingFun();
 	},
 	onShow() {
 		var that = this;
@@ -274,6 +274,7 @@ export default {
 		// #endif
 		this.dizhilist();
 		this.dldlist();
+		
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -300,6 +301,24 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		//设置
+		settingFun() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					this.packit = res.data.data.userclient.packit;
+					this.currentTab = this.packit.is_todoor==1?1:2;
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+			});
+		},
 		//验货规则
 		guize() {
 			var that = this;

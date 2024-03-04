@@ -27,11 +27,9 @@
 					<view class="my_xinshouxiadan_cont">
 						<view class="my_xinshouxiadan_title">
 							<image :src="imgUrl + '/dzx_img168.png'"></image>
-							<text>{{ $t("page_my_xinshouxiadan.first_text") }}</text>
+							<text>{{ newuserprocess.first_title }}</text>
 						</view>
-						<view class="my_xinshouxiadan_txt">{{
-              $t("page_my_xinshouxiadan.first_text_c")
-            }}</view>
+						<view class="my_xinshouxiadan_txt">{{ newuserprocess.first_remark }}</view>
 						<view class="my_xinshouxiadan_wenben" v-for="(item, index) in cangkulist">
 							<view class="my_xinshouxiadan_wenben_dis">
 								<view class="my_xinshouxiadan_wenben_t1">{{
@@ -52,11 +50,9 @@
 					<view class="my_xinshouxiadan_cont">
 						<view class="my_xinshouxiadan_title">
 							<image :src="imgUrl + '/dzx_img170.png'"></image>
-							<text>{{ $t("page_my_xinshouxiadan.second_text") }}</text>
+							<text>{{ newuserprocess.second_title }}</text>
 						</view>
-						<view class="my_xinshouxiadan_txt">{{
-              $t("page_my_xinshouxiadan.second_text_c")
-            }}</view>
+						<view class="my_xinshouxiadan_txt">{{ newuserprocess.second_remark }}</view>
 						<view class="my_xinshouxiadan_btns" @tap="tiaozhuans">{{
               $t("page_my_xinshouxiadan.Addition_goods")
             }}</view>
@@ -64,20 +60,16 @@
 					<view class="my_xinshouxiadan_cont">
 						<view class="my_xinshouxiadan_title">
 							<image :src="imgUrl + '/dzx_img170.png'"></image>
-							<text>{{ $t("page_my_xinshouxiadan.third_text") }}</text>
+							<text>{{ newuserprocess.third_title }}</text>
 						</view>
-						<view class="my_xinshouxiadan_txt">{{
-              $t("page_my_xinshouxiadan.third_text_c")
-            }}</view>
+						<view class="my_xinshouxiadan_txt">{{ newuserprocess.third_remark }}</view>
 					</view>
 					<view class="my_xinshouxiadan_cont">
 						<view class="my_xinshouxiadan_title">
 							<image :src="imgUrl + '/dzx_img171.png'"></image>
-							<text>{{ $t("page_my_xinshouxiadan.four_text") }}</text>
+							<text>{{ newuserprocess.fourth_title }}</text>
 						</view>
-						<view class="my_xinshouxiadan_txt">{{
-              $t("page_my_xinshouxiadan.four_text_c")
-            }}</view>
+						<view class="my_xinshouxiadan_txt">{{ newuserprocess.fourth_remark }}</view>
 					</view>
 				</view>
 			</view>
@@ -103,6 +95,7 @@
 				province: "",
 				city: "",
 				region: "",
+				newuserprocess:'',
 			};
 		},
 		/**
@@ -114,6 +107,7 @@
 		onShow() {
 			var that = this;
 			that.cangkulistFun();
+			that.settingFun();
 		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成
@@ -140,6 +134,34 @@
 		 */
 		onShareAppMessage: function() {},
 		methods: {
+			//设置
+			settingFun() {
+				var that = this;
+				var data = {
+					token: uni.getStorageSync('token')
+				};
+				request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					if (res.data.code == 1) {
+						that.newuserprocess= res.data.data.userclient.newuserprocess
+						uni.setStorageSync('setting', res.data.data.values);
+						uni.setStorageSync('paytype', res.data.data.paytype);
+						uni.setStorageSync('copyright', res.data.data.copyright);
+						uni.setStorageSync('userclient', res.data.data.userclient);
+						uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
+						uni.setStorageSync('price_mode', res.data.data.values.price_mode);
+						uni.setStorageSync('appname', res.data.data.values.name);
+						uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
+						uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
+						uni.setStorageSync('address_setting', res.data.data.values.address_setting);
+						uni.setStorageSync('menu_type', res.data.data.values.menu_type);
+					} else {
+						uni.showToast({
+							title: res.data.msg,
+							icon: 'none'
+						});
+					}
+				});
+			},
 			//跳转包裹预报
 			tiaozhuans() {
 				uni.navigateTo({

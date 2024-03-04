@@ -28,41 +28,37 @@
 								<swiper-item>
 									<view :class="'index_list_heji' + index">
 										<view class="my_fanyongdingdan_list">
-											<view class="my_fanyongdingdan_cont" v-for="(item, index) in list" :key="index">
+											<view class="my_fanyongdingdan_cont" v-for="(items, index) in list" :key="index">
 												<view class="my_fanyongdingdan_cont_title">
 													<view class="my_fanyongdingdan_cont_title_l">
 														<image :src="imgUrl + '/dzx_img161.png'"></image>
-														<text>{{ $t('page_my_fanyongdingdan.Order_time') }}：2021-12-22 22：:3:22</text>
+														<text>{{ $t("page_my_fanyongdingdan.Order_time") }} : {{ items.create_time }}</text>
 													</view>
 													<view class="my_fanyongdingdan_cont_title_r">{{ $t('page_my_fanyongdingdan.Account_received') }}</view>
 												</view>
 												<view class="my_fanyongdingdan_cont_list">
 													<view class="my_fanyongdingdan_cont_cont">
-														{{ $t('page_my_fanyongdingdan.shipping_country') }}
-														<text>{{ item['inpack']['country'] }}</text>
-													</view>
-													<view class="my_fanyongdingdan_cont_cont">
 														{{ $t('page_my_fanyongdingdan.Sending_route') }}
-														<text>{{ item['line_name'] }}</text>
+														<text>{{ items['line_name'] }}</text>
 													</view>
 													<view class="my_fanyongdingdan_cont_cont">
 														{{ $t('page_my_fanyongdingdan.chargeable_weight') }}
-														<text>{{ item['inpack']['cale_weight'] }}</text>
+														<text>{{ items['inpack']['cale_weight'] }}</text>
 													</view>
 													<view class="my_fanyongdingdan_cont_cont">
 														{{ $t('page_my_fanyongdingdan.order_number') }}
-														<text>{{ item['inpack']['order_sn'] }}</text>
+														<text>{{ items['inpack']['order_sn'] }}</text>
 													</view>
 													<view class="my_fanyongdingdan_cont_cont">
 														{{ $t('page_my_fanyongdingdan.Order_amount') }}
-														<text>{{ price_mode.unit }}{{ item['order_price'] }}{{ price_mode.unit }}</text>
+														<text>{{ price_mode.unit }}{{ items['order_price'] }}{{ price_mode.unit }}</text>
 													</view>
 												</view>
 												<view class="my_fanyongdingdan_cont_bottom">
 													<image :src="imgUrl + '/dzx_img162.png'"></image>
 													<view class="my_fanyongdingdan_cont_b1">
 														{{ $t('page_my_fanyongdingdan.income') }}
-														<text>{{ price_mode.unit }}{{ item['money'] }}</text>
+														<text>{{ price_mode.unit }}{{ items['money'] }}</text>
 													</view>
 												</view>
 											</view>
@@ -77,9 +73,7 @@
 		</view>
 	</view>
 </template>
-
 <script>
-// pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
 let request = require('../../../utils/require');
 export default {

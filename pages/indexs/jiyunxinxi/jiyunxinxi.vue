@@ -64,7 +64,7 @@
 					<view class="thh">
 						<view class="ths">{{ $t('page_jiyunxinxi.anticipated_tariff') }}</view>
 						<!-- 		<view class="ths"> &nbsp;&nbsp; </view> -->
-						<view class="ths" style="width: 69%; text-align: right">{{ xiangqingdetails.tariff ? xiangqingdetails.tariff : '未知' }}</view>
+						<view class="ths" style="width: 69%; text-align: left">{{ xiangqingdetails.tariff ? xiangqingdetails.tariff : '未知' }}</view>
 					</view>
 					<view class="thh">
 						<view class="ths">{{ setting.service_othername }}</view>

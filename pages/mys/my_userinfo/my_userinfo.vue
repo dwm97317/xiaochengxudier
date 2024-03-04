@@ -33,7 +33,7 @@
 							<text>{{ $t('page_userinfo.Contact_person') }}</text>
 						</view>
 						<view class="cangkuyuan_saomaruku_item2_r3">
-							<input type="text" @input="nickNameFun" :placeholder="$t('page_userinfo.nicknameplaceholder')" :value="userinfo.nickName" />
+							<input type="nickname" @input="nickNameFun" :placeholder="$t('page_userinfo.nicknameplaceholder')" :value="userinfo.nickName" />
 						</view>
 					</view>
 					<view class="cangkuyuan_saomaruku_item1_cont">

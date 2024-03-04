@@ -170,7 +170,7 @@ export default {
     console.log(options.yue, "yue");
   },
   onShow() {
-    this.getPaySetting();
+    this.getBalancePaySetting();
     var that = this;
     that.Recharge();
   },

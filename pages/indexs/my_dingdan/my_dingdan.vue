@@ -124,12 +124,7 @@
 															</view>
 															<view class="my_dingdan_txtcont" v-if="item.status != 1">
 																{{ $t('page_my_dingdan.payment_method') }}：
-																<text
-																	v-if="item.is_pay_type == 1">{{ $t('page_my_dingdan.wx_pay') }}</text>
-																<text
-																	v-if="item.is_pay_type == 2">{{ $t('page_my_dingdan.balance_payment') }}</text>
-																<text
-																	v-if="item.is_pay_type == 3">{{ $t('page_my_dingdan.hunter_pay') }}</text>
+																<text>{{ item.is_pay_type.text }}</text>
 															</view>
 															<view class="my_dingdan_txtcont">
 																{{ $t('page_my_dingdan.reporting_time') }}：

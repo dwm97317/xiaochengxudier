@@ -265,7 +265,8 @@ export default {
 		if(that.userclient.yubao.is_single==0){
 			that.baoguo_on = 1
 		}
-		that.getCountryName();
+		that.servicesetting();
+		// that.getCountryName();
 	},
 	onShow() {
 		var that = this;
@@ -285,7 +286,7 @@ export default {
 			this.shangpinids = currPage.ids
 			this.shangpinnames = currPage.names //返回商品品类
 		}
-		that.servicesetting();
+		
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -320,6 +321,9 @@ export default {
 			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.userclient = res.data.data.userclient
+					that.guojiaid = res.data.data.country.id
+					that.guojianame = res.data.data.country.title
+					that.country_id = res.data.data.country.id
 				} else {
 					uni.showToast({
 						title: res.data.msg,

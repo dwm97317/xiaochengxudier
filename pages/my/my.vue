@@ -3,7 +3,9 @@
 		<view class="index">
 			<view :class="'header ' + (banertrue ? 'header_lan' : '')" :style="'padding-top: ' + navH + 'px;'">
 				<view class="header_height" :style="'height:' + gaodu + 'px;line-height:' + gaodu + 'px;top:' + gaodutops + 'px;'">
-					<view class="index_h_cont3"><!-- <view class="index_wenben baise">{{$t('m.title')}}</view> --></view>
+					<view class="index_h_cont3">
+						<!-- <view class="index_wenben baise">{{$t('m.title')}}</view> -->
+					</view>
 				</view>
 				<view class="coloe_title">s</view>
 			</view>
@@ -12,7 +14,7 @@
 				<view class="my_top_cont">
 					<view  class="my_top" :style="switchFunlist.is_fyaoqing == 0 ? 'padding-bottom:10px' : ''" >
 						<!-- 微信授权手机号一键登录 -->
-						<!-- #ifdef H5 -->
+						<!-- #ifdef H5|| APP-PLUS -->
 						<view class="my_top_item1" v-if="islogin">
 							<view class="my_top_item1_l">
 								<!-- <button class="chooseAvatar" open-type="chooseAvatar" @chooseavatar="onChooseAvatar"></button> -->
@@ -26,8 +28,8 @@
 										<text v-if="yonghujuese.role_type != 0">{{ yonghujuese.role_name }}</text>
 										<text class="sharp" v-if="is_sharp == 1">{{ $t('page_my.head') }}</text>
 									</view>
-									<view class="my_top_item1_t2" v-if="switchFunlist.usercode_mode.is_show != 0">Code：{{ userarr.user_code }}</view>
-									<view class="my_top_item1_t2" v-if="switchFunlist.usercode_mode.is_show != 1">ID：{{ userarr.user_id }}</view>
+									<view class="my_top_item1_t2" v-if="switchFunlist && switchFunlist.usercode_mode.is_show != 0">Code：{{ userarr.user_code }}</view>
+									<view class="my_top_item1_t2" v-if="switchFunlist && switchFunlist.usercode_mode.is_show != 1">ID：{{ userarr.user_id }}</view>
 								</view>
 							</view>
 							<view
@@ -383,8 +385,18 @@
 		<view class="mobile_bind_layer" v-if="zhishi && switchFunlist.is_setnickname == 1">
 			<view class="nickname_bind">
 				<view class="mobile_tips">{{ $t('page_my.wechat_name_authorized') }}</view>
+				<view class="avatarUrlsf">
+					<view class="cangkuyuan_saomaruku_item1_cont_l">
+						<text>{{ $t('page_userinfo.avatarUrl') }}</text>
+					</view>
+					<view class="cangkuyuan_saomaruku_item2_r3">
+						<button class="chooseAvatar" open-type="chooseAvatar" @chooseavatar="onChooseAvatar"></button>
+						<image  class="avatarUrl" :src="userarr.avatarUrl ? userarr.avatarUrl : imgUrl + '/dzx_img94.png'" mode="aspectFill"></image>
+					</view>
+				</view>
+				
 				<view class="nickname_tips">
-					<input @input="inputnickname" @change="inputnickname" type="nickname" value="" :placeholder="$t('page_my.wechat_name')" />
+					<input type="nickname" @input="inputnickname" @change="inputnickname"  value="" :placeholder="$t('page_my.wechat_name')" />
 				</view>
 				<button type="primary" @tap="changenick()">{{ $t('page_my.bind_name') }}</button>
 			</view>
@@ -582,7 +594,10 @@ export default {
 									//动态插入内容到i18n
 									that.$i18n.setLocaleMessage(res.data.data.default, resE.data.data);
 									//本地语言开关切换
-									that.$i18n.locale = res.data.data.default;
+									if(uni.getStorageSync("lang")==''){
+										that.$i18n.locale = res.data.data.default;
+									}
+									
 								}
 								uni.hideLoading();
 							});
@@ -595,14 +610,22 @@ export default {
 				title:"退出成功"
 			})
 			uni.setStorageSync("token",'');
+			// #ifdef APP-PLUS
+				uni.navigateTo({
+					url:"/pages/mys/login/login"
+				})
+				return;
+			// #endif
 			 // #ifdef H5
 				location.reload()
+				return;
 			// #endif
 			// #ifndef H5
 				this.userarr = [];
 				this.yonghujuese= [];
 				this.reload();
 			// #endif
+			
 		},
 		reload() {
 		        // 页面重载
@@ -657,7 +680,6 @@ export default {
 							console.log(result, 78);
 							if (result.data.code == 1) {
 								window.location = result.data.data;
-								// this.getUrlCode();
 							}
 						});
 					}
@@ -896,6 +918,7 @@ export default {
 			request.post(`index.php?s=/api/user/detail&wxapp_id=` + uni.getStorageSync('web_id', param), param).then(result => {
 				if (result.data.code == 1) {
 					var data = result.data.data.userInfo;
+					uni.setStorageSync('userInfo', data);
 					if ((data.nickName == '微信用户' || data.nickName == ' ') && uni.getStorageSync('setting')['is_setnickname'] == 1) {
 						that.zhishi = true
 					}
