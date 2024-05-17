@@ -204,6 +204,38 @@
 								</view> -->
 							</view>
 						</view>
+						<view class="my_bottom_item1">
+							<view class="my_bottom_item1_title">
+								<view class="my_bottom_item1_t1">{{$t('page_my.shoporder')}}</view>
+							</view>
+							<view class="my_bottom_item1_list" style="padding: 0;">
+								<view class="my_bottom_item1_cont" @tap="goyemian"
+									data-url="/pages/order/index?type=all">
+									<image :src="imgUrl + '/dzx_img109.png'"></image>
+									<text>{{$t('page_my.quanbu')}}</text>
+								</view>
+								<view class="my_bottom_item1_cont" @tap="goyemian"
+									data-url="/pages/order/index?type=payment">
+									<image :src="imgUrl + '/dzx_img105.png'"></image>
+									<text>{{$t('page_my.daifukuan')}}</text>
+								</view>
+								<view class="my_bottom_item1_cont" @tap="goyemian"
+									data-url="/pages/order/index?type=delivery">
+									<image :src="imgUrl + '/dzx_img106.png'"></image>
+									<text>{{$t('page_my.daifahuo')}}</text>
+								</view>
+								<view class="my_bottom_item1_cont" @tap="goyemian"
+									data-url="/pages/order/index?type=received">
+									<image :src="imgUrl + '/dzx_img107.png'"></image>
+									<text>{{$t('page_my.zaituzhong')}}</text>
+								</view>
+								<view class="my_bottom_item1_cont" @tap="goyemian"
+									data-url="/pages/order/index?type=comment">
+									<image :src="imgUrl + '/dzx_img104.png'"></image>
+									<text>{{$t('page_my.yiwancheng')}}</text>
+								</view>
+							</view>
+						</view>
 						<view v-if="switchFunlist.is_fenxiao == 1 && islogin" class="my_bottom_item1">
 							<view class="my_bottom_item1_title">
 								<view class="my_bottom_item1_t1">{{ words.index.title.value }}</view>
@@ -734,6 +766,7 @@ export default {
 		},
 		changenick() {
 			var that = this;
+			console.log(that.nickname,888);
 			if (that.nickname == '') {
 				uni.showToast({
 					icon: 'none',

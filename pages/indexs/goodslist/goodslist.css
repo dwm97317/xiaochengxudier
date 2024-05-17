@@ -1,0 +1,106 @@
+.dizhi_item1_kong {
+    display: flex;
+    padding-top: 270rpx;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.dizhi_item1_kong image {
+    width: 582rpx;
+    height: 282rpx;
+}
+.dizhi_item1_kong text {
+    font-size: 28rpx;
+    margin-top: 24rpx;
+    font-weight: 400;
+    color: #666666;
+}
+page {
+    background: #f4f8fb;
+}
+.search{
+	padding: 20rpx 30rpx 0rpx 30rpx;
+}
+.search-box{
+	background: #ffffff;
+	display: flex;
+	align-items: center;
+	padding: 15rpx 30rpx;
+	border-radius: 50rpx;
+}
+.search-box input{
+    font-size: 32rpx;
+    color: #333;
+    margin-left: 15rpx;
+    width: 90%;
+}
+.search-box image{
+	width: 30rpx;
+	height: 32rpx;
+}
+.dizhi_item1_list {
+    padding: 20rpx 32rpx;
+}
+.dizhi_item1_cont {
+    margin-top: 20rpx;
+    background: #fff;
+    border-radius: 18rpx;
+}
+.dizhi_item1_cont_t {
+    display: flex;
+    align-items: center;
+    padding: 26rpx 20rpx;
+    justify-content: space-between;
+}
+.dizhi_item1_cont:first-child {
+    margin-top: 0;
+}
+.dizhi_item1_cont_t1 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.dizhi_item1_cont_t1 text{
+	padding: 0 10px;
+}
+.dizhi_item1_cont_t2 {
+    font-size: 26rpx;
+    margin-top: 22rpx;
+    font-weight: 400;
+    color: #333333;
+    line-height: 38rpx;
+	word-break: break-all;
+}
+.dizhi_item1_cont_t2 text{
+	padding: 0 10px;
+}
+.dizhi_item1_cont_l {
+    width: 100%;
+}
+.dizhi_item1_cont_r_btns {
+    font-size: 0;
+}
+.dizhi_item1_cont_r_btns image {
+    width: 34rpx;
+    height: 34rpx;
+}
+
+.dizhi_item1_cont_b {
+    padding: 20rpx;
+    border-top: 1px solid #efefef;
+    display: flex;
+    justify-content: flex-end;
+}
+.dizhi_item1_cont_shan {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #999999;
+}
+.dizhi_item1_cont_moren {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #999999;
+	margin-right: 20rpx;
+	color: #3375ff;
+}
+

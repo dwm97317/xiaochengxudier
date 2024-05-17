@@ -1,0 +1,5 @@
+@import '../../components/diy/index.css'; /* diy组件 */
+
+page {
+    background: #fff !important;
+}

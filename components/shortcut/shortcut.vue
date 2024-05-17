@@ -1,39 +1,39 @@
 <template>
     <view class="shortcut" :style="'right: ' + right + '; bottom: ' + bottom + ';'">
         <!-- 首页 -->
-<!--        <view @tap="_onTargetPage" data-index="0">
+<!--       <view @tap="_onTargetPage" data-index="0">
             <button formType="submit"  :class="'nav-item btn-normal ' + (isShow ? 'show_80' : transparent ? '' : 'hide_80')">
                 <text class="iconfont icon-home"></text>
             </button>
         </view> -->
 
         <!-- 分类页 -->
-<!--        <view @tap="_onTargetPage" data-index="1">
+<!--       <view @tap="_onTargetPage" data-index="1">
             <button formType="submit"  :class="'nav-item btn-normal ' + (isShow ? 'show_60' : transparent ? '' : 'hide_60')">
                 <text class="iconfont icon-cate"></text>
             </button>
         </view> -->
 
         <!-- 购物车 -->
-<!--        <view @tap="_onTargetPage" data-index="2">
+<!--       <view @tap="_onTargetPage" data-index="2">
             <button formType="submit"  :class="'nav-item btn-normal ' + (isShow ? 'show_40' : transparent ? '' : 'hide_40')">
                 <text class="iconfont icon-cart"></text>
             </button>
         </view> -->
 
         <!-- 个人中心 -->
-        <view @tap="_onTargetPage" data-index="3">
+<!--        <view @tap="_onTargetPage" data-index="3">
             <button formType="submit"  :class="'nav-item btn-normal ' + (isShow ? 'show_20' : transparent ? '' : 'hide_20')">
                 <text class="iconfont icon-profile"></text>
             </button>
-        </view>
+        </view> -->
 
         <!-- 显示隐藏开关 -->
-        <form @submit="_onToggleShow" :report-submit="true">
+<!--        <form @submit="_onToggleShow" :report-submit="true">
             <button formType="submit" :class="'nav-item nav-item__switch btn-normal ' + (isShow ? 'shortcut_click_show' : '')">
                 <text class="iconfont icon-daohang"></text>
             </button>
-        </form>
+        </form> -->
     </view>
 </template>
 
@@ -95,5 +95,5 @@ export default {
 };
 </script>
 <style>
-@import './shortcut.css';
+/* @import './shortcut.css'; */
 </style>

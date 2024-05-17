@@ -81,6 +81,16 @@
 							<input type="text" :placeholder="$t('page_pintuans_dizhi_add.placeholder6')" :value="userchengshi" @input="userchengshiFun" />
 						</view>
 					</view>
+					<view class="dizhi_add_cont" v-if="address_setting.is_region == 1">
+						<view class="dizhi_add_cont_t1">
+							<span class="bitian">*</span>
+							{{ $t('page_pintuans_dizhi_add.region') }}
+						</view>
+						<view class="dizhi_add_cont_r">
+							<input type="text" :placeholder="$t('page_pintuans_dizhi_add.placeholder12')" :value="district" @input="districtFun" />
+						</view>
+					</view>
+					
 					<view class="dizhi_add_cont" v-if="address_setting.is_street == 1">
 						<view class="dizhi_add_cont_t1">
 							<span class="bitian">*</span>
@@ -174,6 +184,7 @@ export default {
 			identitycard: '',
 			usercode: '',
 			userdoor: '',
+			district:'',
 			clearancecode: '',
 			useremils: '',
 			type: 0,
@@ -262,6 +273,10 @@ export default {
 		userchengshiFun(e) {
 			this.userchengshi= e.detail.value
 		},
+		
+		districtFun(e) {
+			this.district = e.detail.value
+		},
 
 		userstreeFun(e) {
 			this.userstree= e.detail.value
@@ -318,6 +333,7 @@ export default {
 					clearancecode: that.clearancecode,
 					detail: that.useraddress,
 					region: strings,
+					district:that.district,
 					door: that.userdoor,
 					userstree: that.userstree,
 					code: that.usercode,
@@ -346,6 +362,16 @@ export default {
 					if (that.userchengshi == ' ' || that.userchengshi == '') {
 						uni.showToast({
 							title: '城市必填',
+							icon: 'none'
+						});
+						return;
+					}
+				}
+		
+				if (that.address_setting.is_region == 1) {
+					if (that.district == ' ' || that.district == '') {
+						uni.showToast({
+							title: '区必填',
 							icon: 'none'
 						});
 						return;
@@ -441,6 +467,7 @@ export default {
 					detail: that.useraddress,
 					country_id: that.guojiaid,
 					region: strings,
+					district:that.district,
 					door: that.userdoor,
 					userstree: that.userstree,
 					code: that.usercode,
@@ -473,7 +500,16 @@ export default {
 						return;
 					}
 				}
-
+				
+				if (that.address_setting.is_region == 1) {
+					if (that.district == ' ' || that.district == '') {
+						uni.showToast({
+							title: '区必填',
+							icon: 'none'
+						});
+						return;
+					}
+				}
 				if (data.phone == ' ' || data.phone == '') {
 					uni.showToast({
 						title: '手机号必填',
@@ -589,6 +625,7 @@ export default {
 					that.clearancecode= xinxi.clearancecode
 					that.identitycard=xinxi.identitycard
 					that.telcode= xinxi.tel_code
+					that.district = xinxi.region
 					that.usercode= xinxi.code
 					that.userdoor= xinxi.door
 					that.useremils= xinxi.email

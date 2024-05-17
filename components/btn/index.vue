@@ -54,17 +54,17 @@ export default {
         return {
             inGroup: false,
             isLast: false,
-            openType: '',
-            appParameter: '',
-            hoverStopPropagation: 0,
-            hoverStartTime: '',
-            hoverStayTime: '',
-            lang: '',
-            sessionFrom: '',
-            sendMessageTitle: '',
-            sendMessagePath: '',
-            sendMessageImg: '',
-            showMessageCard: ''
+            // openType: '',
+            // appParameter: '',
+            // hoverStopPropagation: 0,
+            // hoverStartTime: '',
+            // hoverStayTime: '',
+            // lang: '',
+            // sessionFrom: '',
+            // sendMessageTitle: '',
+            // sendMessagePath: '',
+            // sendMessageImg: '',
+            // showMessageCard: ''
         };
     },
     externalClasses: ['custom-class', 'theme-class'],

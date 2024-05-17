@@ -4,6 +4,44 @@
       "path": "pages/index/index",
       "style": {}
     },
+	{
+	  "path": "pages/home/index",
+	  "style": {}
+	},
+	{
+		"path": "pages/goods/index",
+		"style": {}
+	},
+	{
+		"path": "pages/category/list",
+		"style": {}
+	},
+	{
+		"path": "pages/category/index",
+		"style": {}
+	},
+	{
+		"path": "pages/indexs/goodslist/goodslist",
+		"style": {}
+	},
+	{
+		"path": "pages/flow/checkout",
+		"style": {
+		  "navigationBarTextStyle": "white"
+		}
+	},
+	{
+		"path": "pages/flow/index",
+		"style": {}
+	},
+	{
+		"path": "pages/search/index",
+		"style": {}
+	},
+	{
+		"path": "pages/goods/comment/comment",
+		"style": {}
+	},
     {
       "path": "pages/pintuan/pintuan",
       "style": {

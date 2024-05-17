@@ -76,7 +76,9 @@
 								<text>{{ shuliang }}</text>
 								{{ $t('page_my_querendb.piece') }}，
 								<text>{{ optionssum }}</text>
-								{{ weight_mode.unit }}
+								{{ weight_mode.unit }}，
+								<text>{{ free }}</text>
+								({{ $t('page_my_querendb.yugufree') }})
 							</view>
 						</view>
 						<view class="my_querendb_item2_cont">
@@ -226,22 +228,22 @@ export default {
 			},
 
 			optionsid: '',
-			optionssum: '',
-			shuliang: '',
+			optionssum: 0,
+			shuliang: 0,
 			article_content: '',
 			ischoose: 1,
 			packit:'',
+			free:0
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
 	 */ onLoad(options) {
-		console.log(7654);
+		console.log(options,7654);
 		var that = this;
 		that.optionsid = options.id
 		that.optionssum = options.sum
 		that.shuliang = options.shuliang
-
 		that.dizhilist();
 		that.dldlist();
 		that.chuhuolistFun();
@@ -301,6 +303,27 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		//计算费用
+		getFree(){
+			var that = this;
+			console.log(that.chuhuoarr,88866);
+			var data = {
+				weight:that.optionssum,
+				pack_ids: that.current.join(','),
+				line_id:that.chuhuoarr[that.index].id,
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/page/getLineWegihtfree&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.free = res.data.data;
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+			});
+		},
 		//设置
 		settingFun() {
 			var that = this;
@@ -426,7 +449,7 @@ export default {
 
 			that.current = current
 			that.baozhuanglist =  baozhuanglist
-			console.log(current, '?current');
+			that.getFree();
 		},
 
 		//包装服务
@@ -446,7 +469,6 @@ export default {
 		//出货渠道列表
 		chuhuolistFun() {
 			var that = this;
-
 			var data = {
 				token: uni.getStorageSync('token'),
 				address_id: that.address_id
@@ -463,6 +485,7 @@ export default {
 					console.log(arrlist, 'arrlist?');
 					that.chuhuoarr = res.data.data.data
 					that.chuhuolist = arrlist
+					that.getFree();
 				}
 			});
 		},
@@ -471,6 +494,7 @@ export default {
 		bindPickerChange: function(e) {
 			console.log('picker发送选择改变，携带值为', e.detail.value);
 			this.index = e.detail.value
+			this.getFree();
 		},
 
 		//跳转选择地址

@@ -2,30 +2,40 @@ page {
     background: #f4f8fb;
 }
 .yunfeigusuan_item2_list {
-    display: flex;
     align-items: center;
     justify-content: space-between;
     padding-bottom: 32rpx;
 }
 .yunfeigusuan_item2_cont {
-    width: 24%;
+	width: 96%;
     height: 90rpx;
-    background: #f5f5f3;
+    background: #f1f1f1;
     border-radius: 10rpx;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: end;
+    margin: 1%;
+	padding-left: 10px;
+}
+.cangkuyuan_saomaruku_item2_r1 {
+    display: flex;
+    align-items: center;
+    background: #ff9e00;
+    padding: 24rpx 24rpx;
+    margin-left: 5px;
+}
+.cangkuyuan_saomaruku_item2_r1 image {
+    width: 30rpx;
+    height: 30rpx;
 }
 .yunfeigusuan_item2_cont input {
-    font-size: 28rpx;
-    font-weight: 400;
-    height: 114rpx;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #333333;
-    width: 100%;
-    text-align: center;
+     font-size: 28rpx;
+     font-weight: 400;
+     height: 114rpx;
+     /* display: flex; */
+     align-items: center;
+     color: #333333;
+     width: 100%;
 }
 .cangkuyuan_saomaruku_item1_cont2 {
     border-bottom: 1px solid #efefef;
@@ -138,11 +148,13 @@ page {
     margin-left: 16rpx;
     font-weight: 400;
     color: #333333;
+	vertical-align: super;
 }
 .baoguo_item2_cont_r,
 .baoguo_item2_cont_l {
     display: flex;
     align-items: center;
+	justify-content: space-between;
 }
 .baoguo_item2_cont_r image {
     width: 14rpx;
@@ -160,9 +172,9 @@ page {
     padding: 30rpx 0;
 }
 .baoguo_item2_cont_txttb {
-    padding: 12rpx 24rpx;
+    padding: 12rpx 0;
     border-radius: 10rpx;
-    margin-top: 16rpx;
+    margin-top: 20rpx;
 }
 .baoguo_item2_cont_txt {
     margin-left: 62rpx;

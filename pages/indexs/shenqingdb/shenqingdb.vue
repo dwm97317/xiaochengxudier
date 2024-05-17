@@ -132,16 +132,14 @@ export default {
 		var that = this;
 		that.current = []
 		that.weight =  []
-		that.arrlist= []
-		that.shangpinpinlei();
 		that.checkuserinfo();
 	},
 	onShow() {
 		var that = this;
-
 		that.page= 1
 		that.isshows= false
-	
+		that.arrlist= []
+		that.shangpinpinlei();
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -270,7 +268,7 @@ export default {
 			that.current= cunruids
 			that.weight = weight,
 			that.arrlist = arrlist
-
+			
 			if (cunruids.length == arrlist.length) {
 				that.isshows = true
 			} else {
@@ -311,7 +309,6 @@ export default {
 				});
 			} else {
 				var sum = 0;
-
 				for (var i = 0; i < this.weight.length; i++) {
 					sum += this.weight[i];
 				}
@@ -322,6 +319,8 @@ export default {
 					url: '/pages/mys/my_querendb/my_querendb?id=' + strings + '&sum=' + sum + '&shuliang=' + this.current.length
 				});
 			}
+			this.current =[];
+			this.weight = [];
 		},
 
 		jumpzuo() {

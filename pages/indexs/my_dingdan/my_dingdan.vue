@@ -93,9 +93,9 @@
 																{{ $t('page_my_dingdan.tnternational_tracking_number') }}：
 																<text>{{ item.t_order_sn ? item.t_order_sn : $t('page_my_dingdan.not_yet_generated') }}</text>
 															</view>
-															<view class="my_dingdan_txtcont">
+															<view class="my_dingdan_txtcont" v-if="item.country">
 																{{ $t('page_my_dingdan.shipping_country') }}：
-																<text>{{ item.country }}</text>
+																<text>{{item.country.title }}</text>
 															</view>
 															<view class="my_dingdan_txtcont">
 																{{ $t('page_my_dingdan.number_of_packages') }}：

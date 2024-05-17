@@ -172,8 +172,11 @@ export default {
 	 * 生命周期函数--监听页面加载
 	 */ onLoad(options) {
 		var that = this;
+		console.log(options,89)
 		that.optionsid = options.id
+		that.optionstype = options.type
 		that.pinlunxinxiFun();
+		
 	},
 	onShow() {
 		var that = this;
@@ -217,7 +220,8 @@ export default {
 				service: that.shuliang3
 			};
 			var data = {
-				order_id: that.pinlunxinxi.id,
+				order_id: that.optionsid,
+				common_type :that.optionstype?that.optionstype:1,
 				//订单ID
 				content: that.beizhu,
 				//备注信息
@@ -262,7 +266,6 @@ export default {
 			request.post(`index.php?s=/api/package/commentOrder&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.pinlunxinxi = res.data.data
-					console.log(res, 'res????');
 				}
 			});
 		},

@@ -93,27 +93,27 @@
 
             <!-- 拼团商品 -->
 
-            <block v-if="item.type === 'sharingGoods'">
+           <!-- <block v-if="item.type === 'sharingGoods'">
                 <diy-sharingGoods :itemIndex="itemIndex" :itemStyle="item.style" :dataList="item.data"></diy-sharingGoods>
-            </block>
+            </block> -->
 
             <!-- 砍价商品 -->
 
-            <block v-if="item.type === 'bargainGoods'">
+            <!-- <block v-if="item.type === 'bargainGoods'">
                 <diy-bargainGoods :itemIndex="itemIndex" :itemStyle="item.style" :dataList="item.data"></diy-bargainGoods>
-            </block>
+            </block> -->
 
             <!-- 秒杀商品 -->
 
-            <block v-if="item.type === 'sharpGoods'">
+            <!-- <block v-if="item.type === 'sharpGoods'">
                 <diy-sharpGoods :itemIndex="itemIndex" :itemStyle="item.style" :data="item.data"></diy-sharpGoods>
-            </block>
+            </block> -->
 
             <!-- 线下门店 -->
 
-            <block v-if="item.type === 'shop'">
+            <!-- <block v-if="item.type === 'shop'">
                 <diy-shop :itemIndex="itemIndex" :itemStyle="item.style" :dataList="item.data"></diy-shop>
-            </block>
+            </block> -->
 
             <!-- 关注公众号 -->
 
@@ -125,51 +125,50 @@
 </template>
 
 <script>
-// import diyBanner from './banner/banner';
-// import diySearch from './search/search';
-// import diyImageSingle from './imageSingle/imageSingle';
-// import diyVideo from './video/video';
-// import diyArticle from './article/article';
-// import diySpecial from './special/index';
-// import diyBlank from './blank/blank';
-// import diyGuide from './guide/guide';
-// import diyNavBar from './navBar/navBar';
-// import diyWindow from './window/window';
-// import diyGoods from './goods/goods';
-// import diyCoupon from './coupon/coupon';
-// import diyNotice from './notice/notice';
-// import diyService from './service/service';
-// import diyRichText from './richText/richText';
-// import diySharingGoods from './sharingGoods/sharingGoods';
-// import diyBargainGoods from './bargainGoods/index';
-// import diySharpGoods from './sharpGoods/index';
-// import diyShop from './shop/index';
-// import diyOfficialAccount from './officialAccount/index';
-<!-- export default {
+import diyBanner from './banner/banner.vue';
+import diySearch from './search/search.vue';
+import diyImageSingle from './imageSingle/imageSingle.vue';
+import diyVideo from './video/video.vue';
+import diyArticle from './article/article.vue';
+import diySpecial from './special/index.vue';
+import diyBlank from './blank/blank.vue';
+import diyGuide from './guide/guide.vue';
+import diyNavBar from './navBar/navBar.vue';
+import diyWindow from './window/window.vue';
+import diyGoods from './goods/goods.vue';
+import diyCoupon from './coupon/coupon.vue';
+import diyNotice from './notice/notice.vue';
+import diyService from './service/service.vue';
+import diyRichText from './richText/richText.vue';
+// import diySharingGoods from './sharingGoods/sharingGoods.vue';
+// import diyBargainGoods from './bargainGoods/index.vue';
+// import diySharpGoods from './sharpGoods/index.vue';
+import diyShop from './shop/index.vue';
+import diyOfficialAccount from './officialAccount/index.vue';
+export default {
     data() {
-        return {};
+        return {
+			menu_type: uni.getStorageSync('menu_type'),
+		};
     },
     components: {
-        // diyBanner,
-        // diySearch,
-        // diyImageSingle,
-        // diyVideo,
-        // diyArticle,
-        // diySpecial,
-        // diyBlank,
-        // diyGuide,
-        // diyNavBar,
-        // diyWindow,
-        // diyGoods,
-        // diyCoupon,
-        // diyNotice,
-        // diyService,
-        // diyRichText,
-        // diySharingGoods,
-        // diyBargainGoods,
-        // diySharpGoods,
-        // diyShop,
-        // diyOfficialAccount
+        diyBanner,
+        diySearch,
+        diyImageSingle,
+        diyVideo,
+        diyArticle,
+        diySpecial,
+        diyBlank,
+        diyGuide,
+        diyNavBar,
+        diyWindow,
+        diyGoods,
+        diyCoupon,
+        diyNotice,
+        diyService,
+        diyRichText,
+        diyOfficialAccount,
+		diyShop,
     },
     options: {},
     /**
@@ -184,4 +183,3 @@
 <style>
 @import './index.css';
 </style>
- -->

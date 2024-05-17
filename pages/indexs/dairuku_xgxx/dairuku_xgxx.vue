@@ -73,7 +73,7 @@
 									<th>数量</th>
 									<th>操作</th>
 								</table>
-								<view  class="yunfeigusuan_item2_list" v-for="(goods,index) in arrlist.item">
+								<view  class="yunfeigusuan_item2_list" v-for="(goods,index) in goodslist">
 									<view class="yunfeigusuan_item2_cont">
 										<input type="text" :placeholder="$t('page_baoguoyg.pinming')" :data-index="index" :value="goods.goods_name" @input="pinmingFun"/>
 									</view>
@@ -180,11 +180,7 @@ export default {
 			optionsid: '',
 			kuaidilist: '',
 			cangkuarr: '',
-			goods:{
-				goods_name:'',
-				one_price:'',
-				product_num:''
-			}
+			goodslist: [{goods_name:'',one_price:'',product_num:''}],
 		};
 	},
 	/**
@@ -238,18 +234,51 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		deleteData(e){
+			this.goodslist.splice(e,1);
+		},
+		async getData() {
+		  try {
+			var a = [{goods_name:'',one_price:'',product_num:''}];
+			console.log(this.goodslist,6600);
+			const res = this.goodslist.concat(a);
+			console.log(a,7700);
+			console.log(res,8800);
+			this.goodslist = res;
+		  } catch (err) {
+			console.error(err)
+		  }
+		},
 		pinmingFun(e){
 			var index = e.currentTarget.dataset.index;
-			this.goods[index].pinming = e.detail.value;
-			console.log(this.goods,990099);
+			this.goodslist[index].goods_name = e.detail.value;
+			console.log(this.goodslist,990099);
 		},
 		danjiaFun(e){
 			var index = e.currentTarget.dataset.index;
-			this.goods[index].danjia = e.detail.value;
+			this.goodslist[index].one_price = e.detail.value;
+			
+			this.shangpinjiazhi = 0;
+			if(this.goodslist.length==0){
+				this.shangpinjiazhi = this.goodslist[index].one_price * this.goodslist[index].product_num
+			}else{
+				for (var i = 0; i < this.goodslist.length; i++) {
+					this.shangpinjiazhi += this.goodslist[i].one_price * this.goodslist[i].product_num
+				}
+			}
 		},
 		shuliangFun(e){
 			var index = e.currentTarget.dataset.index;
-			this.goods[index].shuliang = e.detail.value;
+			this.goodslist[index].product_num = e.detail.value;
+			this.shangpinjiazhi = 0;
+			console.log(this.goodslist.length,897)
+			if(this.goodslist.length==0){
+				this.shangpinjiazhi = this.goodslist[index].one_price * this.goodslist[index].product_num
+			}else{
+				for (var i = 0; i < this.goodslist.length; i++) {
+					this.shangpinjiazhi += this.goodslist[i].one_price * this.goodslist[i].product_num
+				}
+			}
 		},
 		servicesetting(){
 			var that = this;
@@ -285,6 +314,9 @@ export default {
 			request.post(`index.php?s=/api/package/details&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.arrlist= res.data.data
+					if(res.data.data.item.length >0){
+						that.goodslist = res.data.data.item 
+					}
 					that.shangpinjiazhi= res.data.data.price
 					that.shangpinbeizhu= res.data.data.remark
 					that.baoguodanhao= res.data.data.express_num
@@ -302,12 +334,22 @@ export default {
 			var shangpin = '';
 			console.log(this.goods,7656);
 			if (that.guojiaid == '') {
+				if(that.arrlist.country ==null){
+					uni.showToast({
+						title:"请选择国家"
+					})
+				}
 				guojiaid = that.arrlist.country.id;
 			} else {
 				guojiaid = that.guojiaid;
 			}
 
 			if (that.indexkd == null) {
+				if(that.arrlist.express_id ==0){
+					uni.showToast({
+						title:"请选择快递"
+					})
+				}
 				kuaidiid = that.arrlist.express_id;
 			} else {
 				kuaidiid = that.kuaidilist[that.indexkd].express_id;
@@ -342,7 +384,8 @@ export default {
 				//商品备注
 				token: uni.getStorageSync('token'),
 				//token用户登录凭证
-				id: that.optionsid //id
+				id: that.optionsid ,//id
+				goodslist:that.goodslist,
 			};
 			request.post(`index.php?s=/api/package/packageUpdate&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {

@@ -1,9 +1,11 @@
 module.exports = {
   name: "集小运",
   // siteroot: 'https://zhuanyun.longxiaozhi.com/',    // 记得带上斜杠，避免路径出错
-  siteroot: "https://zhuanyun.sllowly.cn/",
+  // siteroot: "https://kami.longxiaozhi.cn/",
   // siteroot: "https://www.timoexpress.com.cn/",
-
+  // siteroot: "https://haichen.sllowly.cn/",
+  siteroot: "https://zhuanyun.sllowly.cn/",
+  // siteroot: "https://transport.sllowly.cn/",
   uniacid: "10001",
   /**
    * 是否启用H5端多开

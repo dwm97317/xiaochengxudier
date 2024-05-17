@@ -109,9 +109,9 @@
 						<view class="jiyunxinxi_item1_t2">{{ xiangqingdetails.length_limit ? xiangqingdetails.length_limit : '' }}</view>
 					</view>
 				</view>
-				<view class="jiyunxinxi_item1" v-if="line_content">
+				<view class="jiyunxinxi_item1" v-if="xiangqingdetails.line_content">
 					<view class="jiyunxinxi_item1_t1" style="padding-bottom: 20px">{{ $t('page_jiyunxinxi.more_rules') }}</view>
-					<rich-text :nodes="line_content ? line_content : ''"></rich-text>
+					<rich-text :nodes="xiangqingdetails.line_content ? xiangqingdetails.line_content : ''"></rich-text>
 				</view>
 			</view>
 		</view>
@@ -205,7 +205,7 @@ export default {
 			request.get(`index.php?s=/api/page/lineDetails&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.xiangqingdetails= res.data.data,
-					that.line_content= res.data.data.line_content.replace(/\<img/gi, '<img style="max-width:100%;height:auto;display:block;"')
+					that.xiangqingdetails.line_content= res.data.data.line_content.replace(/\<img/gi, '<img style="max-width:100%;height:auto;display:block;"')
 						
 					console.log(res, 'res????');
 				}

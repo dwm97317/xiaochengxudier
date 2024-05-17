@@ -107,6 +107,32 @@
 					</view>
 				</view>
 			</view>
+			<view class="menu_content" v-if="showmenu == 50">
+				<view class="menu_content_list">
+					<view class="menu_content_dis" style="width: 100%">
+						<view class="menu_content_cont" @tap="jump_indexs">
+							<view class="menu_content_img"><image :src="imgUrl + (current == 0 ? 'dzx_imgs11.png' : 'dzx_imgs1.png')"></image></view>
+							<view :style="'color:' + (current == 0 ? '#393939' : '#666')" class="menu_content_txt">{{ $t('tabbar.home') }}</view>
+						</view>
+						<view class="menu_content_cont" @tap="jump_chaxun">
+							<view class="menu_content_img"><image :src="imgUrl + (current == 1 ? 'dzx_imgs22.png' : 'dzx_imgs2.png')"></image></view>
+							<view :style="'color:' + (current == 1 ? '#393939' : '#666')" class="menu_content_txt">{{ $t('tabbar.search') }}</view>
+						</view>
+						<view class="menu_content_cont" @tap="jump_yunfei">
+							<view class="menu_content_img"><image :src="imgUrl + (current == 3 ? 'dzx_imgs33.png' : 'dzx_imgs3.png')"></image></view>
+							<view :style="'color:' + (current == 3 ? '#393939' : '#666')" class="menu_content_txt">{{ $t('tabbar.freight') }}</view>
+						</view>
+						<view class="menu_content_cont" @tap="jump_shop">
+							<view class="menu_content_img"><image :src="imgUrl + (current == 5 ? 'shopping-fill_select.png' : 'shopping-fill.png')"></image></view>
+							<view :style="'color:' + (current == 5 ? '#393939' : '#666')" class="menu_content_txt">{{ $t('tabbar.shop') }}</view>
+						</view>
+						<view class="menu_content_cont" @tap="jump_personal">
+							<view class="menu_content_img"><image :src="imgUrl + (current == 4 ? 'dzx_imgs44.png' : 'dzx_imgs4.png')"></image></view>
+							<view :style="'color:' + (current == 4 ? '#393939' : '#666')" class="menu_content_txt">{{ $t('tabbar.mine') }}</view>
+						</view>
+					</view>
+				</view>
+			</view>
 			<!---fffff-->
 			<view class="index_tankuangs" v-if="tankuangisshows">
 				<view class="index_tankuangs_tan">
@@ -225,6 +251,12 @@ export default {
 		jump_yunfei(e) {
 			uni.navigateTo({
 				url: '/pages/indexs/yunfeigusuan/yunfeigusuan'
+			});
+		},
+		
+		jump_shop(e) {
+			uni.navigateTo({
+				url: '/pages/home/index'
 			});
 		},
 

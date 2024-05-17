@@ -15,6 +15,9 @@ export const zhHans = {
     apply_for_packaging: "申请打包",
     submit_package_request: "提交打包申请",
   },
+  page_goodslist:{
+	  goodstitle:"物品列表"
+  },
   page_index: {
     bestRoute: "最佳路线",
 	allRoute: "所有路线",

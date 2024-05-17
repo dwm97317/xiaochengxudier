@@ -151,27 +151,23 @@
           </view>
           <view class="my_dingdan_details_item2_dis">
             <image :src="imgUrl + '/dzx_img51.png'"></image>
-            <text
-              >{{ $t("page_my_dingdan_details.Payment_status")
-              }}{{ xiangqingdetail.is_pay == 1 ? "已支付" : "未支付" }}</text
-            >
+            <text>{{ $t("page_my_dingdan_details.Payment_status")}}{{ xiangqingdetail.is_pay == 1 ? "已支付" : "未支付" }}</text>
           </view>
+		  <!-- 包裹明细列表 -->
           <view class="my_dingdan_details_item2_title">
             <image :src="imgUrl + '/dzx_img47.png'"></image>
             <text>{{ $t("page_my_dingdan_details.package_information") }}</text>
           </view>
-          <view
-            class="my_dingdan_details_item2_list"
-            v-for="(item, index) in xiangqingdetail.item"
-            :key="index"
-          >
+          <view class="my_dingdan_details_item2_list" v-for="(items, index) in xiangqingdetail.package" :key="index">
+			<uni-collapse ref="collapse" v-model="value">  
+			<uni-collapse-item :title="$t('page_my_dingdan_details.parcel_no') + '：' + items.express_num" show-animation="true"> 
             <view class="my_dingdan_details_item2_cont">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img23.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.parcel_no") }}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text>{{ item && item.express_num }}</text>
+                <text>{{ items && items.express_num }}</text>
               </view>
             </view>
 
@@ -184,96 +180,81 @@
               </view>
               <view class="my_dingdan_details_item2_r">
                 <text>{{
-                  item.express_name
-                    ? item.express_name
+                  items.express_name
+                    ? items.express_name
                     : $t("page_my_dingdan_details.other")
                 }}</text>
               </view>
             </view>
-
-            <view class="my_dingdan_details_item2_cont">
-              <view class="my_dingdan_details_item2_l">
-                <image :src="imgUrl + '/dzx_img28.png'"></image>
-                <text>{{
-                  $t("page_my_dingdan_details.commodity_category")
-                }}</text>
-              </view>
-              <view class="my_dingdan_details_item2_r">
-                <text>{{ item.class_name }}</text>
-              </view>
-            </view>
+			<!-- 包裹内容 -->
+			<view class="my_dingdan_details_item2_cont" v-for="(item, index) in items.packitem" :key="index">
+			  <view class="my_dingdan_details_item2_l">
+				<image :src="imgUrl + '/dzx_img28.png'"></image>
+				<text>{{ $t("page_my_dingdan_details.commodity_category") }}</text>
+			  </view>
+			  <view class="my_dingdan_details_item2_r" @click="tiaozhuan(items.id)">
+				<text style="color: #3375ff ;">{{ $t("page_my_dingdan_details.chakanmingxi") }}</text>
+			  </view>
+			</view>
+			
             <view class="my_dingdan_details_item2_cont">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img30.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.long_w_h_w") }}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text
-                  >{{ item.length }}/{{ item.width }}/{{ item.height }}/{{
-                    item.weight
-                  }}</text
-                >
+                <text>{{ items.length }}/{{ items.width }}/{{ items.height }}/{{ items.weight }}</text>
               </view>
             </view>
+			
             <view class="my_dingdan_details_item2_cont">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img50.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.storage_time") }}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text>{{ item.entering_warehouse_time }}</text>
+                <text>{{ items.entering_warehouse_time }}</text>
               </view>
             </view>
 
             <view
               class="my_dingdan_details_item2_cont"
-              v-if="item.remark != ''"
+              v-if="items.remark != ''"
             >
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img30.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.remarks") }}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text>{{ item.remark ? item.remark : "" }}</text>
+                <text>{{ items.remark ? items.remark : "" }}</text>
               </view>
             </view>
-
-            <view
-              class="my_dingdan_details_item2_cont"
-              style="display: block"
-              v-if="item.packageimage != ''"
-            >
+			
+			<!-- 包裹图片	 -->
+            <view class="my_dingdan_details_item2_cont" style="display: block" v-if="items.packageimage != ''">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img30.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.package_image") }}</text>
               </view>
-              <view
-                style="overflow: scroll"
-                class="my_dingdan_details_item2_r"
-                :data-url="item"
-                @click="previewImageplus"
-              >
+              <view style="overflow: scroll" class="my_dingdan_details_item2_r" :data-url="items" @click="previewImageplus">
                 <view
                   class="index_item5_cont_bottom_imgs"
-                  v-for="(item, index1) in item.packageimage"
+                  v-for="(item, index1) in items.packageimage"
                   :key="index1"
                   :data-url="item"
                   :data-index="index1"
-                  @click="getIndex"
-                >
-                  <image
-                    :src="item && item.file_path"
-                    mode="aspectFill"
-                  ></image>
+                  @click="getIndex">
+                  <image :src="item && item.file_path" mode="aspectFill"></image>
                 </view>
               </view>
+			</view> 
+			</uni-collapse-item>
+			</uni-collapse> 
             </view>
-
-            <view
-              style="background: #eee; height: 1px; margin-bottom: 15px"
-            ></view>
+            <view style="background: #eee; height: 1px; margin-bottom: 15px"></view>
           </view>
         </view>
+		<!-- 线路信息 -->
         <view class="my_dingdan_details_item3">
           <view class="my_dingdan_details_item2_title">
             <image :src="imgUrl + '/dzx_img47.png'"></image>
@@ -281,7 +262,7 @@
           </view>
           <view class="my_dingdan_details_item3_dis">
             <image
-              :src="xiangqingdetail.image && xiangqingdetail.image.file_path"
+              :src="xiangqingdetail.line.image && xiangqingdetail.line.image.file_path"
               mode="aspectFill"
             ></image>
             <view class="my_dingdan_details_item3_txt">
@@ -342,7 +323,6 @@
               <text
                 >{{ xiangqingdetail.cale_weight }}{{ weight_mode.unit }}</text
               >
-              <!-- <image src="../../images/dzx_img48.png'"></image> -->
             </view>
           </view>
         </view>
@@ -366,47 +346,39 @@
             <view class="my_dingdan_details_item2_cont">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img50.png'"></image>
-                <text>{{
-                  $t("page_my_dingdan_details.packaging_service")
-                }}</text>
+                <text>{{$t("page_my_dingdan_details.packaging_service")}}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text
-                  >{{ xiangqingdetail.pack_free }}{{ price_mode.unit }}</text
-                >
-                <!-- <image src="../../images/dzx_img48.png'"></image> -->
+                <text>{{ xiangqingdetail.pack_free }}{{ price_mode.unit }}</text>
               </view>
             </view>
+			<view class="my_dingdan_details_item2_cont">
+			  <view class="my_dingdan_details_item2_l">
+			    <image :src="imgUrl + '/dzx_img50.png'"></image>
+			    <text>{{ $t("page_my_dingdan_details.insure_free") }}</text>
+			  </view>
+			  <view class="my_dingdan_details_item2_r">
+			    <text>{{ xiangqingdetail.insure_free }}{{ price_mode.unit }}</text>
+			  </view>
+			</view>
             <view class="my_dingdan_details_item2_cont">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img50.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.Other_expenses") }}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text
-                  >{{ xiangqingdetail.other_free }}{{ price_mode.unit }}</text
-                >
-                <!-- <image src="../../images/dzx_img48.png'"></image> -->
+                <text>{{ xiangqingdetail.other_free }}{{ price_mode.unit }}</text>
               </view>
             </view>
-            <view
-              class="my_dingdan_details_item2_cont"
-              v-if="xiangqingdetail.is_pay == 2"
-            >
+			<!-- 优惠券下拉选择 -->
+            <view class="my_dingdan_details_item2_cont" v-if="xiangqingdetail.is_pay == 2 && xiangqingdetail.status>1">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img49.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.Select_coupon") }}</text>
               </view>
-              <view
-                v-if="couponlist.coupon_id"
-                class="my_dingdan_details_item2_r"
-                @tap="choosecoupon"
-              >
+              <view v-if="couponlist.coupon_id" class="my_dingdan_details_item2_r" @tap="choosecoupon">
                 <text>{{ couponlist.name }}</text>
-                <image
-                  style="width: 14rpx; height: 24rpx"
-                  :src="imgUrl + '/dzx_img42.png'"
-                ></image>
+                <image style="width: 14rpx; height: 24rpx" :src="imgUrl + '/dzx_img42.png'"></image>
               </view>
               <view
                 v-if="!couponlist.coupon_id"
@@ -887,6 +859,11 @@ console.log(currPage,9999);
    */
   onShareAppMessage: function () {},
   methods: {
+	tiaozhuan(e) {
+		uni.navigateTo({
+			url: '/pages/indexs/dairuku_xq/dairuku_xq?id=' + e
+		});
+	},
     //复制
     fuzhi: function (e) {
       var that = this;
@@ -1157,7 +1134,7 @@ console.log(currPage,9999);
       };
       request
         .post(
-          `index.php?s=/api/package/details_pack&wxapp_id=` +
+          `index.php?s=/api/package/packdetails&wxapp_id=` +
             uni.getStorageSync("web_id"),
           data
         )

@@ -3,7 +3,7 @@
  */
 module.exports = {
     EXPRESS: {
-        name: '到店自取',
+        name: '物流配送',
         value: 10
     },
     EXTRACT: {

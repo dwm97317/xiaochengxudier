@@ -254,6 +254,13 @@
 				});
 			},
 			H5weixinChange(){
+				if(this.checkagree == false){
+					uni.showToast({
+						title:"请选勾选隐私协议",
+						icon:'none'
+					})
+					return;
+				}
 					var that = this;
 					var code = this.getUrlParam('code'); // 截取路径中的code，如果没有就去微信授权，如果已经获取到了就直接传code给后台获取openId
 					var local = window.location.href;
@@ -298,6 +305,13 @@
 			},
 			loginApp(){
 				let that = this;
+				if(this.checkagree == false){
+					uni.showToast({
+						title:"请选勾选隐私协议",
+						icon:'none'
+					})
+					return;
+				}
 				uni.login({
 					"provider": "weixin",
 					"onlyAuthorize": true, // 微信登录仅请求授权认证
@@ -323,6 +337,13 @@
 			//登录/注册
 			loginChange(){
 				let that = this;
+				if(that.checkagree == false){
+					uni.showToast({
+						title:"请选勾选隐私协议",
+						icon:'none'
+					})
+					return;
+				}
 				uni.getUserProfile({
 					desc: '用于完善会员资料',
 					success: result => {
@@ -444,11 +465,7 @@
 				this.guizeshow = false
 			},
 			checkagreeFun(){
-				if(this.checkagree){
-					this.checkagree = false;
-				}else{
-					this.checkagree = true;
-				}
+				this.checkagree = !this.checkagree;
 				console.log(this.checkagree,988);
 			},
 			guizeshows() {

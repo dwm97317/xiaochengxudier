@@ -51,6 +51,15 @@
 								<text>{{ arrlist.storage.shop_name }}</text>
 							</view>
 						</view>
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img27.png'"></image>
+								<text>{{ $t('page_my_dingdan_details.selected_line') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ arrlist.line.name }}</text>
+							</view>
+						</view>
 						<view class="dairuku_xgxx_item1_cont" v-if="arrlist.usermark && setting.is_usermark==1">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img26.png'"></image>
@@ -65,59 +74,107 @@
 
 				<view class="dairuku_xgxx_item1">
 					<view class="dairuku_xgxx_item1_title">{{ $t('page_dairuku_xq.goods_info') }}</view>
-					<view class="dairuku_xgxx_item1_list">
+					<view class="dairuku_xgxx_item1_list" v-for="(items,index) in arrlist.item" :key="index">
+						<uni-collapse ref="collapse">
+						<uni-collapse-item open="true" :title="$t('page_baoguoyg.pinming') + '：' + items.goods_name" show-animation="true"> 
 						<view class="dairuku_xgxx_item1_cont">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img28.png'"></image>
 								<text>{{ $t('page_dairuku_xq.commodity_category') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ arrlist.shop }}</text>
+								<text>{{ items.goods_name }}</text>
 							</view>
 						</view>
-						<view class="dairuku_xgxx_item1_cont">
+						<view class="dairuku_xgxx_item1_cont" v-if="items.goods_name_jp">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img30.png'"></image>
+								<text>{{ $t('page_baoguoyg.goods_name_jp') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ items.goods_name_jp }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont" v-if="items.class_name_en">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img30.png'"></image>
+								<text>{{ $t('page_baoguoyg.goods_name_en') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ items.class_name_en }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont"  v-if="items.one_price">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img29.png'"></image>
 								<text>{{ $t('page_dairuku_xq.commodity_value') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ price_mode.unit }}{{ arrlist.price }}</text>
+								<text>{{ price_mode.unit }}{{ items.one_price }}</text>
 							</view>
 						</view>
-						<view class="dairuku_xgxx_item1_cont">
+						<view class="dairuku_xgxx_item1_cont" v-if="items.all_price">
 							<view class="dairuku_top_l">
-								<image :src="imgUrl + '/dzx_img30.png'"></image>
-								<text>{{ $t('page_dairuku_xq.commodity_remarks') }}</text>
+								<image :src="imgUrl + '/dzx_img29.png'"></image>
+								<text>{{ $t('page_dairuku_xq.commodity_value') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ arrlist.remark }}</text>
+								<text>{{ price_mode.unit }}{{ items.all_price }}</text>
 							</view>
 						</view>
-						<view class="dairuku_xgxx_item1_cont">
+						<view class="dairuku_xgxx_item1_cont" v-if="items.product_num">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img29.png'"></image>
+								<text>{{ $t('page_baoguoyg.shuliang') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ items.product_num }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont" v-if="items.brand">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img30.png'"></image>
+								<text>{{ $t('page_baoguoyg.brand') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ items.brand }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont" v-if="items.spec">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img30.png'"></image>
+								<text>{{ $t('page_baoguoyg.spec') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ items.spec }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont" v-if="items.weight">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img50.png'"></image>
 								<text>{{ $t('page_dairuku_xq.parcel_weight') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ arrlist.weight }}{{ weight_mode.unit }}</text>
+								<text>{{ items.weight }}{{ weight_mode.unit }}</text>
 							</view>
 						</view>
-						<view class="cangkuyuan_baoguoliebiao_item3_w1 pcicang">
+						</uni-collapse-item>
+						</uni-collapse>
+						
+						<view class="cangkuyuan_baoguoliebiao_item3_w1 pcicang" v-if="arrlist.packageimage.length >0">
 							<view class="baoguopic dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img30.png'"></image>
 								<text>{{ $t('page_dairuku_xq.package_image') }}</text>
 							</view>
 						</view>
-						<view class="index_item5_cont_bottom_img" :data-url="arrlist" v-if="arrlist.file_path != ''" @click="previewImage">
-							<view
-								class="index_item5_cont_bottom_imgs"
-								v-for="(items, index1) in arrlist.packageimage"
-								:key="index1"
-								:data-url="items"
+						<view class="index_item5_cont_bottom_img" :data-url="arrlist" @click="previewImage" v-if="arrlist.packageimage.length >0">
+							<view class="index_item5_cont_bottom_imgs"
+								v-for="(itemss, index1) in arrlist.packageimage"
+								:data-url="itemss"
 								:data-index="index1"
 								@click="getIndex"
 							>
-								<image :src="items.file_path" mode="aspectFill"></image>
+								<image :src="itemss.file_path" mode="aspectFill"></image>
 							</view>
 						</view>
 					</view>
@@ -149,11 +206,10 @@ export default {
 				country: {
 					title: ''
 				},
-
+				packageimage:{},
 				storage: {
 					shop_name: ''
 				},
-
 				shop: '',
 				price: '',
 				remark: ''
@@ -282,7 +338,7 @@ export default {
 			request.post(`index.php?s=/api/package/details&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.arrlist = res.data.data
-					console.log(res, 're??');
+					console.log(that.arrlist,888);
 				}
 			});
 		}

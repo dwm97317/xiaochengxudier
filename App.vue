@@ -549,18 +549,21 @@ export default {
 		request.get(`index.php?s=/api/page/getLangSetting&wxapp_id=` + wxapp_id).then(res => {
 			if (res.data.code == 1) {
 					const that = this;
-					console.log(res.data.data.default,789)
+					var type = res.data.data.default;
+					if(uni.getStorageSync("lang") != ''){
+						type = uni.getStorageSync("lang")
+					}
 					request
 						.post(`index.php?s=/api/page/getLangPackage&wxapp_id=` + uni.getStorageSync('web_id'), {
-							type: res.data.data.default
+							type: type
 						})
 						.then(resE => {
 							if (resE.data.code == 1) {
 								console.log(resE.data.data,23)
 								//动态插入内容到i18n
-								wx.$vm.$i18n.setLocaleMessage(res.data.data.default, resE.data.data);
+								wx.$vm.$i18n.setLocaleMessage(type,resE.data.data);
 								//本地语言开关切换
-								wx.$vm.$i18n.locale = res.data.data.default;
+								wx.$vm.$i18n.locale = type;
 							}
 							uni.hideLoading();
 						});

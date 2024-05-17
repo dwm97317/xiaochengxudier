@@ -656,8 +656,7 @@ export default {
 
 			request.get(`index.php?s=/api/page/invite&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
-					
-					that.yaoqingshow= res.data.data.values.is_open
+					that.yaoqingshow= res.data.data==null?res.data.data:res.data.data.values.is_open
 					setTimeout(() => {
 						that.swiperhegiht(that.currentIndex);
 					}, 1000);
@@ -866,7 +865,7 @@ export default {
 			};
 			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
-					that.guide = res.data.data.userclient.guide
+					that.guide = res.data.data.userclient==null?res.data.data.userclient:res.data.data.userclient.guide
 					that.kefulist= res.data.data.values
 					that.menu_type=res.data.data.values.menu_type
 					that.filing_number = res.data.data.copyright.filing_number

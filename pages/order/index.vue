@@ -59,16 +59,16 @@
 
 								<view class="order-box order-img_list">
 									<view class="order-shop">
-										<view class="order-list-box dis-flex">
+										<view class="order-list-box dis-flex" v-for="(itemss, index1) in item.goods" :key="item.goods">
 											<view class="left">
 												<view class="dis-flex">
-													<view class="order-shop-left" v-for="(item, index1) in item.goods" :key="item.goods">
-														<image :src="item.image.file_path"></image>
+													<view class="order-shop-left" >
+														<image :src="itemss.image.file_path"></image>
 													</view>
 												</view>
 											</view>
 											<view class="right dis-flex flex-x-center flex-y-center">
-												<text class="goods-number">{{ $t('page_order_index.pack_num') }}</text>
+												<text class="goods-number">{{ $t('page_order_index.pack_num') }}{{ itemss.total_num}}</text>
 												<text class="iconfont icon-xiangyoujiantou user-orderJtou"></text>
 											</view>
 										</view>
@@ -207,7 +207,8 @@ export default {
 	},
 	data() {
 		return {
-			navH: 0,
+			navH: app.globalData.navHeight,
+			
 			gaodu: app.globalData.height,
 			gaodutops: app.globalData.top,
 			imgUrl: app.globalData.imgUrl,
@@ -455,12 +456,11 @@ export default {
 		 */
 		comment(e) {
 			let _this = this;
-
 			let order_id = e.currentTarget.dataset.id;
 			uni.navigateTo({
-				url: './comment/comment?order_id=' + order_id
+				// url: '/pages/goods/comment/comment?order_id=' + order_id
+				url: '/pages/indexs/my_dingdan_qpj/my_dingdan_qpj?type=2&id=' + order_id
 			});
-			console.log(order_id);
 		},
 
 		/**
