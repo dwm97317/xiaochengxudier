@@ -190,3 +190,34 @@
 .index_lists {
     padding: 40rpx 0;
 }
+.my_zhanghu_center_list {
+    padding: 0 32rpx;
+}
+
+.my_zhanghu_center_cont {
+    padding: 34rpx 0;
+    border-bottom: 1px solid #efefef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.my_zhanghu_center_cont:last-child {
+    border-bottom: none;
+}
+.my_zhanghu_center_cont_t1 {
+    font-size: 28rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.my_zhanghu_center_cont_t2 {
+    font-size: 25rpx;
+    font-weight: 400;
+    margin-top: 8rpx;
+    color: #999999;
+}
+.my_zhanghu_center_cont_r {
+    font-size: 32rpx;
+    font-weight: 400;
+    color: #333333;
+}
+.indexs{background: #fff;}

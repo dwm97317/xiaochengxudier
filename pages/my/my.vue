@@ -4,7 +4,6 @@
 			<view :class="'header ' + (banertrue ? 'header_lan' : '')" :style="'padding-top: ' + navH + 'px;'">
 				<view class="header_height" :style="'height:' + gaodu + 'px;line-height:' + gaodu + 'px;top:' + gaodutops + 'px;'">
 					<view class="index_h_cont3">
-						<!-- <view class="index_wenben baise">{{$t('m.title')}}</view> -->
 					</view>
 				</view>
 				<view class="coloe_title">s</view>
@@ -51,19 +50,23 @@
 							<view class="my_top_item1_r" @click.stop="getUserProfile" data-url="/pages/mys/my_chongzhi/my_chongzhi">{{ $t('page_my.please_log_in_first') }}</view>
 						</view>
 						<!-- #endif -->
+						
 						<!-- #ifdef MP-WEIXIN -->
 						<view class="my_top_item1" v-if="islogin">
 							<view class="my_top_item1_l">
 								<!-- <button class="chooseAvatar" open-type="chooseAvatar" @chooseavatar="onChooseAvatar"></button> -->
 								<image @tap="tiaozhuanus" data-url="/pages/mys/my_userinfo/my_userinfo" class="avatarUrl" :src="userarr.avatarUrl ? userarr.avatarUrl : imgUrl + '/dzx_img94.png'" mode="aspectFill"></image>
 								<view class="my_top_item1_l_txt" >
-									<view class="my_top_item1_t1" @tap="tiaozhuanus">
-										<text class="usercode" v-if="switchFunlist.usercode_mode.is_show != 0">CODE：{{userarr.user_code}}</text>
-										<text class="usercode" v-if="switchFunlist.usercode_mode.is_show != 1">ID：{{userarr.user_id}}</text>
+									<view class="my_top_item1_t1">
+										<text class="usercode" @tap="tiaozhuanus" data-url="/pages/mys/my_userinfo/my_userinfo" v-if="switchFunlist.usercode_mode.is_show == 1">CODE：{{userarr.user_code}}</text>
+										<text class="usercode" @tap="tiaozhuanus" data-url="/pages/mys/my_userinfo/my_userinfo" v-if="switchFunlist.usercode_mode.is_show == 0">ID：{{userarr.user_id}}</text>
+										<text @click="changemarkshow()" class="usercode" v-if="switchFunlist.usercode_mode.is_show == 2 && usermark">唛头：{{ usermark.mark }}</text>
+										<text @click="addmarkshows()" class="usercode" v-if="switchFunlist.usercode_mode.is_show == 2 && !usermark">请添加唛头</text>
 										<text class="usercode">昵称：{{userarr.nickName}}</text>
 									</view>
 									<view class="my_top_item1_t1" style="margin-top: 10rpx">
-										<text class="grade" v-if="userarr.grade.name">{{ userarr.grade.name }}</text>
+										<text @tap="tiaozhuanus" data-url="/pages/mys/userVip/userVip" class="grade" v-if="userarr.grade.name">{{ userarr.grade.name }}</text>
+										<text @tap="tiaozhuanus" data-url="/pages/mys/userVip/userVip" class="grade" v-if="!userarr.grade">开通会员</text>
 										<text v-if="yonghujuese.role_type != 0">{{ yonghujuese.role_name }}</text>
 										<text class="sharp" v-if="is_sharp == 1">{{ $t('page_my.head') }}</text>
 									</view>
@@ -106,7 +109,7 @@
 									<view class="my_top_item2_t1">{{ userarr.coupon ? userarr.coupon : 0 }}</view>
 									<view class="my_top_item2_t2">{{ $t('page_my.coupon') }}</view>
 								</view>
-								<view v-if="switchFunlist.is_point == 1" class="my_top_item2_cont" @tap="tiaozhuanus" data-url="/pages/mys/my_jifen/my_jifen">
+								<view v-if="pointsetting && pointsetting.is_open == 1" class="my_top_item2_cont" @tap="tiaozhuanus" data-url="/pages/mys/my_jifen/my_jifen">
 									<view class="my_top_item2_t1">{{ userarr.points ? userarr.points : 0 }}</view>
 									<view class="my_top_item2_t2">{{ $t('page_my.integral') }}</view>
 								</view>
@@ -130,6 +133,22 @@
 			<!-- #ifdef MP-WEIXIN -->
 			<view v-if="switchFunlist.is_wechatgzh == 1" class="item-official"><official-account></official-account></view>
 			<!-- #endif -->
+			<!-- 微信公众号关注 -->
+			<view class="index_item6 borderstyle" v-if="officialaccount && officialaccount.is_my_open==1">
+				<view class="index_item6_dis_off">
+					<view class="index_item5_cont_top_l">
+						<image :src="officialaccount.official_image" mode="aspectFill"></image>
+						<view class="index_item5_cont_top_txt">
+							<view class="index_item5_cont_top_t1">{{ officialaccount.name }}</view>
+							<view class="index_item5_cont_top_t2">{{ officialaccount.description }}</view>
+						</view>
+					</view>
+					<view class="index_item6_rr" @tap="tiaozhuanofficialaccount" :data-type="officialaccount.type" :data-url="officialaccount.link">
+						<text>{{ $t('page_index.guanzhu') }}</text>
+					</view>
+				</view>
+			</view>
+			
 			<view class="index_center">
 				<view class="my_center">
 					<view class="my_bottom">
@@ -150,7 +169,7 @@
 								<view class="my_bottom_item1_cont" @tap="jiyundingdan" data-url="/pages/indexs/my_dingdan/my_dingdan?id=2&type=nopay">
 									<image :src="imgUrl + '/dzx_img98.png'"></image>
 									<text>{{ $t('page_my.pending_payment') }}</text>
-									<view class="my_bottom_item1_shuliang" v-if="tongjishu.no_pay != 0">{{ tongjishu.no_pay }}</view>
+									<view class="my_bottom_item1_shuliang" v-if="tongjishu.nopay != 0">{{ tongjishu.nopay }}</view>
 								</view>
 								<view class="my_bottom_item1_cont" @tap="jiyundingdan" data-url="/pages/indexs/my_dingdan/my_dingdan?id=3&type=no_send">
 									<image :src="imgUrl + '/dzx_img99.png'"></image>
@@ -204,7 +223,7 @@
 								</view> -->
 							</view>
 						</view>
-						<view class="my_bottom_item1">
+						<view class="my_bottom_item1" v-if="switchFunlist.is_shoporder == 1" >
 							<view class="my_bottom_item1_title">
 								<view class="my_bottom_item1_t1">{{$t('page_my.shoporder')}}</view>
 							</view>
@@ -296,23 +315,23 @@
 									<image class="jiameng" :src="imgUrl + '/jiameng_01.png'"></image>
 									<text>{{ $t('page_my.application_to_join') }}</text>
 								</view>
-								<view class="my_bottom_item1_cont" @tap="goyemian" :data-url="yonghujuese.role_type > 0 ? '/pages/shopadmin/my_order/my_order' : pageWorker">
+								<view class="my_bottom_item1_cont" @tap="goyemian" :data-url="yonghujuese.role_type > 0 ? '/subPackage/pages/shopadmin/my_order/my_order' : pageWorker">
 									<image class="jiameng" :src="imgUrl + '/jiameng_02.png'"></image>
 									<text>{{ workers.order.title.value }}</text>
 								</view>
 								<view
 									class="my_bottom_item1_cont"
 									@tap="goyemian"
-									:data-url="yonghujuese.role_type > 0 ? '/pages/shopadmin/my_balancedetail/my_balancedetail' : pageWorker"
+									:data-url="yonghujuese.role_type > 0 ? '/subPackage/pages/shopadmin/my_balancedetail/my_balancedetail' : pageWorker"
 								>
 									<image class="jiameng" :src="imgUrl + '/jiameng_03.png'"></image>
 									<text>{{ workers.withdraw_list.title.value }}</text>
 								</view>
-								<view class="my_bottom_item1_cont" @tap="goyemian" :data-url="yonghujuese.role_type > 0 ? '/pages/shopadmin/my_worker/my_worker' : pageWorker">
+								<view class="my_bottom_item1_cont" @tap="goyemian" :data-url="yonghujuese.role_type > 0 ? '/subPackage/pages/shopadmin/my_worker/my_worker' : pageWorker">
 									<image class="jiameng" :src="imgUrl + '/jiameng_04.png'"></image>
 									<text>{{ workers.team.title.value }}</text>
 								</view>
-								<view class="my_bottom_item1_cont" @tap="goyemian" :data-url="yonghujuese.role_type > 0 ? '/pages/shopadmin/my_tixian/my_tixian' : pageWorker">
+								<view class="my_bottom_item1_cont" @tap="goyemian" :data-url="yonghujuese.role_type > 0 ? '/subPackage/pages/shopadmin/my_tixian/my_tixian' : pageWorker">
 									<image class="jiameng" :src="imgUrl + '/jiameng_05.png'"></image>
 									<text>{{ workers.withdraw_apply.title.value }}</text>
 								</view>
@@ -352,7 +371,7 @@
 									<image :src="imgUrl + '/dzx_img114.png'"></image>
 									<text>{{ $t('page_my.package_claim') }}</text>
 								</view>
-								<view v-if="switchFunlist.is_address == 1" class="my_bottom_item2_cont" @tap="goyemian" data-url="/pages/pintuans/dizhi/dizhi">
+								<view v-if="switchFunlist.is_address == 1" class="my_bottom_item2_cont" @tap="goyemian" data-url="/subPackage/pages/address/reciveaddress/reciveaddress">
 									<image :src="imgUrl + '/dzx_img115.png'"></image>
 									<text>{{ $t('page_my.shipping_address') }}</text>
 								</view>
@@ -399,6 +418,7 @@
 						<view @tap="freeTell" :data-phone="copyright.copyright_phone" class="copyright" v-if="copyright.copyright">
 							<text>{{ copyright.copyright_des }}</text>
 						</view>
+						
 						<view class="copyright">
 							<text>{{ $t('page_my.version_number') }}：{{ copyright.version }}</text>
 						</view>
@@ -430,14 +450,52 @@
 				<view class="nickname_tips">
 					<input type="nickname" @input="inputnickname" @change="inputnickname"  value="" :placeholder="$t('page_my.wechat_name')" />
 				</view>
+				
+				<view class="nickname_tips">
+					<input type="text"   v-model="user_code" :placeholder="$t('page_my.请输入用户编号')" />					
+				</view>
+				<view class="code_tips"><text>{{ $t('page_my.请输入用户编号提示') }}</text></view>
 				<button type="primary" @tap="changenick()">{{ $t('page_my.bind_name') }}</button>
+			</view>
+		</view>
+		<!-- 唛头列表 -->
+		<view class="mobile_bind_layer" v-if="markshow">
+			<view class="usermark_bind">
+				<view class="mobile_tips">{{ $t('page_my.usermark') }}</view>
+				<view class="nickname_tips">
+					<picker mode="selector" @change="bindusermarkChange" :value="markindex" :range="usermarkList" range-key="mark">
+						<view class="baoguo_item2_cont_r">
+							<text>{{ usermarkList[markindex].mark }}</text>
+							<image :src="imgUrl + '/dzx_img25.png'"></image>
+						</view>
+					</picker>
+				</view>
+				<view class="usermark">
+					<button type="warn" @tap="addmarkshows()">{{ $t('page_my.add_usermark') }}</button>
+					<button type="primary" @tap="changeusermark()">{{ $t('page_my.bind_usermark') }}</button>
+				</view>
+			</view>
+		</view>
+		<!-- 唛头添加 -->
+		<view class="mobile_bind_layer" v-if="addmarkshow">
+			<view class="usermark_bind">
+				<view class="mobile_tips">{{ $t('page_my.please_enter_usermark') }}</view>
+				<view class="nickname_tips">
+					<input type="text" v-model="newusermark" :placeholder="$t('page_my.please_enter_usermark')" />
+				</view>
+				<view class="usermark">
+					<button type="warn" @tap="closeusermark()">关闭</button>
+					<button type="primary" @tap="addusermarkP()">{{ $t('page_my.add_usermark') }}</button>
+				</view>
 			</view>
 		</view>
 		<!-- 强制授权手机号 -->
 		<view class="mobile_bind_layer" v-if="phonezhishi && switchFunlist.is_getphone == 1 && switchFunlist.is_external == 1">
 			<view class="nickname_bind">
 				<view class="mobile_tips">{{ $t('page_my.binding_mobile_phone_number_hint_text') }}</view>
-				<view class="nickname_tips"><input @input="inputphone" @change="inputphone" type="text" value="" :placeholder="$t('page_my.please_enter_phone_number')" /></view>
+				<view class="nickname_tips">
+					<input @input="inputphone" @change="inputphone" type="text" value="" :placeholder="$t('page_my.please_enter_phone_number')" />
+				</view>
 				<button type="primary" @tap="changephone()">{{ $t('page_my.save_phone_number') }}</button>
 			</view>
 		</view>
@@ -511,7 +569,16 @@ export default {
 			pageWorker: '/pages/mys/my_worker/worker_index/worker_index',
 			copyright: uni.getStorageSync('copyright'),
 			code: '',
+			officialaccount:'',
 			is_passwordlogin: 0,
+			usermarkList:[],
+			markindex:0,
+			markshow:false,
+			usermark:"",
+			addmarkshow:false,
+			newusermark:"",
+			pointsetting:"",
+			user_code:""
 		};
 	}, //滑动显示顶部
 	onPageScroll: function(e) {
@@ -546,7 +613,8 @@ export default {
 	onShow() {
 		var that = this;
 		that.islogin = true;
-		console.log(platfrom.default,87654);
+		that.switchFun();
+		console.log(uni.getStorageSync("usermark"),87654);
 		if (uni.getStorageSync('token')) {
 			that.islogin= true
 			that.gerenxinxi();
@@ -554,8 +622,7 @@ export default {
 			that.getWorkerCenter();
 		} else {
 			that.islogin= false
-			that.platfrom= platfrom.default
-			
+			that.platfrom= platfrom.default		
 			if(platfrom.default == 'H5'){
 				console.log(platfrom,8765);
 			}else if(platfrom.default == 'H5-WEIXIN'){
@@ -563,7 +630,7 @@ export default {
 			}
 		}
 		that.shujutongji();
-		that.switchFun();
+		
 		uni.setNavigationBarTitle({
 		      title: uni.getStorageSync("setting").name
 		});
@@ -592,20 +659,78 @@ export default {
 	 * 用户点击右上角分享
 	 */
 	onShareAppMessage: function() {
-		console.log(this.switchFunlist.desc, 88896);
-		return {
-			title: this.switchFunlist.desc,
-			path: '/pages/index/index?user=' + this.user,
+		var thisUserInfo = uni.getStorageSync('userInfo');
+		var sett =  uni.getStorageSync('setting');
+		var shareObj = {
+			title: sett.name,
+			desc: sett.desc,
+			// 默认是小程序的名称(可以写slogan等)
+			path: '/pages/my/my?scene=uid%3A' + thisUserInfo.user_id,
+			// 默认是当前页面，必须是以‘/’开头的完整路径
 			imageUrl: '',
+			//自定义图片路径，可以是本地文件路径、代码包文件路径或者网络图片路径，支持PNG及JPG，不传入 imageUrl 则使用默认截图。显示图片长宽比是 5:4
 			success: function(res) {
-				console.log('success22:' + JSON.stringify(res));
+				// 转发成功之后的回调
+				if (res.errMsg == 'shareAppMessage:ok') {
+				}
 			},
-			fail: function(err) {
-				console.log('fail22:' + JSON.stringify(err));
+			fail: function() {
+				// 转发失败之后的回调
+				if (res.errMsg == 'shareAppMessage:fail cancel') {
+					// 用户取消转发
+				} else {
+					if (res.errMsg == 'shareAppMessage:fail') {
+					}
+				}
 			}
 		};
+		return shareObj;
 	},
 	methods: {
+		closeusermark(){
+			var that = this;
+			that.markshow = false;
+			that.addmarkshow = false;
+		},
+		addusermarkP(){
+			var that = this;
+			if (that.newusermark == '') {
+				uni.showToast({
+					icon: 'none',
+					title: '唛头不能为空'
+				});
+				return;
+			}
+			var data = {
+				token: uni.getStorageSync('token'),
+				mark: that.newusermark
+			};
+			request.get(`index.php?s=/api/user/newAddUserMark&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.gerenxinxi();
+					that.addmarkshow = false;
+				}
+			});
+		},
+		//选择唛头
+		bindusermarkChange: function(e) {
+			this.markindex = e.detail.value
+		},
+		changeusermark(){
+			var that = this;
+			uni.setStorageSync("usermark",this.usermarkList[this.markindex]);
+			that.usermark = this.usermarkList[this.markindex];
+			that.markshow = false;
+		},
+		changemarkshow(){
+			var that = this;
+			console.log(34567)
+			that.markshow = true;
+		},
+		addmarkshows(){
+			var that = this;
+			that.addmarkshow = true;
+		},
 		handleAgreePrivacyAuthorization(){
 			console.log(34567)
 		},
@@ -767,6 +892,13 @@ export default {
 		changenick() {
 			var that = this;
 			console.log(that.nickname,888);
+			if (that.userarr.avatarUrl == '') {
+				uni.showToast({
+					icon: 'none',
+					title: '请上传头像'
+				});
+				return;
+			}
 			if (that.nickname == '') {
 				uni.showToast({
 					icon: 'none',
@@ -776,12 +908,19 @@ export default {
 			}
 			var data = {
 				token: uni.getStorageSync('token'),
-				nickname: that.nickname
+				nickname: that.nickname,
+				user_code:that.user_code
 			};
 			request.get(`index.php?s=/api/user/changeName&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.zhishi = false
 					that.gerenxinxi();
+				}else{
+					uni.showToast({
+						icon: 'none',
+						title: res.data.msg
+					});
+					return;
 				}
 			});
 		},
@@ -880,6 +1019,9 @@ export default {
 			var data = {
 				token: uni.getStorageSync('token')
 			};
+			if(uni.getStorageSync("usermark")){
+				data['usermark'] = uni.getStorageSync("usermark").mark;
+			}
 			request.get(`index.php?s=/api/package/packTotal&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.tongjishu = res.data.data
@@ -985,6 +1127,18 @@ export default {
 					if (res.data.data.userInfo.mobile == '' && uni.getStorageSync('setting')['is_getphone'] == 1) {
 						that.phonezhishi= true
 					}
+					
+					if(this.userclient.loginsetting.is_addressforce==1 && res.data.data.userInfo.address.length ==0){
+						uni.showToast({
+							title: '地址必须填写',
+							icon: 'none',
+						});
+						setTimeout(function(){
+							uni.navigateTo({
+								url:"/subPackage/pages/address/reciveaddress/reciveaddress"
+							})
+						},2000)	
+					}
 					console.log(res, 're????');
 						that.is_sharp = res.data.data.userInfo.is_sharp,
 						that.userarr = res.data.data.userInfo,
@@ -997,6 +1151,7 @@ export default {
 					console.log(res, 'xinxi');
 				}
 			});
+			
 		},
 
 		jiyundingdan(e) {
@@ -1071,7 +1226,26 @@ export default {
 				});
 			}
 		},
-
+		tiaozhuanofficialaccount(e) {
+			console.log(e, 8888999);
+			var type = e.currentTarget.dataset.type;
+			var urlweb = e.currentTarget.dataset.url;
+			var image = this.officialaccount.official_pic;
+			if (type == 20) {
+				uni.navigateTo({
+					url: '/pages/webview/webview?' + 'url=' + urlweb
+				});
+			}
+			if (type == 10) {
+				uni.previewImage({
+					urls:[image]
+				})
+				return;
+			}
+			uni.navigateTo({
+				url: e.currentTarget.dataset.url
+			});
+		},
 		tiaozhuan(e) {
 			uni.navigateTo({
 				url: e.currentTarget.dataset.url
@@ -1148,6 +1322,27 @@ export default {
 				}
 			});
 		},
+		getUsermarkList(){
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			if(that.switchFunlist.usercode_mode.is_show==2){
+				request.get(`index.php?s=/api/user/getusermark&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					if (res.data.code == 1) {
+						that.usermarkList = res.data.data
+						if(!uni.getStorageSync("usermark")){
+							that.usermark = that.usermarkList[0]
+							uni.setStorageSync("usermark",this.usermarkList[this.markindex]);
+						}else{
+							that.usermark = uni.getStorageSync("usermark");
+						}
+					}
+				});
+			}else{
+				uni.setStorageSync("usermark","");
+			}
+		},
 		//功能开关
 		switchFun() {
 			var that = this;
@@ -1158,11 +1353,17 @@ export default {
 				if (res.data.code == 1) {
 					that.switchFunlist = res.data.data.values
 					that.menu_type = res.data.data.values.menu_type
+					that.pointsetting = res.data.data.points
+					that.officialaccount = res.data.data.userclient==null?res.data.data.userclient:res.data.data.userclient.officialaccount
 					that.copyright = res.data.data.copyright
 					that.is_passwordlogin = res.data.data.userclient.loginsetting.is_passwordlogin
 					uni.setStorageSync('service_phone', res.data.data.values.service_phone);
 					uni.setStorageSync('menu_type', res.data.data.values.menu_type);
 					uni.setStorageSync('userclient', res.data.data.userclient);
+					
+					//获取唛头列表
+					that.getUsermarkList();
+					
 				} else {
 					uni.showToast({
 						title: res.data.msg,

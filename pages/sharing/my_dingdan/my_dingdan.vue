@@ -47,7 +47,7 @@
 												</view>
 												<view class="my_dingdan_txtcont">
 													寄送国家：
-													<text>{{ item.country }}</text>
+													<text>{{ item.country?item.country.title:'' }}</text>
 												</view>
 												<view class="my_dingdan_txtcont">
 													包裹件数：

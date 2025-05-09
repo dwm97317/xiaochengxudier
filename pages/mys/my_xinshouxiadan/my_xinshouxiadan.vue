@@ -53,9 +53,7 @@
 							<text>{{ newuserprocess.second_title }}</text>
 						</view>
 						<view class="my_xinshouxiadan_txt">{{ newuserprocess.second_remark }}</view>
-						<view class="my_xinshouxiadan_btns" @tap="tiaozhuans">{{
-              $t("page_my_xinshouxiadan.Addition_goods")
-            }}</view>
+						<view class="my_xinshouxiadan_btns" @tap="tiaozhuans">{{ newuserprocess.second_anniu }}</view>
 					</view>
 					<view class="my_xinshouxiadan_cont">
 						<view class="my_xinshouxiadan_title">
@@ -164,9 +162,16 @@
 			},
 			//跳转包裹预报
 			tiaozhuans() {
-				uni.navigateTo({
-					url: "/pages/indexs/baoguoyg/baoguoyg",
-				});
+				if(this.newuserprocess.second_tiaozhuantype==1){
+					uni.navigateTo({
+						url: this.newuserprocess.second_tiaozhuanurl,
+					});
+				}
+				if(this.newuserprocess.second_tiaozhuantype==2){
+					uni.navigateTo({
+						url: '/pages/webview/webview?' + 'url=' + this.newuserprocess.second_tiaozhuanurl
+					});
+				}
 			},
 
 			//复制
@@ -176,13 +181,10 @@
 				var cangku = that.cangkulist[index];
 				console.log(cangku, 553);
 				var dizhilist =
-					"仓库名：" +
-					cangku.shop_name +
-					"，仓库员：" +
 					cangku.linkman +
-					"，电话：" +
+					"," +
 					cangku.phone +
-					"，地址：" +
+					"," +
 					cangku.region.province +
 					cangku.region.city +
 					cangku.region.region +
@@ -216,12 +218,10 @@
 				var data = {
 					token: uni.getStorageSync("token"),
 				};
-				request
-					.get(
-						`index.php?s=/api/page/storageList&wxapp_id=` +
-						uni.getStorageSync("web_id"),
-						data
-					)
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
+				request.get(`index.php?s=/api/page/storageList&wxapp_id=` +uni.getStorageSync("web_id"),data)
 					.then((res) => {
 						if (res.data.code == 1) {
 							var cangkulist = res.data.data;

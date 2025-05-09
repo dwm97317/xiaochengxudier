@@ -1,6 +1,6 @@
 <template>
 	<view style="margin-top:30px;">
-		<view class="logintitle">登录</view>
+		<view class="logintitle">{{ $t('login.登录') }}</view>
 		<!-- <image :src="imgUrl+'icon2.png'" mode="aspectFit" class="logo"></image> -->
 		<view class="img_small">
 			<!-- 小思集运 -->
@@ -13,37 +13,37 @@
 							</picker>
 					</view>
 					<view class="phonecode">
-						<input border="none" v-model="phone" class=""  placeholder="请输入手机号" ></input>
+						<input border="none" v-model="phone" class=""  :placeholder="$t('login.请输入手机号')" ></input>
 					</view>
 				</view>
 				<view class="flex">
-					<input border="none" v-model="password" class="code" placeholder="请输入密码" ></input>
+					<input border="none" v-model="password" class="code" :placeholder="$t('login.请输入密码')" ></input>
 				</view>
-				<view class="login" @click="passlogin">登录</view>
+				<view class="login" @click="passlogin">{{ $t('login.登录') }}</view>
 				<view class="agree">
 					<checkbox color="#F6C416" @click.stop="checkagreeFun" :checked="checkagree" style="transform:scale(0.7)" />
-					我已同意<text @click='guizeshows'>『用户隐私协议』</text>
+					{{ $t('login.我已同意') }}<text @click='guizeshows'>『{{ $t('login.用户隐私协议') }}』</text>
 				</view>
 				 <view class="logotwo">
-				 	<view class="smallgray" @click="findpassword">忘记密码</view>
-				 	<view class="smallgray" @click="zhuce">快速注册</view>
+				 	<view class="smallgray" @click="findpassword">{{ $t('login.忘记密码') }}</view>
+				 	<view class="smallgray" @click="zhuce">{{ $t('login.快速注册') }}</view>
 				 </view>
 				<view class="logotwo">
 					<!-- #ifdef MP-WEIXIN -->
 					<view @click="loginChange">
 						<image src="../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
-						<text>微信登录</text>
+						<text>{{ $t('login.微信登录') }}</text>
 					</view>
 					 <!-- #endif -->
 					 <!-- #ifdef APP-PLUS -->
 					 <view @click="loginApp">
 					 	<image src="../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
-					 	<text>微信登录</text>
+					 	<text>{{ $t('login.微信登录') }}</text>
 					 </view>
 					  <!-- #endif -->
 					 <view v-if="platfrom == 'H5-WEIXIN'"  @click="H5weixinChange">
 					 	<image src="../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
-					 	<text>微信登录</text>
+					 	<text>{{ $t('login.微信登录') }}</text>
 					 </view>
 					<!-- <view style="margin-left: 50px;" @click="jump('yanzhengmalogin/yanzhengmalogin')">
 						<image src="../../../static/pages/images/xinxilogin.png" mode="aspectFit"></image>
@@ -59,14 +59,14 @@
 					<rich-text :nodes="article_content"></rich-text>
 				</view>
 		        <view class="baoguo_guize_btns" @tap="isguizeshows">
-		            <view class="baoguo_guize_btns_txt">我知道了</view>
+		            <view class="baoguo_guize_btns_txt">{{ $t('login.我知道了') }}</view>
 		        </view>
 		    </view>
 		</view>
 		
 		<view class="bangdindixlog" v-if="checkbindphone"> 
 			<view class="box">
-				<view class="phonebangdin">绑定手机号</view>
+				<view class="phonebangdin">{{ $t('login.绑定手机号') }}</view>
 				<view class="codebangdindixlog" >
 					<view style="width: 65px; border-right: 1px solid #d9d9d9;">
 							<picker mode="selector" :value="defaultIndex" :range="columns" range-key="cname"  @change="pickerConfirm">
@@ -74,18 +74,18 @@
 							</picker>
 					</view>
 					<view class="phonecode">
-						<input border="none" v-model="bangdinphone" class=""  placeholder="请输入手机号" ></input>
+						<input border="none" v-model="bangdinphone" class=""  :placeholder="$t('login.请输入手机号')" ></input>
 					</view>
 				</view>
 				<view class="codebangdindixlog codeslide" >
-					<input v-model="code"  class="code" placeholder="请输入验证码"
+					<input v-model="code"  class="code" :placeholder="$t('login.请输入验证码')"
 						></input>
-						<view v-if="!smsState" @click="getCode(bangdinphone)">获取验证码</view>
-						<text v-else class="un-activate">重新发送({{ times }})秒</text>
+						<view v-if="!smsState" @click="getCode(bangdinphone)">{{ $t('login.获取验证码') }}</view>
+						<text v-else class="un-activate">{{ $t('login.重新发送') }}({{ times }}){{ $t('login.秒') }}</text>
 				</view>
 				<view class="btns">
-					<view class="cancel" @click="checkbindphone = false,bangdinphone = ''">取消</view>
-					<view class="surebangdin" @click="bindphone(bangdinphone,code)">绑定</view>
+					<view class="cancel" @click="checkbindphone = false,bangdinphone = ''">{{ $t('login.取消') }}</view>
+					<view class="surebangdin" @click="bindphone(bangdinphone,code)">{{ $t('login.绑定') }}</view>
 				</view>
 			</view>
 		</view>
@@ -135,8 +135,6 @@
 		},
 		methods: {
 		   pickerConfirm(e) {
-		      // 点击确定
-		      console.log("点击确定", e);
 		   	 this.defaultIndex = e.detail.value;
 		        this.searchForm.searchMatterEnumCode = this.columns[e.detail.value].areanum;
 		        this.searchForm.searchMatterEnumName = this.columns[e.detail.value].cname;
@@ -145,7 +143,7 @@
 				// var reg_tel = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
 				if(!this.bangdinphone){
 					uni.showToast({
-					    title: '请输入手机号',
+					    title: this.$t('login.请输入手机号'),
 					    icon: 'none',
 					    duration: 2000
 					});
@@ -201,7 +199,7 @@
 								return false;
 						}
 						uni.showToast({
-						    title: '登录成功',
+						    title: this.$t('login.登录成功'),
 						    icon: 'success',
 						    duration: 2000
 						});
@@ -218,7 +216,7 @@
 				console.log(this.checkagree,999)
 				if(this.checkagree == false){
 					uni.showToast({
-						title:"请选勾选隐私协议",
+						title:this.$t('login.请先勾选隐私协议'),
 						icon:'none'
 					})
 					return;
@@ -234,7 +232,7 @@
 				        uni.setStorageSync('token', res.data.data.token);
 						// this.islogin =true;
 						uni.showToast({
-						    title: '登录成功',
+						    title: this.$t('login.登录成功'),
 						    icon: 'none',
 						    duration: 2000
 						});
@@ -256,7 +254,7 @@
 			H5weixinChange(){
 				if(this.checkagree == false){
 					uni.showToast({
-						title:"请选勾选隐私协议",
+						title:this.$t('login.请先勾选隐私协议'),
 						icon:'none'
 					})
 					return;
@@ -307,7 +305,7 @@
 				let that = this;
 				if(this.checkagree == false){
 					uni.showToast({
-						title:"请选勾选隐私协议",
+						title:this.$t('login.请先勾选隐私协议'),
 						icon:'none'
 					})
 					return;
@@ -339,7 +337,7 @@
 				let that = this;
 				if(that.checkagree == false){
 					uni.showToast({
-						title:"请选勾选隐私协议",
+						title:this.$t('login.请先勾选隐私协议'),
 						icon:'none'
 					})
 					return;
@@ -380,7 +378,7 @@
 									});
 								} else {
 									uni.showToast({
-										title: '网络似乎开小差了！',
+										title: this.$t('login.网络似乎开小差了'),
 										icon: 'none',
 										duration: 2000
 									});
@@ -390,7 +388,7 @@
 					},
 					fail: res => {
 						uni.showToast({
-							title: '您没有登录，将无法使用部分功能！',
+							title: this.$t('login.您没有登录，将无法使用部分功能'),
 							icon: 'none',
 							duration: 2000
 						});
@@ -403,7 +401,7 @@
 				// var reg_tel = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
 				if(!e){
 					uni.showToast({
-					    title: '请输入手机号',
+					    title: this.$t('login.请输入手机号'),
 					    icon: 'none',
 					    duration: 2000
 					});

@@ -75,7 +75,7 @@
 							<view class="my_querendb_item2_t1">
 								<text>{{ shuliang }}</text>
 								{{ $t('page_my_querendb.piece') }}，
-								<text>{{ optionssum }}</text>
+								<text>{{ originweight }}</text>
 								{{ weight_mode.unit }}，
 								<text>{{ free }}</text>
 								({{ $t('page_my_querendb.yugufree') }})
@@ -111,11 +111,9 @@
 										:key="index"
 									>
 										<image :src="imgUrl + (item.is_show ? 'dzx_img167' : 'dzx_img166') + '.png'"></image>
-
 										<view class="my_querendb_item2_txtcont_t1">
-											{{ item.name }}(
-											<text>{{ item.price }}/{{ $t('page_my_querendb.piece') }}</text>
-											)
+											{{ item.name }}(<text>{{ item.price }}/{{ $t('page_my_querendb.piece') }}</text>)
+											<view>{{ item.service_des }}</view>
 										</view>
 									</view>
 								</view>
@@ -233,20 +231,23 @@ export default {
 			article_content: '',
 			ischoose: 1,
 			packit:'',
-			free:0
+			free:0,
+			originweight:0,
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad(options) {
+	 */ 
+	onLoad(options) {
 		console.log(options,7654);
 		var that = this;
 		that.optionsid = options.id
 		that.optionssum = options.sum
+		that.originweight = options.sum
 		that.shuliang = options.shuliang
 		that.dizhilist();
 		that.dldlist();
-		that.chuhuolistFun();
+	
 		that.baozhuang();
 		that.guize();
 		that.settingFun();
@@ -256,32 +257,37 @@ export default {
 		
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
+		console.log(this.currentTab,999);
 		// #ifdef MP-WEIXIN
 		if (currPage.data && currPage.data.address_id) {
 			if (this.currentTab == 1) {
 				this.address_id = currPage.data.address_id
+				this.dizhilist();
 			} else if (this.currentTab == 2 && currPage.data.ischoose == 2) {
 				this.address_zt_id = currPage.data.address_id
+				this.dldlist();
 			}
+			
 		}
 		// #endif
 		// #ifdef H5
 		if (currPage && currPage.address_id) {
 			if (this.currentTab == 1) {
 				this.address_id = currPage.address_id
+				this.dizhilist();
 			} else if (this.currentTab == 2 && currPage.ischoose == 2) {
 				this.address_zt_id = currPage.address_id
+				this.dldlist();
 			}
 		}
 		// #endif
-		this.dizhilist();
-		this.dldlist();
-		
+		that.chuhuolistFun();
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
 	 */
-	onReady: function() {},
+	onReady: function() {
+	},
 	/**
 	 * 生命周期函数--监听页面隐藏
 	 */
@@ -306,16 +312,17 @@ export default {
 		//计算费用
 		getFree(){
 			var that = this;
-			console.log(that.chuhuoarr,88866);
 			var data = {
 				weight:that.optionssum,
 				pack_ids: that.current.join(','),
 				line_id:that.chuhuoarr[that.index].id,
 				token: uni.getStorageSync('token')
 			};
-			request.post(`index.php?s=/api/page/getLineWegihtfree&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+			request.post(`index.php?s=/api/page/getLineWegihtfreeplus&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
-					that.free = res.data.data;
+					that.free = res.data.data.predict.price;
+					that.originweight = res.data.data.predict.weight;
+					that.weight_mode.unit = res.data.data.predict.unit;
 				} else {
 					uni.showToast({
 						title: res.data.msg,
@@ -382,11 +389,15 @@ export default {
 					line_id: that.chuhuoarr[that.index].id,
 					pack_ids: that.current.join(','),
 					address_id: this.currentTab == 1 ? that.address_id : that.address_zt_id,
+					currentTab:that.currentTab,
 					remark: that.remark,
 					waitreceivedmoney:that.waitreceivedmoney,
-					token: uni.getStorageSync('token')
+					token: uni.getStorageSync('token'),
+					usermark:uni.getStorageSync('usermark')
 				};
-				console.log(that.address_zt_id, 87676756);
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
 				if (that.isshows) {
 					if (this.currentTab == 1 ? that.address_id : that.address_zt_id) {
 						(that.quedingflag = true),
@@ -471,26 +482,27 @@ export default {
 			var that = this;
 			var data = {
 				token: uni.getStorageSync('token'),
-				address_id: that.address_id
+				packids: that.optionsid,
+				address_id: that.currentTab == 1 ? that.address_id : that.address_zt_id,
 			};
-			console.log(this.address_id, 67777777);
-			request.post(`index.php?s=/api/package/lineplus&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+			if(this.packit.is_todoor==0 && this.packit.is_packagestation==1){
+				data['address_id'] = that.address_zt_id;
+			}
+			request.post(`index.php?s=/api/package/lineForShop&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					var arrlist = [];
-
 					for (var i in res.data.data.data) {
 						arrlist.push(res.data.data.data[i].name);
 					}
-
-					console.log(arrlist, 'arrlist?');
 					that.chuhuoarr = res.data.data.data
-					that.chuhuolist = arrlist
+					that.chuhuolist = arrlist;
 					that.getFree();
 				}
 			});
+			
 		},
 
-		//选择仓库
+		//选择渠道
 		bindPickerChange: function(e) {
 			console.log('picker发送选择改变，携带值为', e.detail.value);
 			this.index = e.detail.value
@@ -535,9 +547,8 @@ export default {
 						that.arrlist = res.data.data.list[0]
 						that.arrlistquanbu = res.data.data.list
 					}
-					console.log(that.address_id, 'addid');
-					that.chuhuolistFun();
 				}
+				that.chuhuolistFun();
 			});
 		},
 
@@ -550,10 +561,8 @@ export default {
 			request.post(`index.php?s=/api/address/dslists&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					console.log(that.address_zt_id, '666');
-
 					if (this.address_zt_id != '') {
 						var items_1 = {};
-
 						for (var i = 0; i < res.data.data.list.length; i++) {
 							if (that.address_zt_id == res.data.data.list[i].address_id) {
 								items_1 = res.data.data.list[i];
@@ -567,8 +576,8 @@ export default {
 						that.dlslistall= res.data.data.list
 						console.log(that.dlslist, '56786');
 					}
-					that.chuhuolistFun();
 				}
+				that.chuhuolistFun();
 			});
 		},
 

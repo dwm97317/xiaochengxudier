@@ -137,7 +137,7 @@ rich-text {
     display: flex;
     align-items: center;
     margin-bottom: 36rpx;
-    width: 50%;
+    width: 100%;
 }
 .my_querendb_item2_txtcont image {
     width: 34rpx;

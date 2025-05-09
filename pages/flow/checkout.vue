@@ -205,7 +205,7 @@
 			      <view class="flow-all-list dis-flex">
 			          <text class="flex-five">{{$t('pintuandingdan.fqzhifu')}}</text>
 			      </view>
-			      <!-- <form @submit="onSelectPayType" :data-value="PayTypeEnum.WECHAT.value" :report-submit="true">
+			      <form @submit="onSelectPayType" :data-value="PayTypeEnum.WECHAT.value" :report-submit="true">
 			          <button formType="submit" class="btn-normal">
 			              <view class="pay-item pay-method_dis dis-flex flex-x-between">
 			                  <view class="item-left dis-flex flex-y-center">
@@ -221,7 +221,7 @@
 			                  </view>
 			              </view>
 			          </button>
-			      </form> -->
+			      </form>
 			      <form @submit="onSelectPayType" :data-value="PayTypeEnum.BALANCE.value" :report-submit="true">
 			          <button formType="submit" class="btn-normal">
 			              <view class="pay-item pay-method_dis dis-flex flex-x-between">
@@ -506,13 +506,9 @@ export default {
 		    };
 		    request.post(`index.php?s=/api/address/lists&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
 		        if (res.data.code == 1) {
-		            that.setData({
-		                arrlist: res.data.data.list,
-						address_id:res.data.data.list[0].address_id,
-						dizhixuanze:res.data.data.list[0]
-		            });
-		            console.log(that.arrlist, ';ressssssss');
-					console.log(that.address_id, ';ressssssss');
+					that.arrlist = res.data.data.list,
+					that.address_id = res.data.data.list[0].address_id,
+					that.dizhixuanze = res.data.data.list[0]
 		        }
 		    });
 		},
@@ -530,33 +526,23 @@ export default {
          */
         getOrderData() {
             let _this = this;
-
             let options = _this.options; // 获取订单信息回调方法
             let callback = (result) => {
                 let resData = result.data; // 请求错误
-
                 if (result.code !== 1) {
                     app.globalData.showError(result.msg);
                     return false;
                 } // 显示错误信息
-
-
                 let data = {}; // 当前选择的配送方式
-
                 data.curDelivery = resData.delivery; // 如果只有一种配送方式则不显示选项卡
-
                 data.isShowTab = resData.setting.delivery.length > 1; // 上门自提联系信息
-
                 if (_this.linkman === '') {
                     data.linkman = resData.last_extract.linkman;
                 }
-
                 if (_this.phone === '') {
                     data.phone = resData.last_extract.phone;
                 } // 设置页面数据
-
                 _this.setData(Object.assign({}, resData, data));
-
                 uni.hideLoading();
             };
 
@@ -613,16 +599,21 @@ export default {
                         );
                     } // 购物车结算
                     else {
-                        if (options.order_type === 'cart') {
-                            app.globalData._get(
-                                'order/cart',
-                                Object.assign({}, params, {
-                                    cart_ids: options.cart_ids || 0
-                                }),
-                                (result) => {
-                                    callback(result);
-                                }
-                            );
+                        if (options.order_type === 'cart') {			
+							var data = {
+								  cart_ids: options.cart_ids || 0,
+								  token: uni.getStorageSync('token')
+							}
+							request.get(`index.php?s=/api/order/cart&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
+							    if (res.data.code == 1) {
+									callback(result);
+							    } else {
+							        uni.showToast({
+							            title: res.data.msg,
+							            icon: 'none'
+							        });
+							    }
+							});
                         }
                     }
                 }
@@ -635,10 +626,7 @@ export default {
         onSwichDelivery(e) {
             // 设置当前配送方式
             let _this = this;
-
             _this.curDelivery = e.currentTarget.dataset.current
-              
-
             _this.getOrderData();
         },
 
@@ -761,9 +749,7 @@ console.log(options.order_type,11111111)
                     }
                 ); // 不允许刷新
 
-                _this.setData({
-                    notRefresh: true
-                });
+                _this.notRefresh = true
             }; // 请求用户订阅消息
 			onCommitCallback();
         },
@@ -835,11 +821,9 @@ console.log(options.order_type,11111111)
 
            
             if (_this.curDelivery == DeliveryTypeEnum.EXTRACT.value) {
-                _this.setData({
-                    linkman: _this.linkman.trim(),
-                    phone: _this.phone.trim()
-                });
-
+                _this.linkman = _this.linkman.trim()
+                _this.phone = _this.phone.trim()
+				
                 if (_this.selectedShopId <= 0) {
                     app.globalData.showError(_this.$t('pintuandingdan.fqmendian'));
                     return false;
@@ -869,10 +853,7 @@ console.log(options.order_type,11111111)
          */
         bindRemark(e) {
             let _this = this;
-
-            _this.setData({
-                remark: e.detail.value
-            });
+            _this.remark = e.detail.value;
         },
 
         /**
@@ -880,11 +861,8 @@ console.log(options.order_type,11111111)
          */
         onTogglePopupCoupon() {
             let _this = this;
-
             if (_this.coupon_list.length > 0) {
-                _this.setData({
-                    showBottomPopup: !_this.showBottomPopup
-                });
+                _this.showBottomPopup = !_this.showBottomPopup
             }
         },
 
@@ -893,13 +871,8 @@ console.log(options.order_type,11111111)
          */
         onSelectCoupon(e) {
             let _this = this; // 记录选中的优惠券id
-
-            _this.setData({
-                selectCouponId: e.currentTarget.dataset.id
-            }); // 重新获取订单信息
-
+            _this.selectCouponId = e.currentTarget.dataset.id// 重新获取订单信息
             _this.getOrderData(); // 隐藏优惠券弹层
-
             _this.onTogglePopupCoupon();
         },
 
@@ -908,13 +881,8 @@ console.log(options.order_type,11111111)
          */
         onNotUseCoupon() {
             let _this = this;
-
-            _this.setData({
-                selectCouponId: 0
-            }); // 重新获取订单信息
-
+            _this.selectCouponId = 0 ;
             _this.getOrderData(); // 隐藏优惠券弹层
-
             _this.onTogglePopupCoupon();
         },
 
@@ -923,12 +891,8 @@ console.log(options.order_type,11111111)
          */
         onSelectPayType(e) {
             let _this = this; // 记录formId
-
             app.globalData.saveFormId(e.detail.formId); // 设置当前支付方式
-
-            _this.setData({
-                curPayType: e.currentTarget.dataset.value
-            });
+            _this.curPayType =  e.currentTarget.dataset.value
         },
 
         /**
@@ -945,10 +909,7 @@ console.log(options.order_type,11111111)
          */
         onInputLinkman(e) {
             let _this = this;
-
-            _this.setData({
-                linkman: e.detail.value
-            });
+            _this.linkman = e.detail.value
         },
 
         /**
@@ -956,10 +917,7 @@ console.log(options.order_type,11111111)
          */
         onInputPhone(e) {
             let _this = this;
-
-            _this.setData({
-                phone: e.detail.value
-            });
+            _this.phone = e.detail.value
         },
 
         /**
@@ -967,11 +925,7 @@ console.log(options.order_type,11111111)
          */
         onTriggerPoints({ detail }) {
             let _this = this;
-
-            _this.setData({
-                isUsePoints: detail
-            }); // 重新获取订单信息
-
+            _this.isUsePoints = detail; // 重新获取订单信息
             _this.getOrderData();
         },
 

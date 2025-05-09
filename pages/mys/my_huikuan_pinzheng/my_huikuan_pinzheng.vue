@@ -228,9 +228,9 @@ export default {
 						})
 						console.log(res)
 						for(var i=0;i<res.tempFiles.length;i++){
-							if(res.tempFiles[0]['size']>2*1024*1024){
+							if(res.tempFiles[0]['size']>5*1024*1024){
 								uni.showToast({
-									title: '图片大小不能超过2M',
+									title: '图片大小不能超过5M',
 									icon: 'none',
 									duration: 3000
 								});

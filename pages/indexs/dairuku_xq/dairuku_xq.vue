@@ -35,6 +35,24 @@
 						</view>
 						<view class="dairuku_xgxx_item1_cont">
 							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img27.png'"></image>
+								<text>{{ $t('page_dairuku_xq.parcel_weight') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ arrlist.weight }}{{ weight_mode.unit }}</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
+								<image :src="imgUrl + '/dzx_img27.png'"></image>
+								<text>{{ $t('common.体积') }}</text>
+							</view>
+							<view class="dairuku_top_r">
+								<text>{{ arrlist.volume?arrlist.volume:0 }}m³</text>
+							</view>
+						</view>
+						<view class="dairuku_xgxx_item1_cont">
+							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img23.png'"></image>
 								<text>{{ $t('page_dairuku_xq.sending_country') }}</text>
 							</view>
@@ -48,7 +66,7 @@
 								<text>{{ $t('page_dairuku_xq.consolidation_warehouse') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ arrlist.storage.shop_name }}</text>
+								<text>{{ arrlist.storage?arrlist.storage.shop_name:'' }}</text>
 							</view>
 						</view>
 						<view class="dairuku_xgxx_item1_cont">
@@ -57,7 +75,7 @@
 								<text>{{ $t('page_my_dingdan_details.selected_line') }}</text>
 							</view>
 							<view class="dairuku_top_r">
-								<text>{{ arrlist.line.name }}</text>
+								<text>{{ arrlist.line?arrlist.line.name:'' }}</text>
 							</view>
 						</view>
 						<view class="dairuku_xgxx_item1_cont" v-if="arrlist.usermark && setting.is_usermark==1">
@@ -76,7 +94,7 @@
 					<view class="dairuku_xgxx_item1_title">{{ $t('page_dairuku_xq.goods_info') }}</view>
 					<view class="dairuku_xgxx_item1_list" v-for="(items,index) in arrlist.item" :key="index">
 						<uni-collapse ref="collapse">
-						<uni-collapse-item open="true" :title="$t('page_baoguoyg.pinming') + '：' + items.goods_name" show-animation="true"> 
+						<uni-collapse-item :open="opentrue" :title="$t('page_baoguoyg.pinming') + '：' + items.goods_name" show-animation="true"> 
 						<view class="dairuku_xgxx_item1_cont">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img28.png'"></image>
@@ -199,6 +217,7 @@ export default {
 			imgUrl: app.globalData.imgUrl,
 			weight_mode: uni.getStorageSync('weight_mode'),
 			price_mode: uni.getStorageSync('price_mode'),
+			opentrue:true,
 			arrlist: {
 				express_name: '',
 				express_num: '',

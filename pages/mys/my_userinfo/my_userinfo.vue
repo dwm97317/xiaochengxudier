@@ -183,10 +183,12 @@ export default {
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad(options) {
+	 */ 
+	onLoad(options) {
 		var that = this;
 		that.getShopDetail();
 		that.guize();
+		that.getsetting();
 	},
 	onShow() {
 		var that = this;
@@ -216,6 +218,31 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		//功能开关
+		getsetting() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.setting = res.data.data.values
+					that.menu_type = res.data.data.values.menu_type
+					that.officialaccount = res.data.data.userclient==null?res.data.data.userclient:res.data.data.userclient.officialaccount
+					that.copyright = res.data.data.copyright
+					that.is_passwordlogin = res.data.data.userclient.loginsetting.is_passwordlogin
+					uni.setStorageSync('service_phone', res.data.data.values.service_phone);
+					uni.setStorageSync('menu_type', res.data.data.values.menu_type);
+					uni.setStorageSync('userclient', res.data.data.userclient);
+					console.log(that.setting,9876);
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+			});
+		},
 		guize() {
 			var that = this;
 			var data = {

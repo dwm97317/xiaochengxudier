@@ -13,12 +13,22 @@
 		"style": {}
 	},
 	{
+		"path": "pages/main/index",
+		"style": {}
+	},
+	{
 		"path": "pages/category/list",
 		"style": {}
 	},
 	{
 		"path": "pages/category/index",
 		"style": {}
+	},
+	{
+	  "path": "pages/logistics/map",
+	  "style": {
+		  "navigationStyle": "custom"
+	  }
 	},
 	{
 		"path": "pages/indexs/goodslist/goodslist",
@@ -238,7 +248,6 @@
       "path": "pages/mys/my_jifen/my_jifen",
       "style": {}
     },
-
     {
       "path": "pages/mys/my_bangdingemil/my_bangdingemil",
       "style": {}
@@ -335,34 +344,6 @@
     },
     {
       "path": "pages/tankuang/tankuang",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/center",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/my_worker/my_worker",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/my_order/my_order",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/my_shop/my_shop",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/my_tixianmx/my_tixianmx",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/my_tixian/my_tixian",
-      "style": {}
-    },
-    {
-      "path": "pages/shopadmin/my_balancedetail/my_balancedetail",
       "style": {}
     },
     {
@@ -472,19 +453,96 @@
       "style": {}
     },
     {
-      "path": "pages/shopadmin/my_worker/worker_edit/worker_edit",
-      "style": {
-        "navigationBarTitleText": "",
-        "enablePullDownRefresh": false
-      }
-    },
-    {
       "path": "pages/switchLanguage/index",
       "style": {}
+    },
+    {
+    	"path" : "pages/mys/userVip/userVip",
+    	"style" : 
+    	{
+    		"navigationBarTitleText" : ""
+    	}
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "subPackage",
+      "pages": [
+		  {
+		  	"path" : "pages/blindbox/blindbox",
+		  	"style" : {
+				"navigationBarTitleText" : "",
+				"disableScroll": true  // 禁止页面下拉
+			}
+		  },
+		  {
+		  	"path" : "pages/blindboxwall/blindboxwall",
+		  	"style" : {
+				"navigationBarTitleText" : ""
+		  	}
+		  },
+		  {
+		  	"path" : "pages/blindboxshare/blindboxshare",
+		  	"style" : {
+				"navigationBarTitleText" : "",
+				"disableScroll": true  // 禁止页面下拉
+		  	}
+		  },
+		  {
+		    "path": "pages/shopadmin/center",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_worker/my_worker",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_order/my_order",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_shop/my_shop",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_tixianmx/my_tixianmx",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_tixian/my_tixian",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_balancedetail/my_balancedetail",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/shopadmin/my_worker/worker_edit/worker_edit",
+		    "style": {
+		      "navigationBarTitleText": "",
+		      "enablePullDownRefresh": false
+		    }
+		  },
+		  {
+		    "path": "pages/address/reciveaddress/reciveaddress",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/address/add_reciveaddress/add_reciveaddress",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/address/sendaddress/sendaddress",
+		    "style": {}
+		  },
+		  {
+		    "path": "pages/address/add_sendaddress/add_sendaddress",
+		    "style": {}
+		  }
+      ]
     }
   ],
   "style": "v2",
-  // "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents",
   "globalStyle": {
     "backgroundTextStyle": "light",
@@ -493,7 +551,7 @@
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom",
 	"dynamicRpx":true,
-	"maxWidth":400,
+	"maxWidth":500,
 	"rpxCalcMaxDeviceWidth":750,
 	"rpxCalcBaseDeviceWidth": 375,
 	"rpxCalcIncludeWidth": 750
@@ -506,6 +564,5 @@
   "condition" : { //模式配置，仅开发期间生效
   		"current": 0, //当前激活的模式(list 的索引项)
   		"list": []
-  	},
-  "subPackages": []
+  }
 }

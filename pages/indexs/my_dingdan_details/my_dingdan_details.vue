@@ -42,7 +42,7 @@
         <view class="my_dingdan_details_item1">
           <view
             class="my_dingdan_details_item1_dis"
-            v-if="xiangqingdetail.address.name"
+            v-if="xiangqingdetail.address"
           >
             <view class="my_dingdan_details_item1_dis_l">
               <image :src="imgUrl + '/dzx_img45.png'"></image>
@@ -99,10 +99,7 @@
               ><image :src="imgUrl + '/dzx_img165.png'"></image
             ></view>
           </view>
-
-          <view class="my_dingdan_details_item1_img"
-            ><image :src="imgUrl + '/dzx_img46.png'"></image
-          ></view>
+          <view class="my_dingdan_details_item1_img"><image :src="imgUrl + '/dzx_img46.png'"></image></view>
         </view>
         <view class="my_dingdan_details_item2">
           <view class="my_dingdan_details_item2_dis">
@@ -146,13 +143,41 @@
             <image :src="imgUrl + '/dzx_img51.png'"></image>
             <text
               >{{ $t("page_my_dingdan_details.payment_mode")
-              }}{{ xiangqingdetail.pay_type.text }}</text
+              }}{{ xiangqingdetail.pay_type?xiangqingdetail.pay_type.text:"" }}</text
             >
           </view>
           <view class="my_dingdan_details_item2_dis">
             <image :src="imgUrl + '/dzx_img51.png'"></image>
             <text>{{ $t("page_my_dingdan_details.Payment_status")}}{{ xiangqingdetail.is_pay == 1 ? "已支付" : "未支付" }}</text>
           </view>
+		  <!-- 订单箱子明细列表 -->
+		  <view class="my_dingdan_details_item2_title">
+		    <image :src="imgUrl + '/dzx_img47.png'"></image>
+		    <text>{{ $t("page_my_dingdan_details.子订单/分箱") }}</text>
+		  </view>
+		  <view class="my_dingdan_details_item2_list" v-for="(items, index) in xiangqingdetail.sonitem" :key="index">
+			<uni-collapse ref="collapse" v-model="value">  
+			<uni-collapse-item :title="$t('page_my_dingdan_details.子订单') + '：' + items.t_order_sn" show-animation="true"> 
+		    <view class="my_dingdan_details_item2_cont" v-if="items.t_order_sn">
+		      <view class="my_dingdan_details_item2_l">
+		        <text>{{ $t("page_my_dingdan_details.子订单") }}</text>
+		      </view>
+		      <view class="my_dingdan_details_item2_r" >
+		        <text>{{ items && items.t_order_sn }}</text>
+		      </view>
+		    </view>
+	
+		    <view class="my_dingdan_details_item2_cont">
+		      <view class="my_dingdan_details_item2_l">
+		        <text>{{ $t("page_my_dingdan_details.长/宽/高/体积/重量") }}</text>
+		      </view>
+		      <view class="my_dingdan_details_item2_r">
+		        <text>{{ items.length }}/{{ items.width }}/{{ items.height }}/{{ items.volume }}/{{ items.weight }}</text>
+		      </view>
+		    </view>
+			</uni-collapse-item>
+			</uni-collapse> 
+		    </view>
 		  <!-- 包裹明细列表 -->
           <view class="my_dingdan_details_item2_title">
             <image :src="imgUrl + '/dzx_img47.png'"></image>
@@ -231,15 +256,15 @@
             </view>
 			
 			<!-- 包裹图片	 -->
-            <view class="my_dingdan_details_item2_cont" style="display: block" v-if="items.packageimage != ''">
+            <view class="my_dingdan_details_item2_cont" style="display: block" v-if="xiangqingdetail.packageimages[index].packageimage != ''">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img30.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.package_image") }}</text>
               </view>
-              <view style="overflow: scroll" class="my_dingdan_details_item2_r" :data-url="items" @click="previewImageplus">
+              <view style="overflow: scroll" class="my_dingdan_details_item2_r" :data-url="xiangqingdetail.packageimages[index]" @click="previewImageplus">
                 <view
                   class="index_item5_cont_bottom_imgs"
-                  v-for="(item, index1) in items.packageimage"
+                  v-for="(item, index1) in xiangqingdetail.packageimages[index].packageimage"
                   :key="index1"
                   :data-url="item"
                   :data-index="index1"
@@ -262,20 +287,18 @@
           </view>
           <view class="my_dingdan_details_item3_dis">
             <image
-              :src="xiangqingdetail.line.image && xiangqingdetail.line.image.file_path"
+              :src="xiangqingdetail.line && xiangqingdetail.line.image && xiangqingdetail.line.image.file_path"
               mode="aspectFill"
             ></image>
             <view class="my_dingdan_details_item3_txt">
-              <view class="my_dingdan_details_item3_t1">{{
-                xiangqingdetail.line.name
-              }}</view>
+              <view class="my_dingdan_details_item3_t1">{{xiangqingdetail.line?xiangqingdetail.line.name:""}}</view>
               <view class="my_dingdan_details_item3_t2">
                 {{ $t("page_my_dingdan_details.Shipping_freight") }}
                 <text>{{ price_mode.unit }}{{ xiangqingdetail.free }}</text>
               </view>
               <view class="my_dingdan_details_item3_t2">
                 {{ $t("page_my_dingdan_details.time_delivery") }}
-                <text>{{ xiangqingdetail.line.limitationofdelivery }}</text>
+                <text>{{ xiangqingdetail.line?xiangqingdetail.line.limitationofdelivery:"" }}</text>
               </view>
             </view>
           </view>
@@ -310,7 +333,6 @@
                     xiangqingdetail.height
                   }}/{{ xiangqingdetail.volume }}{{ weight_mode.unit }}
                 </text>
-                <!-- <image src="../../images/dzx_img48.png'"></image> -->
               </view>
             </view>
           </view>
@@ -321,7 +343,7 @@
             </view>
             <view class="my_dingdan_details_item2_r">
               <text
-                >{{ xiangqingdetail.cale_weight }}{{ weight_mode.unit }}</text
+                >{{ xiangqingdetail.cale_weight }}{{ xiangqingdetail.weight_unit[xiangqingdetail.line?xiangqingdetail.line.line_type_unit:10] }}</text
               >
             </view>
           </view>
@@ -376,64 +398,32 @@
                 <image :src="imgUrl + '/dzx_img49.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.Select_coupon") }}</text>
               </view>
-              <view v-if="couponlist.coupon_id" class="my_dingdan_details_item2_r" @tap="choosecoupon">
+              <view v-if="couponlist && couponlist.coupon_id" class="my_dingdan_details_item2_r" @tap="choosecoupon">
                 <text>{{ couponlist.name }}</text>
                 <image style="width: 14rpx; height: 24rpx" :src="imgUrl + '/dzx_img42.png'"></image>
               </view>
-              <view
-                v-if="!couponlist.coupon_id"
-                class="my_dingdan_details_item2_r"
-                @tap="choosecoupon"
-              >
+              <view v-if="!couponlist || !couponlist.coupon_id" class="my_dingdan_details_item2_r" @tap="choosecoupon">
                 <text>{{ $t("page_my_dingdan_details.p_Select_coupon") }}</text>
-                <image
-                  style="width: 14rpx; height: 24rpx"
-                  :src="imgUrl + '/dzx_img42.png'"
-                ></image>
+                <image style="width: 14rpx; height: 24rpx" :src="imgUrl + '/dzx_img42.png'"></image>
               </view>
             </view>
-            <view
-              class="my_dingdan_details_item2_cont"
-              v-if="
-                xiangqingdetail.status > 2 && xiangqingdetail.user_coupon_money
-              "
-            >
+            <view class="my_dingdan_details_item2_cont" v-if="xiangqingdetail.status > 2 && xiangqingdetail.user_coupon_money">
               <view class="my_dingdan_details_item2_l">
                 <image :src="imgUrl + '/dzx_img49.png'"></image>
                 <text>{{ $t("page_my_dingdan_details.Discount_amount") }}</text>
               </view>
               <view class="my_dingdan_details_item2_r">
-                <text
-                  >{{ price_mode.unit
-                  }}{{
-                    xiangqingdetail.user_coupon_money
-                      ? xiangqingdetail.user_coupon_money
-                      : ""
-                  }}</text
-                >
+                <text>{{ price_mode.unit}}{{xiangqingdetail.user_coupon_money? xiangqingdetail.user_coupon_money:""}}</text>
               </view>
             </view>
           </view>
           <view class="my_dingdan_details_item4_txt">
-            <text
-              :style="
-                xiangqingdetail.fyouhui_total != 0
-                  ? 'text-decoration:line-through;color:#929292'
-                  : ''
-              "
-            >
-              {{ $t("page_my_dingdan_details.Original_price")
-              }}{{ price_mode.unit }}{{ xiangqingdetail.free_total }}
+            <text :style="xiangqingdetail.fyouhui_total != 0?'text-decoration:line-through;color:#929292':''">
+              {{ $t("page_my_dingdan_details.Original_price")}}{{ price_mode.unit }}{{ xiangqingdetail.free_total }}
             </text>
           </view>
-          <view
-            v-if="xiangqingdetail.fyouhui_total != 0"
-            class="my_dingdan_details_item4_txt"
-          >
-            <text
-              >{{ $t("page_my_dingdan_details.Preferential_price")
-              }}{{ price_mode.unit }}{{ xiangqingdetail.fyouhui_total }}</text
-            >
+          <view v-if="xiangqingdetail.fyouhui_total != 0" class="my_dingdan_details_item4_txt">
+            <text>{{ $t("page_my_dingdan_details.Preferential_price")}}{{ price_mode.unit }}{{ xiangqingdetail.fyouhui_total }}</text>
           </view>
         </view>
         <view
@@ -533,6 +523,168 @@
             >
           </view>
         </view>
+		<view class="my_dingdan_details_item3" v-if="paytype==60">
+		  <view class="my_dingdan_details_item2_title">
+		    <image :src="imgUrl + '/dzx_img47.png'"></image>
+		    <text>{{ $t("page_my_dingdan_details.xianxiazhifu") }}</text>
+		  </view>
+		  <view class="my_dingdan_details_item2_list">
+		    <view class="index_center">
+		        <view class="my_pinzhenglist_center">
+		            <view class="index_swiper">
+		                <!--Tab布局-->
+		                <view class="index_title">
+		                    <block v-for="(item, index) in malllist" :key="index">
+		                        <view :data-id="item.id" :class="'mall_dis ' + (currentIndex == index ? 'mall_on' : '')" @tap="getcurrentid">
+		                            <view class="mall_t1">{{ item.name }}</view>
+		                        </view>
+		                    </block>
+		                </view>
+		                <!--内容布局-->
+		                <view class="index_list" v-if="currentIndex==0">
+		                    <swiper class="swiper paid_list_cont" 
+									:indicator-dots="indicatorDots"
+									:vertical="vertical"
+									:autoplay="autoplay"
+									:duration="duration"
+									:interval="interval"
+									:indicator-color="color"
+									:indicator-active-color="colors"
+									:circular="circular">
+		                        <block>
+		                            <swiper-item v-if="banklist.length !=0" v-for="(item, index) in banklist">
+										<view class="my_yhq_list" >
+											<view class="my_yhq_cont my_huikuan_item2_cont">
+												<view class="my_huikuan_item2_cont_l">
+													<view class="my_huikuan_item2_t1" v-if="item.bank_name">
+														{{ $t('page_my_huikuan.bank_name') }}：{{ item['bank_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.bank_card">
+														{{ $t('page_my_huikuan.account') }}：{{ item['bank_card'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.open_name">
+														{{ $t('page_my_huikuan.account_holder') }}：{{ item['open_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.child_bank_name">
+														{{ $t('page_my_huikuan.account_opening_branch') }}：{{ item['child_bank_name'] }}
+													</view>
+												</view>
+												<view
+													class="my_huikuan_item2_cont_r"
+													:data-card="$t('page_my_huikuan.bank_name') + item['bank_name'] +
+															'，' + $t('page_my_huikuan.account') +
+															'：' + item['bank_card'] +
+															'，' + $t('page_my_huikuan.account_holder') +
+															'：' + item['open_name'] +
+															'，' + $t('page_my_huikuan.account_opening_branch') +
+															'：' + item['child_bank_name']
+													"
+													@tap="bindCopy"
+												>
+													{{ $t('page_my_huikuan.one_click_copy') }}
+												</view>
+											</view>
+										</view>
+		                            </swiper-item>
+		                        </block>
+		                    </swiper>
+		                </view>
+						
+						<view class="index_list" v-if="currentIndex==1">
+						    <swiper class="swiper paid_list_cont" 
+									:indicator-dots="indicatorDots"
+									:vertical="vertical"
+									:autoplay="autoplay"
+									:duration="duration"
+									:interval="interval"
+									:indicator-color="color"
+									:indicator-active-color="colors"
+									:circular="circular">
+						        <block>
+						            <swiper-item v-if="bankimagelist.length !=0" v-for="(item, index) in bankimagelist">
+										<view class="my_yhq_list" >
+											<view class="my_yhq_cont my_huikuan_item2_cont">
+												<view class="my_huikuan_item2_cont_l">
+													<view class="my_huikuan_item2_t1 bankimage" :data-url="item" @click="previewImagebank">
+														<image :src="item.image?item.image.file_path:''"></image>
+													</view>
+												</view>
+											</view>
+										</view>
+						            </swiper-item>
+						        </block>
+						    </swiper>
+						</view>
+						<!-- 淘宝店铺 -->
+						<!-- <view class="index_list" v-if="currentIndex==2">
+						    <swiper class="swiper paid_list_cont" 
+									:indicator-dots="indicatorDots"
+									:vertical="vertical"
+									:autoplay="autoplay"
+									:duration="duration"
+									:interval="interval"
+									:indicator-color="color"
+									:indicator-active-color="colors"
+									:circular="circular">
+						        <block>
+						            <swiper-item v-if="banklist.length !=0" v-for="(item, index) in banklist">
+										<view class="my_yhq_list" >
+											<view class="my_yhq_cont my_huikuan_item2_cont">
+												<view class="my_huikuan_item2_cont_l">
+													<view class="my_huikuan_item2_t1" v-if="item.bank_name">
+														{{ $t('page_my_huikuan.bank_name') }}：{{ item['bank_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.bank_card">
+														{{ $t('page_my_huikuan.account') }}：{{ item['bank_card'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.open_name">
+														{{ $t('page_my_huikuan.account_holder') }}：{{ item['open_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.child_bank_name">
+														{{ $t('page_my_huikuan.account_opening_branch') }}：{{ item['child_bank_name'] }}
+													</view>
+												</view>
+												<view
+													class="my_huikuan_item2_cont_r"
+													:data-card="$t('page_my_huikuan.bank_name') + item['bank_name'] +
+															'，' + $t('page_my_huikuan.account') +
+															'：' + item['bank_card'] +
+															'，' + $t('page_my_huikuan.account_holder') +
+															'：' + item['open_name'] +
+															'，' + $t('page_my_huikuan.account_opening_branch') +
+															'：' + item['child_bank_name']
+													"
+													@tap="bindCopy"
+												>
+													{{ $t('page_my_huikuan.one_click_copy') }}
+												</view>
+											</view>
+										</view>
+						            </swiper-item>
+						        </block>
+						    </swiper>
+						</view> -->
+						
+		            </view>
+					<view class="cangkuyuan_saomaruku_item1_cont2" style="border-bottom: none">
+					    <view class="cangkuyuan_saomaruku_item1_cont_l">
+					        <image :src="imgUrl+'/dzx_img192.png'"></image>
+					        <text>上传支付凭证</text>
+					    </view>
+					    <view class="cangkuyuan_saomaruku_item2_r5" >						
+					        <view  :data-id="item" :data-index="index" @click="deleteimg" v-for="(item,index) in imageSrc" :key="index" class="cangkuyuan_saomaruku_item2_r5_img" >
+								<image :src="item"></image>
+					        </view>
+					
+							<view class="cangkuyuan_saomaruku_item2_r5_img" @click="toSelectImage()">
+								<image :src="imgUrl+'/dzx_img193.png'"></image>
+							</view>
+					    </view>
+					</view>
+		        </view>
+		    </view>
+		  </view>
+		</view>
         <view class="my_dingdan_details_item3">
           <view class="my_dingdan_details_item2_title">
             <image :src="imgUrl + '/dzx_img47.png'"></image>
@@ -682,6 +834,7 @@ let request = require("../../../utils/require");
 export default {
   data() {
     return {
+	  cupponlist:[],
       navH: app.globalData.navHeight,
       gaodu: app.globalData.height,
       gaodutops: app.globalData.top,
@@ -693,62 +846,109 @@ export default {
       weight_mode: uni.getStorageSync("weight_mode"),
       price_mode: uni.getStorageSync("price_mode"),
       paysetting: uni.getStorageSync("paytype"),
-      //0是待付款，1是待审核，2是待发货，3是已发货，4是已完成
+	  //轮播图
+	  circular: true, 
+	  unitwei:[
+		{
+		  'value':10,
+		  'label':'g'
+		},
+		{
+		  'value':20,
+		  'label':'kg'
+		},
+		{
+		  'value':30,
+		  'label':'lbs'
+		},
+		{
+		  'value':40,
+		  'label':'cbm'
+		}],
+	  //是否显示画板指示点
+	  indicatorDots: false,
+	  //选中点的颜色
+	  colors: '#5D59EC',
+	  //未选中点的颜色
+	  color: '#fff',
+	  //是否竖直
+	  vertical: false,
+	  //是否自动切换
+	  autoplay: true, 
+	  //自动切换的间隔
+	  interval: 5000,
+	  //滑动动画时长毫秒
+	  duration: 1000,
+	  malllist: [
+	      {
+	          id: 0,
+	          name: '银行转账'
+	      },
+	      {
+	          id: 1,
+	          name: '收款码'
+	      },
+	      // {
+	      //     id: 2,
+	      //     name: '淘宝店铺'
+	      // }
+	  ],
+      //状态 1 待查验 2 待支付 3 待发货 4 拣货中 5 已打包  6已发货 7 已到货 8 已完成  9已取消 10草稿
       arrlist: [
         {
           id: 1,
-          name: "待查验",
-          title: "您的包裹正在等待查验",
+          name: this.$t('myorderdetail.待查验'),
+          title: this.$t('myorderdetail.您的包裹正在等待查验'),
           img: "dzx_img44.png",
         },
         {
           id: 2,
-          name: "待支付",
-          title: "您有一笔订单未支付",
+          name: this.$t('myorderdetail.待付款'),
+          title: this.$t('myorderdetail.您有一笔订单未支付'),
           img: "dzx_img52.png",
         },
         {
           id: 3,
-          name: "已支付",
-          title: "您已支付该笔订单",
+          name: this.$t('myorderdetail.待发货'),
+          title: this.$t('myorderdetail.您的订单待发货'),
           img: "dzx_img52.png",
         },
         {
           id: 4,
-          name: "拣货中",
-          title: "分拣员正在飞速拣货中",
+          name: this.$t('myorderdetail.拣货中'),
+          title: this.$t('myorderdetail.分拣员正在飞速拣货中'),
           img: "dzx_img44.png",
         },
         {
           id: 5,
-          name: "打包中",
-          title: "打包员日以继日打包中",
+          name: this.$t('myorderdetail.已打包'),
+          title: this.$t('myorderdetail.您的包裹已打包'),
           img: "dzx_img55.png",
         },
         {
           id: 6,
-          name: "已发货",
-          title: "您的包裹已发货",
+          name: this.$t('myorderdetail.已发货'),
+          title: this.$t('myorderdetail.您的包裹已发货'),
           img: "dzx_img54.png",
         },
         {
           id: 7,
-          name: "已收货",
-          title: "订单已收货",
+          name: this.$t('myorderdetail.已到货'),
+          title: this.$t('myorderdetail.订单已到货'),
           img: "dzx_img55.png",
         },
         {
           id: 8,
-          name: "已完成",
-          title: "您的包裹已送达，订单已完成",
+          name: this.$t('myorderdetail.已完成'),
+          title: this.$t('myorderdetail.您的订单已完成'),
           img: "dzx_img55.png",
         },
         {
           id: -1,
-          name: "问题件",
-          title: "包裹为问题件，请等待处理",
+          name: this.$t('myorderdetail.问题件'),
+          title: this.$t('myorderdetail.包裹为问题件，请等待处理'),
           img: "dzx_img55.png",
-        },
+        }
       ],
 
       xiangqingdetail: {
@@ -793,7 +993,15 @@ export default {
       banertrue: false,
       ids: "",
       address_id: "",
-      couponlist: [],
+      banklist: [],
+	  bankimagelist: [],
+	  currentIndex: uni.getStorageSync("currentIndex")?uni.getStorageSync("currentIndex"):0,
+	  width: 0,
+	  left: 0,
+	  couponlist:[],
+	  imageSrc:[],
+	  imageIds:[],
+	  coupon_id:''
     };
   },
   onPageScroll: function (e) {
@@ -810,29 +1018,27 @@ export default {
     var that = this;
     that.ids= options.id
     that.rtype= options.rtype ? options.rtype : 1
+	this.getPaySetting();
   },
   onShow() {
-    this.getPaySetting();
     var that = this;
     that.xiangqing(); //返回地址id
-
     let pages = getCurrentPages();
     let currPage = pages[pages.length - 1];
-console.log(currPage,9999);
     if (currPage.data && currPage.data.address_id) {
       this.address_id= currPage.data.address_id
     }
     if (that.address_id) {
       that.genghuandizhi2();
     }
-    console.log(currPage,9999);
     //获取优惠券信息
-    if (currPage.data && currPage.data.coupon_id) {
-      this.coupon_id= currPage.data.coupon_id
+	console.log(currPage,4554)
+    if (currPage.coupon_id) {
+      that.coupon_id = currPage.coupon_id
+	  that.getcoupon(that.coupon_id);
     }
-    if (that.coupon_id) {
-      that.getcoupon(that.coupon_id);
-    }
+	this.getBankCardList();
+	this.getBankImageList();
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -859,6 +1065,128 @@ console.log(currPage,9999);
    */
   onShareAppMessage: function () {},
   methods: {
+		deleteimg(e){
+			console.log(e,99000);
+			var that = this;
+			var imglist = that.imageSrc;
+			var index = e.currentTarget.dataset.index;
+			//splice会改变原数组
+			var imageIdlist = that.imageIds;
+			console.log(imgid,99001);
+			imglist.splice(index, 1)
+			imageIdlist.splice(index, 1)
+			this.imageIds = imageIdlist
+			console.log(this.imageIds,999)
+		},
+	  toSelectImage(){
+	  	var that = this;
+	  	uni.chooseImage({
+	  			count: 1, // 最多可以选择的图片张数，默认9
+	  			sizeType: ['original', 'compressed'], //original 原图，compressed 压缩图，默认二者都有
+	  			sourceType: ['album', 'camera'], 
+	  			success: function(res) {
+	  				//判断图片格式
+	  				uni.showLoading({
+	  					title:'上传中...'
+	  				})
+	  				console.log(res)
+	  				for(var i=0;i<res.tempFiles.length;i++){
+	  					if(res.tempFiles[0]['size']>2*1024*1024){
+	  						uni.showToast({
+	  							title: '图片大小不能超过2M',
+	  							icon: 'none',
+	  							duration: 3000
+	  						});
+	  						return;
+	  					}
+						if(that.imageSrc.length>=1){
+							uni.showToast({
+								title: '只能上传一张凭证',
+								icon: 'none',
+								duration: 3000
+							});
+							return;
+						}
+	  					that.uploadImgFile(res.tempFiles[0])
+	  				}	
+	  			}
+	  		});
+	  },
+	  uploadImgFile(filePath){
+	  	 var that = this;
+	  	 console.log(filePath,77)
+	  	 uni.uploadFile({
+	  			url:app.globalData['url']+"/index.php?s=/api/upload/image&wxapp_id="+ uni.getStorageSync('web_id')+"&token="+uni.getStorageSync('token'),
+	  			filePath: filePath.path,
+	  			name: 'iFile',
+	  			success: response => {
+	  				let res = JSON.parse(response.data);
+	  				uni.hideLoading();
+	  				console.log(res,987654)
+	  				if (res.code == 1) {
+	  					that.imageSrc.push(res.data.file_path);
+	  					that.imageIds.push(res.data.file_id);
+	  				}
+	  				console.log(that.imageIds, '--666--res');
+	  			},
+	  			fail: err => {
+	  				uni.hideLoading()
+	  			}
+	  	    });
+	  },
+	bindCopy(e) {
+		var card = e.currentTarget.dataset.card;
+		uni.setClipboardData({
+			data: card,
+			success: function(res) {
+				uni.getClipboardData({
+					success: function(res) {
+						uni.showToast({
+							title: '复制成功'
+						});
+					}
+				});
+			}
+		});
+	},
+	getBankCardList() {
+		var that = this;
+		var url = 'index.php?s=/api/page/bankCardList';
+		var data = {};
+		request.post(url + `&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+			if (res.data.code == 1) {
+				if (that.page > res.data.data.last_page) {
+					that.ispage = false
+				} else {
+					that.banklist = that.banklist.concat(res.data.data.data.data)
+				}
+			}
+		});
+	},
+	getBankImageList() {
+		var that = this;
+		var url = 'index.php?s=/api/page/bankCardImageList';
+		var data = {};
+		request.post(url + `&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+			if (res.data.code == 1) {
+				if (that.page > res.data.data.last_page) {
+					that.ispage = false
+				} else {
+					that.bankimagelist = that.bankimagelist.concat(res.data.data.data.data)
+				}
+			}
+		});
+	},
+	//swiper单击事件
+	getcurrentid(e) {
+		this.currentIndex= e.currentTarget.dataset.id
+		uni.setStorageSync("currentIndex",this.currentIndex);
+	},
+	//swiper切换时会调用
+	pagechange: function(e) {
+		var that = this;
+		that.currentIndex= e.detail.current
+	},
 	tiaozhuan(e) {
 		uni.navigateTo({
 			url: '/pages/indexs/dairuku_xq/dairuku_xq?id=' + e
@@ -906,8 +1234,14 @@ console.log(currPage,9999);
     getIndex(e) {
       this.imgindex= e.currentTarget.dataset.index
     },
+	previewImagebank(e) {
+	  var artimages = e.currentTarget.dataset.url.image.file_path
+	  uni.previewImage({
+	    current: 0,
+	    urls: [artimages],
+	  });
+	},
     previewImage(e) {
-      console.log(e, 88888);
       var len = e.currentTarget.dataset.url.inpackimage.length;
       console.log(len, 88888);
       var artimages = this.artimages;
@@ -953,6 +1287,7 @@ console.log(currPage,9999);
               token: uni.getStorageSync("token"),
               id: e.currentTarget.dataset.id,
               paytype: that.paytype,
+			  image:that.imageIds,
               coupon_id: that.coupon_id,
             };
             that
@@ -1132,12 +1467,7 @@ console.log(currPage,9999);
         coupon_id: that.coupon_id,
         method: "edit",
       };
-      request
-        .post(
-          `index.php?s=/api/package/packdetails&wxapp_id=` +
-            uni.getStorageSync("web_id"),
-          data
-        )
+      request.post(`index.php?s=/api/package/packdetails&wxapp_id=` +uni.getStorageSync("web_id"),data)
         .then((res) => {
           if (res.data.code == 1) {
             that.xiangqingdetail= res.data.data

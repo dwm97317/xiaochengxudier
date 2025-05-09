@@ -110,7 +110,6 @@ export default {
 		},
 
 		fanhuiguojia(e) {
-			
 			var pages = getCurrentPages();
 			var prevPage = pages[pages.length - 2];
 			console.log(prevPage, '3333');

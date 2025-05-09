@@ -89,7 +89,7 @@
 <script>
 // pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
-let request = require('../../../utils/require');
+let request = require('../../../../utils/require');
 export default {
 	data() {
 		return {

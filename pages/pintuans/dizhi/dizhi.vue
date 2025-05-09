@@ -68,7 +68,8 @@ export default {
 			ischoose: 1,
 			arrlist: [],
 			type: '',
-			address_id: ''
+			address_id: '',
+			cate:'s'
 		};
 	},
 	/**
@@ -76,6 +77,7 @@ export default {
 	 */ onLoad(options) {
 		var that = this;
 		that.type= options.type
+		that.cate = options.cate
 	},
 	onShow() {
 		var that = this;
@@ -209,10 +211,9 @@ export default {
 			if (this.type == 'xuanze') {
 				var pages = getCurrentPages();
 				var prevPage = pages[pages.length - 2];
-				console.log(prevPage,89765)
-				console.log(prevPage.data.address_id,9999);
 				prevPage.data.address_id = e.currentTarget.dataset.id;
 				prevPage.data.ischoose = 1;
+				prevPage.data.cate = this.cate;
 				uni.navigateBack({
 					delta: 1
 				});
@@ -222,10 +223,9 @@ export default {
 			if (this.type == 'xuanze') {
 				var pages = getCurrentPages();
 				var prevPage = pages[pages.length - 2];
-				console.log(prevPage,89765)
-				console.log(prevPage.address_id,9999);
 				prevPage.address_id = e.currentTarget.dataset.id;
 				prevPage.ischoose = 1;
+				prevPage.cate = this.cate;
 				uni.navigateBack({
 					delta: 1
 				});

@@ -1,6 +1,5 @@
 <template>
 	<view>
-		<!--index.wxml-->
 		<view class="index">
 			<view :class="'header ' + (banertrue ? 'header_lan' : '')" :style="'padding-top: ' + navH + 'px;'+ (kefulist.indextitle==20?'position:inherit;background:'+kefulist.indextitle_back :'')">
 				<view class="header_height" :style="'height:' + gaodu + 'px;line-height:' + gaodu + 'px;top:' + gaodutops + 'px;'"></view>
@@ -21,7 +20,7 @@
 						:circular="circular"
 					>
 						<swiper-item v-for="(item, index) in lunboarr" :key="index" v-if="lunboarr.length > 0">
-							<image :src="item.image.file_path" class="slide-image" :data-type="item.redirect_type" :data-url="item.url" mode="widthFix" @tap="bannertiaozhuan" />
+							<image :src="item.image?item.image.file_path:''" class="slide-image" :data-type="item.redirect_type" :data-url="item.url" mode="widthFix" @tap="bannertiaozhuan" />
 						</swiper-item>
 					</swiper>
 				</view>
@@ -40,12 +39,19 @@
 								v-for="(item, index) in navdata"
 								:key="index"
 							>
-								<image :src="item.image.file_path"></image>
-								<text>{{ item.name }}</text>
+								<image v-if="item.nav_linktype!=3" :src="item.image?item.image.file_path:''"></image>
+								<text v-if="item.nav_linktype!=3">{{ item.name }}</text>
+								<button v-if="item.nav_linktype==3" open-type="contact" style="line-height: 0;background: transparent;">
+									<image :src="item.image?item.image.file_path:''"></image>
+								</button>
+								<button v-if="item.nav_linktype==3" open-type="contact" 
+								style="font-size: 13px;background: transparent;padding: 0px;" 
+								>{{ item.name }}</button>
 							</view>
+							
 						</view>
 						<view class="index_item1_list" v-else>
-							<view class="index_item1_cont" @tap="gotiaozhaun" :data-url="item.url" v-for="(item, index) in item1list" :key="index">
+							<view class="index_item1_cont" @tap="gotiaozhaun" :data-type="item.nav_linktype" :data-url="item.url" v-for="(item, index) in item1list" :key="index">
 								<image :src="item.img"></image>
 								<text>{{ item.name }}</text>
 							</view>
@@ -54,6 +60,21 @@
 					<!-- #ifdef MP-WEIXIN -->
 					<view v-if="kefulist.is_wechatgzh == 1" class="item-official"><official-account></official-account></view>
 					<!-- #endif -->
+					<!-- 关注公众号 -->
+					<view class="index_item6 borderstyle" v-if="officialaccount && officialaccount.is_index_open==1">
+						<view class="index_item6_dis_off">
+							<view class="index_item5_cont_top_l">
+								<image :src="officialaccount.official_image" mode="aspectFill"></image>
+								<view class="index_item5_cont_top_txt">
+									<view class="index_item5_cont_top_t1">{{ officialaccount.name }}</view>
+									<view class="index_item5_cont_top_t2">{{ officialaccount.description }}</view>
+								</view>
+							</view>
+							<view class="index_item6_rr" @tap="tiaozhuanofficialaccount" :data-type="officialaccount.type" :data-url="officialaccount.link">
+								<text>{{ $t('page_index.guanzhu') }}</text>
+							</view>
+						</view>
+					</view>
 					<!-- 新手区 -->
 					<view v-if="kefulist.is_newhand == 1" class="index_item2" :style="kefulist.is_navigation == 0 ? 'margin-top:30px' : ''">
 						<view class="index_item2_list" v-if="guide && guide.is_default==1">
@@ -96,7 +117,7 @@
 						:circular="circular"
 					>
 						<swiper-item v-for="(item, index) in adviseBanner" :key="index">
-							<image :src="item.image.file_path" class="slide-image" :data-type="item.redirect_type" :data-url="item.url" mode="widthFix" @tap="bannertiaozhuan" />
+							<image :src="item.image?item.image.file_path:''" class="slide-image" :data-type="item.redirect_type" :data-url="item.url" mode="widthFix" @tap="bannertiaozhuan" />
 						</swiper-item>
 					</swiper>
 					</view>
@@ -115,7 +136,7 @@
 								<view :class="'index_item4_list index_list_heji' + index">
 									<view class="index_item4_cont" @tap="goluxian" :data-id="items.id" v-for="(items, index1) in item" :key="index1">
 										<view class="index_item4_cont_l" v-if="items.image">
-											<image :src="items.image.file_path" mode="aspectFill"></image>
+											<image :src="items.image?items.image.file_path:''" mode="aspectFill"></image>
 										</view>
 										<view class="index_item4_cont_r">
 											<view class="index_item4_cont_r_t1">
@@ -196,7 +217,7 @@
 					</view>
 				</view>
 
-				<view class="index_item6" v-if="kefulist.is_wechat == 1 || kefulist.is_phone == 1">
+				<view class="index_item6" v-if="kefulist.is_wechat == 1 || kefulist.is_phone == 1 || kefulist.is_wechathao==1">
 					<view class="index_item4_title">
 						<view class="index_item4_l">
 							<image :src="imgUrl + '/dzx_img18.png'"></image>
@@ -216,6 +237,7 @@
 							<text>{{ $t('page_index.callHotline') }}</text>
 						</view>
 					</view>
+					<!-- #ifdef MP-WEIXIN -->
 					<view class="index_item6_dis" v-if="kefulist.is_wechat == 1">
 						<view class="index_item5_cont_top_l">
 							<image :src="imgUrl + '/dzx_img19.png'" mode="aspectFill"></image>
@@ -225,12 +247,7 @@
 							</view>
 						</view>
 						<view class="index_item6_r">
-							<button
-								style="
-                  display: contents;
-                  background: transparent;
-                  line-height: 12px;
-                "
+							<button style="display: contents;background: transparent;line-height: 12px;"
 								open-type="contact"
 								bindcontact="handleContact"
 							>
@@ -239,6 +256,7 @@
 							</button>
 						</view>
 					</view>
+					<!-- #endif -->
 					<view class="index_item6_dis" v-if="kefulist.is_wechathao == 1">
 						<view class="index_item5_cont_top_l">
 							<image :src="imgUrl + '/dzx_img19.png'" mode="aspectFill"></image>
@@ -283,7 +301,8 @@
 					</view>
 				</view>
 			</view>
-			<view @click="changelang" class="languagechange">语言切换（Change Language）</view>
+			
+			<view @click="changelang" class="languagechange">{{ $t('pageindex.语言切换') }}（Change Language）</view>
 			<!-- #ifdef H5 -->
 			<view class="languagechange" @click="tobeian">{{filing_number}}</view>
 			<!-- #endif -->
@@ -330,6 +349,7 @@
 				</view>
 			</view>
 		</view>
+		
 		<tabbar :showmenu="menu_type" current="0"></tabbar>
 	</view>
 </template>
@@ -371,49 +391,57 @@ export default {
 					id: 0,
 					name: '包裹预报',
 					img: app.globalData.imgUrl + '/dzx_img2.png',
-					url: '/pages/indexs/baoguoyg/baoguoyg'
+					url: '/pages/indexs/baoguoyg/baoguoyg',
+					nav_linktype:1
 				},
 				{
 					id: 1,
 					name: '我的包裹',
 					img: app.globalData.imgUrl + '/dzx_img3.png',
-					url: '/pages/indexs/dairuku/dairuku'
+					url: '/pages/indexs/dairuku/dairuku',
+					nav_linktype:1
 				},
 				{
 					id: 2,
 					name: '申请打包',
 					img: app.globalData.imgUrl + '/dzx_img4.png',
-					url: '/pages/indexs/shenqingdb/shenqingdb'
+					url: '/pages/indexs/shenqingdb/shenqingdb',
+					nav_linktype:1
 				},
 				{
 					id: 3,
 					name: '待付款',
 					img: app.globalData.imgUrl + '/dzx_img5.png',
-					url: '/pages/indexs/my_dingdan/my_dingdan?id=2&type=nopay'
+					url: '/pages/indexs/my_dingdan/my_dingdan?id=2&type=nopay',
+					nav_linktype:1
 				},
 				{
 					id: 4,
 					name: '包裹认领',
 					img: app.globalData.imgUrl + '/dzx_img6.png',
-					url: '/pages/indexs/shenqingdb_renling/shenqingdb_renling'
+					url: '/pages/indexs/shenqingdb_renling/shenqingdb_renling',
+					nav_linktype:1
 				},
 				{
 					id: 5,
 					name: '仓库列表',
 					img: app.globalData.imgUrl + '/dzx_img7.png',
-					url: '/pages/indexs/cangkudizhi_list/cangkudizhi_list'
+					url: '/pages/indexs/cangkudizhi_list/cangkudizhi_list',
+					nav_linktype:1
 				},
 				{
 					id: 6,
 					name: '运费估算',
 					img: app.globalData.imgUrl + '/dzx_img8.png',
-					url: '/pages/indexs/yunfeigusuan/yunfeigusuan'
+					url: '/pages/indexs/yunfeigusuan/yunfeigusuan',
+					nav_linktype:1
 				},
 				{
 					id: 7,
 					name: '操作指引',
 					img: app.globalData.imgUrl + '/dzx_img9.png',
-					url: '/pages/mys/my_xinshouxiadan/my_xinshouxiadan'
+					url: '/pages/mys/my_xinshouxiadan/my_xinshouxiadan',
+					nav_linktype:1
 				}
 			],
 
@@ -488,7 +516,10 @@ export default {
 			artimages: [],
 			navdata: [],
 			weburl: '',
-			guide:''
+			is_wxminiapp:0,
+			guide:'',
+			officialaccount:'',
+			sms:[] //首页弹窗消息
 		};
 	}, //转发
 	//用户点击右上角分享朋友圈
@@ -505,12 +536,12 @@ export default {
 	//分享
 	onShareAppMessage: function(options) {
 		var that = this;
-		var thisUserInfo = uni.getStorageSync('myUserInfo');
+		var thisUserInfo = uni.getStorageSync('userInfo');
 		var shareObj = {
 			title: that.kefulist.title,
 			desc: that.kefulist.desc,
 			// 默认是小程序的名称(可以写slogan等)
-			path: '/pages/index/index?user=' + that.user,
+			path: '/pages/index/index?scene=uid%3A' + thisUserInfo.user_id,
 			// 默认是当前页面，必须是以‘/’开头的完整路径
 			imageUrl: that.kefulist.file_path,
 			//自定义图片路径，可以是本地文件路径、代码包文件路径或者网络图片路径，支持PNG及JPG，不传入 imageUrl 则使用默认截图。显示图片长宽比是 5:4
@@ -540,10 +571,8 @@ export default {
 		}
 	},
 	onLoad(options) {
-		// that.wxapp_id = options.wxapp_id;
-		// uni.setStorageSync("web_id",that.wxapp_id)
-		this.lunboimg();
-		console.log(this.appimg, 55);
+		var that = this;
+		that.lunboimg();
 	},
 	onShow() {
 		this.kefulistFun();
@@ -552,6 +581,22 @@ export default {
 		});
 	},
 	methods: {
+		//复制
+		fuzhi: function(e) {
+			var that = this;
+			uni.setClipboardData({
+				data: e.currentTarget.dataset.name,
+				success: function(res) {
+					uni.getClipboardData({
+						success: function(res) {
+							uni.showToast({
+								title: '复制成功'
+							});
+						}
+					});
+				}
+			});
+		},
 		previewImage(e) {
 			var len = e.currentTarget.dataset.url.image.length;
 			var artimages = this.artimages;
@@ -583,8 +628,6 @@ export default {
 		getIndex(e) {
 			this.imgindex= e.currentTarget.dataset.index
 		},
-		tiaozhuantabbar() {},
-
 		//拨打电话
 		freeTell: function(e) {
 			uni.makePhoneCall({
@@ -645,15 +688,16 @@ export default {
 			
 			//弹窗公告
 			request.get(`index.php?s=/api/page/noticeBanner&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
-				console.log(res.data.data, 8886);
 				if (res.data.code == 1) {
-					that.noticeBanner= res.data.data[0]
-					that.noticelength= res.data.length
+					if(uni.getStorageSync("bannerlog")==1){
+						that.noticeBanner= res.data.data[0]
+						that.noticelength= res.data.length
+						uni.setStorageSync("bannerlog",0)
+					}
 				}
 			});
 
 			//邀请
-
 			request.get(`index.php?s=/api/page/invite&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.yaoqingshow= res.data.data==null?res.data.data:res.data.data.values.is_open
@@ -675,8 +719,6 @@ export default {
 			
 			//热门评论
 			request.post(`index.php?s=/api/comment/hotComment&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
-				console.log(res.data.data, 'resrmpl?');
-
 				if (res.data.code == 1) {
 					that.remenpl= res.data.data
 				}
@@ -688,19 +730,43 @@ export default {
 					that.navdata= res.data.data.list
 				}
 			});
+			
+			//消息通知
+			if(uni.getStorageSync('token')){
+				request.get(`index.php?s=/api/user/getsmslist&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					console.log(res.data.data, 888);
+					if (res.data.code == 1) {
+						that.sms= res.data.data.data
+						if(that.sms){
+							uni.showModal({
+								title: this.$t("page_index.sitemessage"),
+								content: that.sms?that.sms.content:"",
+								success: function (res) {
+									if (res.confirm) {
+										uni.navigateTo({
+											url: '/pages/mys/my_sms/my_sms'
+										});
+									}
+								}
+							});
+						}
+					}
+				});
+			}
 		},
-
+		//跳转集运路线
 		goluxian(e) {
 			uni.navigateTo({
 				url: '/pages/indexs/luxianxinxi/luxianxinxi?id=' + e.currentTarget.dataset.id
 			});
 		},
-
+		//获取热门评论
 		gohotpinlun(e) {
 			uni.navigateTo({
 				url: '/pages/indexs/hotpinlun/hotpinlun?type=0'
 			});
 		},
+		//跳转备案链接
 		tobeian(){
 			window.location.href = 'https://beian.miit.gov.cn/';
 		},
@@ -715,6 +781,26 @@ export default {
 				});
 			}
 			if (type == 3) {
+				uni.previewImage({
+					urls:[image]
+				})
+				return;
+			}
+			uni.navigateTo({
+				url: e.currentTarget.dataset.url
+			});
+		},
+		tiaozhuanofficialaccount(e) {
+			console.log(e, 8888999);
+			var type = e.currentTarget.dataset.type;
+			var urlweb = e.currentTarget.dataset.url;
+			var image = this.officialaccount.official_pic;
+			if (type == 20) {
+				uni.navigateTo({
+					url: '/pages/webview/webview?' + 'url=' + urlweb
+				});
+			}
+			if (type == 10) {
 				uni.previewImage({
 					urls:[image]
 				})
@@ -741,14 +827,27 @@ export default {
 		gotiaozhaun(e) {
 			var type = e.currentTarget.dataset.type;
 			var urlweb = e.currentTarget.dataset.url;
+			if (type == 1) {
+				uni.navigateTo({
+					url: e.currentTarget.dataset.url
+				});
+			}
 			if (type == 2) {
 				uni.navigateTo({
 					url: '/pages/webview/webview?' + 'url=' + urlweb
 				});
 			}
-			uni.navigateTo({
-				url: e.currentTarget.dataset.url
-			});
+			if (type == 3) {
+				uni.navigateTo({
+				  url: 'contact-button/contact-button?path=pages/index/index&lang=zh_CN'
+				});
+			}
+			if (type == 4) {
+				uni.makePhoneCall({
+					phoneNumber: e.currentTarget.dataset.url
+				});
+			}
+			
 		},
 
 		tankuangguanbi() {
@@ -866,8 +965,11 @@ export default {
 			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.guide = res.data.data.userclient==null?res.data.data.userclient:res.data.data.userclient.guide
+					that.officialaccount = res.data.data.userclient==null?res.data.data.userclient:res.data.data.userclient.officialaccount
 					that.kefulist= res.data.data.values
 					that.menu_type=res.data.data.values.menu_type
+					that.weburl = res.data.data.copyright.other_url
+					that.is_wxminiapp = res.data.data.copyright.is_wxminiapp
 					that.filing_number = res.data.data.copyright.filing_number
 					uni.setStorageSync('setting', res.data.data.values);
 					uni.setStorageSync('paytype', res.data.data.paytype);
@@ -900,11 +1002,11 @@ export default {
 		},
 
 		// 事件处理函数
-		bindViewTap() {
-			uni.navigateTo({
-				url: '../logs/logs'
-			});
-		},
+		// bindViewTap() {
+		// 	uni.navigateTo({
+		// 		url: '../logs/logs'
+		// 	});
+		// },
 
 		getUserProfile(e) {
 			// 推荐使用wx.getUserProfile获取用户信息，开发者每次通过该接口获取用户个人信息均需用户确认，开发者妥善保管用户快速填写的头像昵称，避免重复弹窗

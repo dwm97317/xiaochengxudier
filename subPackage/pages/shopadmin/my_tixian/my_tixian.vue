@@ -119,7 +119,7 @@
 <script>
 // pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
-let request = require('../../../utils/require');
+let request = require('../../../../utils/require');
 export default {
 	data() {
 		return {
@@ -188,7 +188,7 @@ export default {
 		jump_txmingxi() {
 			console.log(7777);
 			uni.navigateTo({
-				url: '/pages/shopadmin/my_tixianmx/my_tixianmx'
+				url: '/subPackage/pages/shopadmin/my_tixianmx/my_tixianmx'
 			});
 		},
 		toSubmit() {
@@ -318,21 +318,21 @@ export default {
 					success(res) {
 						setTimeout(function() {
 							uni.navigateTo({
-								url: '/pages/shopadmin/center'
+								url: '/subPackage/pages/shopadmin/center'
 							});
 						}, 1000);
 					},
 					fail(res) {
 						setTimeout(function() {
 							uni.navigateTo({
-								url: '/pages/shopadmin/center'
+								url: '/subPackage/pages/shopadmin/center'
 							});
 						}, 1000);
 					},
 					complete(res) {
 						setTimeout(function() {
 							uni.navigateTo({
-								url: '/pages/shopadmin/center'
+								url: '/subPackage/pages/shopadmin/center'
 							});
 						}, 1000);
 					}

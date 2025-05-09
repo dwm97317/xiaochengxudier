@@ -126,7 +126,9 @@ page {
     font-weight: 400;
     color: #333333;
 }
-
+.shenqingdb_item2{
+	margin-top:60px;
+}
 .shenqingdb_item3 {
     position: fixed;
     bottom: 0;
@@ -181,4 +183,30 @@ page {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+/* 新增样式 */
+.filter-bar {
+  position: fixed;
+  top: calc(var(--navH) + 50px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.filter-input {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.weight-info {
+  font-size: 14px;
+  color: #666;
 }

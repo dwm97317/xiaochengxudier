@@ -102,13 +102,16 @@ export default {
 			page: 1,
 			ispage: true,
 			arrlist: [],
-			type: 0
+			type: 0,
+			rtype: 1,
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad() {
+	 */ 
+	onLoad(options) {
 		var that = this;
+		that.rtype= options.rtype ? options.rtype : 1
 		that.zhanghulist(that.type);
 	},
 	onShow() {
@@ -195,6 +198,11 @@ export default {
 		},
 
 		jumpzuo() {
+			if (this.rtype == 10) {
+			  uni.navigateTo({
+			    url: "/pages/index/index",
+			  });
+			}
 			uni.navigateBack();
 		},
 

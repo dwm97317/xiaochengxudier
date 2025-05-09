@@ -15,7 +15,7 @@
 					<image :src="imgUrl + '/dzx_img143.png'"></image>
 					<view class="mys_jifen_txt">
 						<view class="mys_jifen_t1">{{ $t('page_my_jifen.current_points') }}</view>
-						<view class="mys_jifen_t2">800</view>
+						<view class="mys_jifen_t2">{{ userInfo.points }}</view>
 					</view>
 				</view>
 				<view class="mys_jifen_center">
@@ -35,45 +35,18 @@
 								<block v-for="(item, index) in malllist" :key="index">
 									<swiper-item>
 										<view :class="'index_list_heji' + index">
-											<view class="mys_jifen_centers">
-												<!-- <view class="mys_jifen_list">
-                        <view class="mys_jifen_cont">
-                          <view class="mys_jifen_cont_l">
-                            <view class="mys_jifen_cont_t1">商城购物</view>
-                            <view class="mys_jifen_cont_t2">2021.05.29 09.28:54</view>
-                          </view>
-                          <view class="mys_jifen_cont_r">+1</view>
-                        </view>
-                        <view class="mys_jifen_cont">
-                          <view class="mys_jifen_cont_l">
-                            <view class="mys_jifen_cont_t1">商城购物</view>
-                            <view class="mys_jifen_cont_t2">2021.05.29 09.28:54</view>
-                          </view>
-                          <view class="mys_jifen_cont_r">+1</view>
-                        </view>
-                        <view class="mys_jifen_cont">
-                          <view class="mys_jifen_cont_l">
-                            <view class="mys_jifen_cont_t1">商城购物</view>
-                            <view class="mys_jifen_cont_t2">2021.05.29 09.28:54</view>
-                          </view>
-                          <view class="mys_jifen_cont_r">+1</view>
-                        </view>
-                        <view class="mys_jifen_cont">
-                          <view class="mys_jifen_cont_l">
-                            <view class="mys_jifen_cont_t1">商城购物</view>
-                            <view class="mys_jifen_cont_t2">2021.05.29 09.28:54</view>
-                          </view>
-                          <view class="mys_jifen_cont_r">+1</view>
-                        </view>
-                        <view class="mys_jifen_cont">
-                          <view class="mys_jifen_cont_l">
-                            <view class="mys_jifen_cont_t1">商城购物</view>
-                            <view class="mys_jifen_cont_t2">2021.05.29 09.28:54</view>
-                          </view>
-                          <view class="mys_jifen_cont_r" style="color:#333333;">-1</view>
-                        </view>
-
-                      </view> -->
+											<view class="my_zhanghu_center_list" v-if="arrlist.length != 0">
+												<view class="my_zhanghu_center_cont" v-for="(item, index1) in arrlist" :key="index1">
+													<view class="my_zhanghu_center_cont_l">
+														<view class="my_zhanghu_center_cont_t1">{{ item.describe }}</view>
+														<view class="my_zhanghu_center_cont_t2">{{ item.create_time }}</view>
+													</view>
+													<view class="my_zhanghu_center_cont_r" v-if="item.type != 1">{{ item.value }}</view>
+													<view class="my_zhanghu_center_cont_r" v-else style="color: #006efe">+{{ item.value }}</view>
+												</view>
+											</view>
+											
+											<view class="mys_jifen_centers" v-else>
 												<view class="mys_jifen_centers_title">
 													<image :src="imgUrl + '/dzx_img144.png'"></image>
 													<text>{{ $t('page_my_jifen.currently_no_points') }}</text>
@@ -92,8 +65,8 @@
 </template>
 
 <script>
-// pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
+let request = require('../../../utils/require');
 export default {
 	data() {
 		return {
@@ -120,18 +93,23 @@ export default {
 			currentIndex: 0,
 			left: 16,
 			false: false,
-			width: 0
+			width: 0,
+			arrlist:[],
+			userInfo:uni.getStorageSync('userInfo')
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad() {
+	 */ 
+	onLoad() {
 		var that = this;
 		that.swiperhegiht(that.currentIndex);
 		that.changeline();
 	},
 	onShow() {
 		var that = this;
+		that.pointlist();
+		that.gerenxinxi();
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -158,12 +136,46 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		gerenxinxi() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.get(`index.php?s=/api/user/detail&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.userInfo = res.data.data.userInfo
+				}
+			});
+		},
+		//我的积分
+		pointlist(e) {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token'),
+				type: that.currentIndex
+			};
+			request.post(`index.php?s=/api/points.log/lists&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					if (that.page > res.data.data.last_page) {
+						that.ispage= false
+					} else {
+						that.arrlist= that.arrlist.concat(res.data.data.list.data)
+					}
+					setTimeout(() => {
+						that.swiperhegiht(that.currentIndex);
+					}, 100);
+				}
+			});
+		},
+		
 		//swiper切换时会调用
 		pagechange: function(e) {
 			var that = this;
+			that.arrlist= []
 			that.currentIndex = e.detail.current
 			that.swiperhegiht(e.detail.current);
 			that.changeline();
+			that.pointlist();
 		},
 
 		//swiper单击事件

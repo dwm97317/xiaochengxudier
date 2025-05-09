@@ -294,7 +294,7 @@ import zanPopup from "@/components/popup/index.vue";
 const app = getApp(); // 富文本插件
 
 const util = require('../../utils/util.js'); // 记录规格的数组
-
+let request = require('../../utils/require');
 
 let goodsSpecArr = [];
 export default {
@@ -337,11 +337,9 @@ export default {
                 selling_point: "",
                 is_user_grade: "",
                 goods_sales: "",
-
                 comment_data: {
                   length: ""
                 },
-
                 comment_data_count: "",
                 content: ""
               },
@@ -408,33 +406,45 @@ export default {
 */
 onLoad(e) {
   let _this = this;
-
   let scene = app.globalData.getSceneData(e);
-  ; // 商品id
-
   if (e.goods_id) {
     _this.goods_id = e.goods_id;
   } else {
     _this.goods_id = scene.gid;
   } // 获取商品信息
-
-
   _this.getGoodsDetail();
 },
 /**
 * 分享当前页面
 */
 onShareAppMessage() {
-  let _this = this; // 构建页面参数
-
-
-  let params = app.globalData.getShareUrlParams({
-    'goods_id': _this.goods_id
-  });
-  return {
-    title: _this.detail.goods_name,
-    path: "/pages/goods/index?" + params
+  var _this = this;
+  var thisUserInfo = uni.getStorageSync('userInfo');
+  var sett =  uni.getStorageSync('setting');
+  var shareObj = {
+  	title: sett.name,
+  	desc: sett.desc,
+  	// 默认是小程序的名称(可以写slogan等)
+  	path: '/pages/goods/index?scene=uid%3A' + thisUserInfo.user_id +'&goods_id=' +  _this.goods_id,
+  	// 默认是当前页面，必须是以‘/’开头的完整路径
+  	imageUrl: '',
+  	//自定义图片路径，可以是本地文件路径、代码包文件路径或者网络图片路径，支持PNG及JPG，不传入 imageUrl 则使用默认截图。显示图片长宽比是 5:4
+  	success: function(res) {
+  		// 转发成功之后的回调
+  		if (res.errMsg == 'shareAppMessage:ok') {
+  		}
+  	},
+  	fail: function() {
+  		// 转发失败之后的回调
+  		if (res.errMsg == 'shareAppMessage:fail cancel') {
+  			// 用户取消转发
+  		} else {
+  			if (res.errMsg == 'shareAppMessage:fail') {
+  			}
+  		}
+  	}
   };
+  return shareObj;
 },
 methods: {
 	//拨打电话
@@ -451,15 +461,19 @@ methods: {
      */
     getGoodsDetail() {
       let _this = this;
-
-      app.globalData._get('goods/detail', {
-        goods_id: _this.goods_id
-      }, result => {
-        // 初始化商品详情数据
-        let data = _this._initGoodsDetailData(result.data);
-
-        _this.setData(data);
-      });
+	  var data = {
+		  goods_id: _this.goods_id
+	  }
+	  request.get(`index.php?s=/api/goods/detail&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+	  	if (res.data.code == 1) {
+			var da = _this._initGoodsDetailData(res.data.data);
+	  		_this.detail = da.detail;
+			_this.goods_price = da.goods_price;
+			_this.stock_num = da.stock_num;
+			_this.skuCoverImage = da.skuCoverImage;
+			_this.line_price = da.line_price;
+	  	}
+	  });
     },
 
     /**
@@ -467,10 +481,7 @@ methods: {
      */
     _initGoodsDetailData(data) {
       let _this = this; // 商品详情
-
-
       let goodsDetail = data.detail; // 富文本转码
-
       if (goodsDetail.content.length > 0) {
         //wxParse.wxParse('content', 'html', goodsDetail.content, _this, 0)
         _this.article_content = _this.escape2Html(goodsDetail.content);;
@@ -487,12 +498,10 @@ methods: {
       if (goodsDetail.spec_type == 20 && goodsDetail.goods_sku['image']) {
         data.skuCoverImage = goodsDetail.goods_sku['image']['file_path'];
       } // 初始化商品多规格
-
-
       if (goodsDetail.spec_type == 20) {
         data.goodsMultiSpec = _this._initManySpecData(goodsDetail.goods_multi_spec);
       }
-
+	  console.log(data,88989)
       return data;
     },
 
@@ -538,11 +547,8 @@ methods: {
         }
       }
 
-      _this.setData({
-        goodsMultiSpec
-      }); // 更新商品规格信息
-
-
+      _this.goodsMultiSpec = goodsMultiSpec
+      // 更新商品规格信息
       _this._updateSpecGoods();
     },
 
@@ -551,10 +557,7 @@ methods: {
      */
     _updateSpecGoods() {
       let _this = this;
-
       let specSkuId = goodsSpecArr.join('_');
-      ; // 查找skuItem
-
       let spec_list = _this.goodsMultiSpec.spec_list;
       let skuItem = spec_list.find(val => {
         return val.spec_sku_id == specSkuId;
@@ -563,13 +566,11 @@ methods: {
       // 更新商品价格、划线价、库存
 
       if (typeof skuItem === 'object') {
-        _this.setData({
-          goods_sku_id: skuItem.spec_sku_id,
-          goods_price: skuItem.form.goods_price,
-          line_price: skuItem.form.line_price,
-          stock_num: skuItem.form.stock_num,
-          skuCoverImage: skuItem.form.image_id > 0 ? skuItem.form.image_path : _this.detail.goods_image
-        });
+          _this.goods_sku_id= skuItem.spec_sku_id,
+          _this.goods_price = skuItem.form.goods_price,
+          _this.line_price = skuItem.form.line_price,
+          _this.stock_num = skuItem.form.stock_num,
+          _this.skuCoverImage = skuItem.form.image_id > 0 ? skuItem.form.image_path : _this.detail.goods_image
       }
     },
 
@@ -578,10 +579,7 @@ methods: {
      */
     setCurrent(e) {
       let _this = this;
-
-      _this.setData({
-        currentIndex: e.detail.current + 1
-      });
+      _this.currentIndex = e.detail.current + 1
     },
 
     /**
@@ -589,10 +587,7 @@ methods: {
      */
     onScrollTop(t) {
       let _this = this;
-
-      _this.setData({
-        scrollTop: 0
-      });
+      _this.scrollTop = 0
     },
 
     /**
@@ -600,10 +595,7 @@ methods: {
      */
     scroll(e) {
       let _this = this;
-
-      _this.setData({
-        floorstatus: e.detail.scrollTop > 200
-      });
+      _this.floorstatus = e.detail.scrollTop > 200
     },
 
     /**
@@ -611,12 +603,8 @@ methods: {
      */
     onIncGoodsNumber(e) {
       let _this = this;
-
       app.globalData.saveFormId(e.detail.formId);
-
-      _this.setData({
-        goods_num: ++_this.goods_num
-      });
+      _this.goods_num = ++_this.goods_num
     },
 
     /**
@@ -624,13 +612,9 @@ methods: {
      */
     onDecGoodsNumber(e) {
       let _this = this;
-
       app.globalData.saveFormId(e.detail.formId);
-
       if (_this.goods_num > 1) {
-        _this.setData({
-          goods_num: --_this.goods_num
-        });
+        _this.goods_num = --_this.goods_num
       }
     },
 
@@ -639,17 +623,11 @@ methods: {
      */
     onInputGoodsNum(e) {
       let _this = this;
-
       let iptValue = e.detail.value;
-      ;
-
       if (!util.isPositiveInteger(iptValue) && iptValue !== '') {
         iptValue = 1;
       }
-
-      _this.setData({
-        goods_num: iptValue
-      });
+      _this.goods_num = iptValue
     },
 
     /**
@@ -666,12 +644,9 @@ methods: {
      */
     onConfirmSubmit(e) {
       let _this = this;
-
       let submitType = e.currentTarget.dataset.type;
-	  
       if (submitType === 'buyNow') {
         // 立即购买
-		
         uni.navigateTo({
           url: '../flow/checkout?' + util.urlEncode({
             order_type: 'buyNow',
@@ -679,7 +654,6 @@ methods: {
             goods_num: _this.goods_num,
             goods_sku_id: _this.goods_sku_id
           }),
-
           success() {
             // 关闭弹窗
             _this.onToggleTrade();
@@ -687,25 +661,30 @@ methods: {
 
         });
       } else {
-		console.log(uni.getStorageSync('token'),'oopop')
 		if(uni.getStorageSync('token')){
 			if (submitType === 'addCart') {
-				
-					// 加入购物车
-					app.globalData._post_form('cart/add', {
+				// 加入购物车
+				var data = {
 					  goods_id: _this.goods_id,
 					  goods_num: _this.goods_num,
-					  goods_sku_id: _this.goods_sku_id
-					}, result => {
-					  app.globalData.showSuccess(result.msg);
-					
-					  _this.setData(result.data);
-					});
-				
-			  
+					  goods_sku_id: _this.goods_sku_id,
+					  token: uni.getStorageSync('token')
+				}
+				request.post(`index.php?s=/api/cart/add&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
+				    if (res.data.code == 1) {
+						uni.showToast({
+						    title: res.data.msg,
+						    icon: 'none'
+						});
+						_this.cart_total_num = res.data.data.cart_total_num
+				    } else {
+				        uni.showToast({
+				            title: res.data.msg,
+				            icon: 'none'
+				        });
+				    }
+				});
 			}
-			
-			
 		}
 		else{
         console.log("哈哈哈")
@@ -732,9 +711,7 @@ methods: {
       } // 将购买数量转为整型，防止出错
 
 
-      _this.setData({
-        goods_num: parseInt(_this.goods_num)
-      });
+      _this.goods_num = parseInt(_this.goods_num)
 
       if (_this.goods_num <= 0) {
         app.globalData.showError(_this.$t('shangpins.weigoumais'));
@@ -749,11 +726,8 @@ methods: {
      */
     onPreviewImages(e) {
       let _this = this;
-
       let index = e.currentTarget.dataset.index;
       let imageUrls = [];
-      ;
-
       _this.detail.image.forEach(item => {
         imageUrls.push(item.file_path);
       });
@@ -792,13 +766,8 @@ methods: {
      */
     onClickShare(e) {
       let _this = this; // 记录formId
-
-
       app.globalData.saveFormId(e.detail.formId);
-
-      _this.setData({
-        "share.show": true
-      });
+      _this.share.show = true
     },
 
     /**
@@ -806,10 +775,7 @@ methods: {
      */
     onCloseShare() {
       let _this = this;
-
-      _this.setData({
-        "share.show": false
-      });
+      _this.share.show = false
     },
 
     /**
@@ -831,10 +797,7 @@ console.log(e,"eeeeeee??")
      */
     onTogglePopup() {
       let _this = this;
-
-      _this.setData({
-        "share.showPopup": !_this.share.showPopup
-      });
+      _this.share.showPopup = !_this.share.showPopup
     },
 
     /**
@@ -919,17 +882,13 @@ console.log(e,"eeeeeee??")
      */
     onToggleTrade(e) {
       let _this = this;
-
       if (typeof e === 'object') {
         // 记录formId
         if (e.detail.hasOwnProperty('formId')) {
           app.globalData.saveFormId(e.detail.formId);
         }
       }
-
-      _this.setData({
-        showBottomPopup: !_this.showBottomPopup
-      });
+      _this.showBottomPopup = !_this.showBottomPopup
     }
 }
                 };

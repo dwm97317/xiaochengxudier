@@ -1,6 +1,61 @@
 page {
     background: #f4f8fb;
 }
+.index_item5_cont_top_t1 {
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-bottom: 10rpx;
+    color: #333333;
+}
+.index_item5_cont_top_txt {
+    margin-left: 22rpx;
+}
+.index_item5_cont_top_t2 {
+    font-size: 24rpx;
+    font-weight: 400;
+    color: #666666;
+}
+.borderstyle{
+	border: 1px solid #c9c9c9;
+	margin: 3%;
+	border-radius: 8px;
+}
+.index_item6 {
+	background: white;
+    padding: 20rpx 30rpx;
+}
+.index_item6_dis_off {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.index_item5_cont_top_l {
+    display: flex;
+    align-items: center;
+}
+.index_item5_cont_top_l image {
+    width: 86rpx;
+    height: 86rpx;
+    border-radius: 50%;
+}
+.index_item6_rr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+	border: 1px solid #00aa00;
+	padding: 3px;
+	border-radius: 3px;
+}
+.index_item6_rr image {
+    width: 46rpx;
+    height: 46rpx;
+}
+.index_item6_rr text {
+    font-size: 20rpx;
+    font-weight: 400;
+    color: #00aa00;
+}
 .cangkuyuan_saomaruku_item1_cont_l{
 	align-self: center;
 	margin-right:40rpx;
@@ -314,9 +369,10 @@ page {
     left: 50%;
     margin-left: -40%;}
 .mobile_tips { width: 80%; margin: 0 auto; margin-top: 25px; font-size: 15px; color:#666; padding:5px;}
+.code_tips { width: 80%; margin: 0 auto; font-size: 15px; color:#666; padding:5px;}
 .mobile_bind button{width: 80%;}
 .nickname_bind{
-	height: 280px;
+	padding: 20px 0px;
 	width: 80%;
 	border-radius: 8px;
 	position: absolute;
@@ -324,6 +380,24 @@ page {
 	top: 39%;
 	left: 50%;
 	margin-left: -40%;
+}
+.usermark_bind{
+	height: 180px;
+	width: 80%;
+	border-radius: 8px;
+	position: absolute;
+	background: #fff;
+	top: 39%;
+	left: 50%;
+	margin-left: -40%;
+}
+.usermark_bind button{
+	width:40%;
+}
+
+.usermark_bind .usermark{
+	display: flex;
+	margin: 0 5%;
 }
 .nickname_tips{
 	width: 72%;
@@ -337,3 +411,21 @@ page {
 	padding:15rpx 4%;
 }
 .nickname_bind button{width: 80%;}
+.baoguo_item2_cont_r,
+.baoguo_item2_cont_l {
+    display: flex;
+    align-items: center;
+	justify-content: space-between;
+}
+.baoguo_item2_cont_r image {
+    width: 14rpx;
+    height: 24rpx;
+    margin-left: 14rpx;
+}
+.baoguo_item2_cont_r text,
+.baoguo_item2_cont_r input {
+    font-size: 28rpx;
+    font-weight: 400;
+    text-align: right;
+    color: #666666;
+}

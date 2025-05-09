@@ -15,21 +15,61 @@
 		<view class="index_center" :style="'padding-top:' + (navH + 50) + 'px;'">
 			<view class="dairuku_item">
 				<view class="cangkuyuan_baoguoliebiao_item2">
+					<!-- 1 待入库 2 已入库 3 已上架(提交打包准备)  4 待打包  5 待支付  6 已支付 7 加入批次(扫码入批次了)  8 已打包  9 已发货 10 已收货 11 已完成 -->
+					<!-- 1 待入库 -->
+					<view
+						:class="dianjis == 0 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="0">
+						{{ $t('page_indexs_dairuku.all_package') }}({{ total.allcount }})
+					</view>
 					<view
 						:class="dianjis == 1 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
 						@tap="dianji" data-id="1">
 						{{ $t('page_indexs_dairuku.not_in_storage') }}({{ total.nocount }})
 					</view>
+					<!-- 2 已入库 -->
 					<view
 						:class="dianjis == 2 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
 						@tap="dianji" data-id="2">
 						{{ $t('page_indexs_dairuku.stocked') }}({{ total.yescount }})
 					</view>
+					<!-- 4 待打包 -->
 					<view
-						:class="dianjis == 3 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
-						@tap="dianji" data-id="3">
-						{{ $t('page_indexs_dairuku.yessend') }}({{ total.yetsend }})
+						:class="dianjis == 4 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="4">
+						{{ $t('page_indexs_dairuku.tobodabao') }}({{ total.daidabao }})
 					</view>
+					<!-- 5 待支付 -->
+					<view
+						:class="dianjis == 5 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="5">
+						{{ $t('page_indexs_dairuku.daizhifu') }}({{ total.daizhifu }})
+					</view>
+					<!-- 8 待发货 -->
+					<view
+						:class="dianjis == 8 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="8">
+						{{ $t('page_indexs_dairuku.daifahuo') }}({{ total.daifahuo }})
+					</view>
+					<!-- 9 已发货 -->
+					<view
+						:class="dianjis == 9 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="9">
+						{{ $t('page_indexs_dairuku.yifahuo') }}({{ total.yetsend }})
+					</view>
+					<!-- 10 已收货 -->
+					<view
+						:class="dianjis == 10 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="10">
+						{{ $t('page_indexs_dairuku.yijingshouhuo') }}({{ total.yishouhuo }})
+					</view>
+					<!-- 11 已收货 -->
+					<view
+						:class="dianjis == 11 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
+						@tap="dianji" data-id="11">
+						{{ $t('page_indexs_dairuku.yijingqianshou') }}({{ total.yijingqianshou }})
+					</view>
+					<!-- -1 问题件 -->
 					<view
 						:class="dianjis == -1 ? 'cangkuyuan_baoguoliebiao_item2_t1' : 'cangkuyuan_baoguoliebiao_item2_t2'"
 						@tap="dianji" data-id="-1">
@@ -48,7 +88,7 @@
 						<view class="dairuku_top">
 							<view class="dairuku_top_l">
 								<image :src="imgUrl + '/dzx_img24.png'"></image>
-								<text>{{ item.storage.shop_name }}</text>
+								<text>{{ item.storage?item.storage.shop_name:'' }}</text>
 							</view>
 							<view class="dairuku_top_r" @tap="tiaozhuan" :data-id="item.id">
 								<text>{{ $t('page_indexs_dairuku.check_the_details') }}</text>
@@ -80,10 +120,11 @@
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.usermark') }}：</view>
 								<view class="dairuku_center_t2">{{ item.usermark }}</view>
 							</view>
+							
 							<view class="dairuku_center_cont" v-if="item.inpack !== null" @click="chakanxq(item.inpack.id)">
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.order_sn') }}：</view>
 								<view class="dairuku_center_t2" style="color:#006efe">
-									{{ item.inpack!==null ? item.inpack.order_sn : '' }}</view>
+									{{ item.inpack?item.inpack.order_sn : '' }}</view>
 							</view>
 							<view class="dairuku_center_cont">
 								<view class="dairuku_center_t1">{{ $t('page_indexs_dairuku.reporting_time') }}：</view>
@@ -152,12 +193,17 @@
 				artimages: [],
 				imgindex: 0,
 				index1: 0,
-				dianjis: 1,
+				dianjis: 0,
 				total: {
+					allcount:0,
 					nocount: 0,
 					yescount: 0,
 					procount: 0,
-					yetsend:0
+					daidabao:0,
+					daizhifu:0,
+					daifahuo:0,
+					yetsend:0,
+					yishouhuo:0,
 				}
 			};
 		},
@@ -390,6 +436,9 @@
 					page: that.page,
 					status: that.dianjis
 				};
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
 				request.get(`index.php?s=/api/package/outside&wxapp_id=` + uni.getStorageSync('web_id'), data).then(
 				res => {
 					if (res.data.code == 1) {
@@ -422,6 +471,9 @@
 				var data = {
 					token: uni.getStorageSync('token')
 				};
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
 				request.get(`index.php?s=/api/package/countpack&wxapp_id=` + uni.getStorageSync('web_id'), data).then(
 					res => {
 						if (res.data.code == 1) {

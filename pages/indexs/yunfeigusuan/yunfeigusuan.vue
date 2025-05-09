@@ -28,16 +28,7 @@
 							<image :src="imgUrl + '/dzx_img25.png'"></image>
 						</view>
 					</view>
-					<!--                  <view class="yunfeigusuan_item1_title" style="border-top: 1px solid #efefef">
-                        <view class="yunfeigusuan_item1_l">
-                            <image :src="imgUrl+'/dzx_img40.png'"></image>
-                            <text>计量单位</text>
-                        </view>
-                        <view class="yunfeigusuan_item1_r">
-                            <input type="radio" placeholder="请输入包裹体积" @input="tijiFun" />
-                        </view>
-                    </view> -->
-					<view class="yunfeigusuan_item1_title">
+					<view class="yunfeigusuan_item1_title" v-if="userclient.line && userclient.line.is_chargeunit==1">
 						<view class="yunfeigusuan_item1_l">
 							<image :src="imgUrl + '/dzx_img26.png'"></image>
 							<text>{{ $t('page_yunfeigusuan.unit_charging') }}</text>
@@ -49,15 +40,28 @@
 							</view>
 						</picker>
 					</view>
+					<view class="yunfeigusuan_item1_title" v-if="userclient.line && userclient.line.is_shippingfee==1">
+						<view class="yunfeigusuan_item1_l">
+							<image :src="imgUrl + '/dzx_img26.png'"></image>
+							<text>{{ $t('page_yunfeigusuan.linecategory') }}</text>
+						</view>
+						<picker @change="linecategoryChange" :value="linecategoryindex" :range="linecategorylist">
+							<view class="yunfeigusuan_item1_r">
+								<text>{{ linecategorylist[linecategoryindex] }}</text>
+								<image :src="imgUrl + '/dzx_img25.png'"></image>
+							</view>
+						</picker>
+					</view>
 					<view class="yunfeigusuan_item1_title" style="border-top: 1px solid #efefef">
 						<view class="yunfeigusuan_item1_l">
 							<image :src="imgUrl + '/dzx_img40.png'"></image>
-							<text>{{ $t('page_yunfeigusuan.pack') }}{{ jifeifangshi[indexkd] }}({{ jifeifangshi[indexkd] == '立方' ? 'CBM' : weight_mode.unit }})</text>
+							<text>{{ jifeifangshi[indexkd] }}({{ jifeifangshi[indexkd] == '立方' ? 'CBM' : weight_mode.unit }})</text>
 						</view>
 						<view class="yunfeigusuan_item1_r">
 							<input type="digit" :placeholder="$t('page_yunfeigusuan.please_enter_the_package') + jifeifangshi[indexkd]" @input="zhongliangFun" />
 						</view>
 					</view>
+					
 				</view>
 				<view class="yunfeigusuan_item2" >
 					<view class="yunfeigusuan_item1_title" v-if="indexkd==0">
@@ -78,7 +82,7 @@
 							<input type="digit" :placeholder="$t('page_yunfeigusuan.height') + '(' + setting.size_mode.unit + ')'" @input="gaoFun" />
 						</view>
 					</view>
-					<view class="yunfeigusuan_item1_title" style="border-top: 1px solid #efefef" @tap="shangpinpinlei" v-if="is_categorysearch == 1">
+					<view v-if="userclient.line && userclient.line.is_categorysearch == 1" class="yunfeigusuan_item1_title" style="border-top: 1px solid #efefef" @tap="shangpinpinlei" >
 						<view class="yunfeigusuan_item1_l">
 							<image :src="imgUrl + '/dzx_img28.png'"></image>
 							<text>{{ $t('page_yunfeigusuan.item_category') }}</text>
@@ -88,7 +92,7 @@
 							<image :src="imgUrl + '/dzx_img25.png'"></image>
 						</view>
 					</view>
-					<view class="yunfeigusuan_item1_l_title" style="border-top: 1px solid #efefef; margin-bottom: 120px" v-if="setting.is_service == 1">
+					<view v-if="userclient.line && userclient.line.is_service == 1" class="yunfeigusuan_item1_l_title" style="border-top: 1px solid #efefef; margin-bottom: 120px">
 						<view class="yunfeigusuan_item1_l">
 							<image :src="imgUrl + '/dzx_img28.png'"></image>
 							<text>{{ setting.service_othername }}</text>
@@ -101,7 +105,7 @@
 
 									<view class="my_querendb_item2_txtcont_t1">
 										{{ item.name }}(
-										<text>{{ item.type == 0 ? item.price : item.percentage }}{{ item.type == 0 ? setting.price_mode.unit_name : '%' }}</text>
+										<text>{{ item.type == 0 ? item.price : item.percentage }}{{ item.type == 0 ? setting.price_mode.unit : '%' }}</text>
 										-
 										<text>{{ item.type == 0 ? $t('page_yunfeigusuan.fixed_amount') : $t('page_yunfeigusuan.freight_ratio') }}</text>
 										)-{{ item.service_des }}
@@ -146,8 +150,11 @@ export default {
 			shangpinnames: '请选择物品品类',
 			zhongliang: '',
 			is_categorysearch: uni.getStorageSync('is_categorysearch'),
-			jifeifangshi: ['重量', '立方'],
+			jifeifangshi: [this.$t('common.重量'), this.$t('common.立方')],
+			linecategorylist:["不限","海运","空运","陆运","铁运"],
+			linecategory:0,
 			indexkd: 0,
+			linecategoryindex:0,
 			baozhuanglist: [],
 			current: [],
 			// volume:'',
@@ -156,7 +163,8 @@ export default {
 			kuan: '',
 			gao: '',
 			weight_mode: uni.getStorageSync('weight_mode'),
-			setting: uni.getStorageSync('setting')
+			setting: uni.getStorageSync('setting'),
+			userclient:[]
 		};
 	},
 	/**
@@ -167,7 +175,6 @@ export default {
 	},
 	onShow() {
 		var that = this;
-
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
 
@@ -175,13 +182,13 @@ export default {
 			this.guojiaid = currPage.guojiaid
 			this.guojianame = currPage.guojianame
 		}
-
 		if (currPage.ids) {
 			this.shangpinids = currPage.ids//返回商品品类
 			this.shangpinnames = currPage.names //返回商品品类
 		}
 		that.current = [];
 		that.baozhuang();
+		that.settingFun();
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -206,8 +213,52 @@ export default {
 	/**
 	 * 用户点击右上角分享
 	 */
-	onShareAppMessage: function() {},
+	onShareAppMessage: function() {
+		var thisUserInfo = uni.getStorageSync('userInfo');
+		var sett =  uni.getStorageSync('setting');
+		var shareObj = {
+			title: sett.name,
+			desc: sett.desc,
+			// 默认是小程序的名称(可以写slogan等)
+			path: '/pages/indexs/yunfeigusuan/yunfeigusuan?scene=uid%3A' + thisUserInfo.user_id,
+			// 默认是当前页面，必须是以‘/’开头的完整路径
+			imageUrl: '',
+			//自定义图片路径，可以是本地文件路径、代码包文件路径或者网络图片路径，支持PNG及JPG，不传入 imageUrl 则使用默认截图。显示图片长宽比是 5:4
+			success: function(res) {
+				// 转发成功之后的回调
+				if (res.errMsg == 'shareAppMessage:ok') {
+				}
+			},
+			fail: function() {
+				// 转发失败之后的回调
+				if (res.errMsg == 'shareAppMessage:fail cancel') {
+					// 用户取消转发
+				} else {
+					if (res.errMsg == 'shareAppMessage:fail') {
+					}
+				}
+			}
+		};
+		return shareObj;
+	},
 	methods: {
+		//设置
+		settingFun() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.userclient = res.data.data.userclient;
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
+					});
+				}
+			});
+		},
 		getCountryName() {
 			var that = this;
 			var data = {
@@ -296,6 +347,26 @@ export default {
 			console.log('picker发送选择改变，携带值为', e.detail.value);
 			this.indexkd = e.detail.value
 		},
+		
+		linecategoryChange: function(e) {
+			console.log('picker发送选择改变，携带值为', e.detail.value);
+			this.linecategoryindex = e.detail.value
+			if(this.linecategoryindex==0){
+				this.linecategory= 0;
+			}
+			if(this.linecategoryindex==1){
+				this.linecategory=10;
+			}
+			if(this.linecategoryindex==2){
+				this.linecategory=20;
+			}
+			if(this.linecategoryindex==3){
+				this.linecategory=30;
+			}
+			if(this.linecategoryindex==4){
+				this.linecategory=40;
+			}
+		},
 
 		//选择国家
 		guojiatz() {
@@ -314,6 +385,7 @@ export default {
 				volume: that.volume,
 				freeType: that.indexkd,
 				country_id: that.guojiaid,
+				linecategory:that.linecategory,
 				class_ids: that.shangpinids,
 				guojianame: that.guojianame,
 				service: that.current.join(',')

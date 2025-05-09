@@ -10,7 +10,10 @@
 				</view>
 				<view class="coloe_title">s</view>
 			</view>
-			<view class="shouquan">授权完成，请关闭此页面</view>
+			<view class="shouquan">授权完成，点击返回首页</view>
+			<view class="chaxun_center_btn">
+				<view class="chaxun_center_btns" @tap="guanbi">{{ $t('checkout.guanbi') }}</view>
+			</view>
 		</view>
 	</view>
 	
@@ -44,6 +47,11 @@
 				var r = window.location.search.substr(1).match(reg);
 				if (r != null) return unescape(r[2]);
 				return null;
+			},
+			guanbi(){
+				uni.navigateTo({
+					url:"/pages/index/index"
+				})
 			},
 			getUrlCode() {
 				var that = this;

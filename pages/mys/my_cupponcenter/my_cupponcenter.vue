@@ -6,7 +6,7 @@
                     <view class="index_wenben_img" @tap="jumpzuo">
                         <image :src="imgUrl+'/dzx_img22.png'" mode="widthFix"></image>
                     </view>
-                    <view class="index_wenben baise">优惠券中心</view>
+                    <view class="index_wenben baise">{{ $t('page_my_cupponcenter.coupon_center') }}</view>
                 </view>
             </view>
             <view class="coloe_title">s</view>
@@ -40,15 +40,15 @@
 												  <view class="my_yhq_cont_txt">
 													<view class="my_yhq_cont_l">
 													  <view class="my_yhq_cont_t1">{{item.name}}</view>
-													  <view class="my_yhq_cont_t2" style="margin-left: 24rpx;">仅限部分渠道可用</view>
-													  <view class="my_yhq_cont_t3" v-if="item.expire_type==20">有效期至{{item.start_time.text}}-{{item.end_time.text}}</view>
-													  <view class="my_yhq_cont_t3" v-if="item.expire_type==10">领取后有效天数 {{item.expire_day}}天</view>
+													  <view class="my_yhq_cont_t2" style="margin-left: 24rpx;">{{ $t('page_my_cupponcenter.only_available_some_channels') }}</view>
+													  <view class="my_yhq_cont_t3" v-if="item.expire_type==20">{{ $t('page_my_cupponcenter.Valid_until') }} {{item.start_time.text}}-{{item.end_time.text}}</view>
+													  <view class="my_yhq_cont_t3" v-if="item.expire_type==10">{{ $t('page_my_cupponcenter.day',{num:item.expire_day}) }}</view>
 													</view>
 													<view class="my_yhq_cont_r">
-													  <view class="my_yhq_cont_t4" v-if="item.coupon_type.value==20">{{item.discount}}折</view>
+													  <view class="my_yhq_cont_t4" v-if="item.coupon_type.value==20">{{item.discount}}{{ $t('page_my_cupponcenter.zhe') }}</view>
 													  <view class="my_yhq_cont_t4" v-if="item.coupon_type.value==10">{{price_mode.unit}}{{item.reduce_price}}</view>
-													  <view class="my_yhq_cont_t2">满{{item.min_price}}可用</view>
-													  <view :data-coupon-id="item.coupon_id" class="my_yhq_cont_t5" v-if="item.state.value==1" @tap="receive">点击领取</view>
+													  <view class="my_yhq_cont_t2">{{ $t('page_my_cupponcenter.keyong',{price:item.min_price}) }} </view>
+													  <view :data-coupon-id="item.coupon_id" class="my_yhq_cont_t5" v-if="item.state.value==1" @tap="receive">{{ $t('page_my_cupponcenter.Click_collect') }}</view>
 													  <view class="my_yhq_cont_t5" v-if="item.state.value==''"><text>{{item.state.text}}</text></view>
 													</view>
 												  </view>
@@ -57,7 +57,7 @@
 				  
                                         <view class="my_yhq_kong" v-else>
                                             <image :src="imgUrl+'/dzx_img142.png'"></image>
-                                            <text>当前暂无优惠券</text>
+                                            <text>{{ $t('page_my_cupponcenter.coupon_center') }}</text>
                                         </view>
                                     </view>
                                 </swiper-item>
@@ -84,15 +84,15 @@ export default {
             malllist: [
                 {
                     id: 0,
-                    name: '满减券'
+                    name: this.$t("page_my_cupponcenter.manjian")
                 },
                 {
                     id: 1,
-                    name: '折扣券'
+                    name: this.$t("page_my_cupponcenter.zhekou")
                 },
                 {
                     id: 2,
-                    name: '任务送'
+                    name: this.$t("page_my_cupponcenter.renwu")
                 }
             ],
             height: 0,

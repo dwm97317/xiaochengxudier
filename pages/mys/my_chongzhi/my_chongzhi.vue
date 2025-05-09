@@ -63,7 +63,7 @@
         </view>
         <view
           class="my_chongzhi_item2"
-          v-if="rechargelist.setting.is_custom == 1"
+          v-if="rechargelist.setting && rechargelist.setting.is_custom == 1"
         >
           <view class="my_chongzhi_item2_title">
             <image :src="imgUrl + '/dzx_img47.png'"></image>
@@ -105,6 +105,168 @@
             </block>
           </view>
         </view>
+		<view class="my_dingdan_details_item3" v-if="paytype==60">
+		  <view class="my_dingdan_details_item2_title">
+		    <image :src="imgUrl + '/dzx_img47.png'"></image>
+		    <text>{{ $t("page_my_dingdan_details.xianxiazhifu") }}</text>
+		  </view>
+		  <view class="my_dingdan_details_item2_list">
+		    <view class="index_center">
+		        <view class="my_pinzhenglist_center">
+		            <view class="index_swiper">
+		                <!--Tab布局-->
+		                <view class="index_title">
+		                    <block v-for="(item, index) in malllist" :key="index">
+		                        <view :data-id="item.id" :class="'mall_dis ' + (currentIndex == index ? 'mall_on' : '')" @tap="getcurrentid">
+		                            <view class="mall_t1">{{ item.name }}</view>
+		                        </view>
+		                    </block>
+		                </view>
+		                <!--内容布局-->
+		                <view class="index_list" v-if="currentIndex==0">
+		                    <swiper class="swiper paid_list_cont" 
+									:indicator-dots="indicatorDots"
+									:vertical="vertical"
+									:autoplay="autoplay"
+									:duration="duration"
+									:interval="interval"
+									:indicator-color="color"
+									:indicator-active-color="colors"
+									:circular="circular">
+		                        <block>
+		                            <swiper-item v-if="banklist.length !=0" v-for="(item, index) in banklist">
+										<view class="my_yhq_list" >
+											<view class="my_yhq_cont my_huikuan_item2_cont">
+												<view class="my_huikuan_item2_cont_l">
+													<view class="my_huikuan_item2_t1" v-if="item.bank_name">
+														{{ $t('page_my_huikuan.bank_name') }}：{{ item['bank_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.bank_card">
+														{{ $t('page_my_huikuan.account') }}：{{ item['bank_card'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.open_name">
+														{{ $t('page_my_huikuan.account_holder') }}：{{ item['open_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.child_bank_name">
+														{{ $t('page_my_huikuan.account_opening_branch') }}：{{ item['child_bank_name'] }}
+													</view>
+												</view>
+												<view
+													class="my_huikuan_item2_cont_r"
+													:data-card="$t('page_my_huikuan.bank_name') + item['bank_name'] +
+															'，' + $t('page_my_huikuan.account') +
+															'：' + item['bank_card'] +
+															'，' + $t('page_my_huikuan.account_holder') +
+															'：' + item['open_name'] +
+															'，' + $t('page_my_huikuan.account_opening_branch') +
+															'：' + item['child_bank_name']
+													"
+													@tap="bindCopy"
+												>
+													{{ $t('page_my_huikuan.one_click_copy') }}
+												</view>
+											</view>
+										</view>
+		                            </swiper-item>
+		                        </block>
+		                    </swiper>
+		                </view>
+						
+						<view class="index_list" v-if="currentIndex==1">
+						    <swiper class="swiper paid_list_cont" 
+									:indicator-dots="indicatorDots"
+									:vertical="vertical"
+									:autoplay="autoplay"
+									:duration="duration"
+									:interval="interval"
+									:indicator-color="color"
+									:indicator-active-color="colors"
+									:circular="circular">
+						        <block>
+						            <swiper-item v-if="bankimagelist.length !=0" v-for="(item, index) in bankimagelist">
+										<view class="my_yhq_list" >
+											<view class="my_yhq_cont my_huikuan_item2_cont">
+												<view class="my_huikuan_item2_cont_l">
+													<view class="my_huikuan_item2_t1 bankimage" :data-url="item" @click="previewImagebank">
+														<image :src="item.image?item.image.file_path:''"></image>
+													</view>
+												</view>
+											</view>
+										</view>
+						            </swiper-item>
+						        </block>
+						    </swiper>
+						</view>
+						<!-- 淘宝店铺 -->
+						<!-- <view class="index_list" v-if="currentIndex==2">
+						    <swiper class="swiper paid_list_cont" 
+									:indicator-dots="indicatorDots"
+									:vertical="vertical"
+									:autoplay="autoplay"
+									:duration="duration"
+									:interval="interval"
+									:indicator-color="color"
+									:indicator-active-color="colors"
+									:circular="circular">
+						        <block>
+						            <swiper-item v-if="banklist.length !=0" v-for="(item, index) in banklist">
+										<view class="my_yhq_list" >
+											<view class="my_yhq_cont my_huikuan_item2_cont">
+												<view class="my_huikuan_item2_cont_l">
+													<view class="my_huikuan_item2_t1" v-if="item.bank_name">
+														{{ $t('page_my_huikuan.bank_name') }}：{{ item['bank_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.bank_card">
+														{{ $t('page_my_huikuan.account') }}：{{ item['bank_card'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.open_name">
+														{{ $t('page_my_huikuan.account_holder') }}：{{ item['open_name'] }}
+													</view>
+													<view class="my_huikuan_item2_t1" v-if="item.child_bank_name">
+														{{ $t('page_my_huikuan.account_opening_branch') }}：{{ item['child_bank_name'] }}
+													</view>
+												</view>
+												<view
+													class="my_huikuan_item2_cont_r"
+													:data-card="$t('page_my_huikuan.bank_name') + item['bank_name'] +
+															'，' + $t('page_my_huikuan.account') +
+															'：' + item['bank_card'] +
+															'，' + $t('page_my_huikuan.account_holder') +
+															'：' + item['open_name'] +
+															'，' + $t('page_my_huikuan.account_opening_branch') +
+															'：' + item['child_bank_name']
+													"
+													@tap="bindCopy"
+												>
+													{{ $t('page_my_huikuan.one_click_copy') }}
+												</view>
+											</view>
+										</view>
+						            </swiper-item>
+						        </block>
+						    </swiper>
+						</view> -->
+						
+		            </view>
+					<view class="cangkuyuan_saomaruku_item1_cont2" style="border-bottom: none">
+					    <view class="cangkuyuan_saomaruku_item1_cont_l">
+					        <image :src="imgUrl+'/dzx_img192.png'"></image>
+					        <text>上传支付凭证</text>
+					    </view>
+					    <view class="cangkuyuan_saomaruku_item2_r5" >						
+					        <view  :data-id="item" :data-index="index" @click="deleteimg" v-for="(item,index) in imageSrc" :key="index" class="cangkuyuan_saomaruku_item2_r5_img" >
+								<image :src="item"></image>
+					        </view>
+					
+							<view class="cangkuyuan_saomaruku_item2_r5_img" @click="toSelectImage()">
+								<image :src="imgUrl+'/dzx_img193.png'"></image>
+							</view>
+					    </view>
+					</view>
+		        </view>
+		    </view>
+		  </view>
+		</view>
         <!--                <view class="my_chongzhi_item4">
                     <view class="my_chongzhi_item2_title">
                         <image :src="imgUrl+'/dzx_img47.png'"></image>
@@ -128,11 +290,10 @@
         </view>
       </view>
 
-      <view class="baoguo_btns" v-if="rechargelist.setting.is_entrance == 1">
+      <view class="baoguo_btns" v-if="rechargelist.setting && rechargelist.setting.is_entrance == 1">
         <view class="baoguo_btns_posi">
-          <view class="baoguo_btn" @tap="querenchongzhi">{{
-            $t("page_my_chongzhi.confirm_recharge")
-          }}</view>
+          <view v-if="paytype!=60" class="baoguo_btn" @tap="querenchongzhi">{{$t("page_my_chongzhi.confirm_recharge")}}</view>
+		  <view v-if="paytype==60" class="baoguo_btn" @tap="postSubmit">{{$t("page_my_chongzhi.confirm_recharge")}}</view>
         </view>
       </view>
     </view>
@@ -160,19 +321,56 @@ export default {
       rtype: 1,
       paysetting: uni.getStorageSync("paytype"),
       price_mode: uni.getStorageSync("price_mode"),
+	  banklist: [],
+	  bankimagelist: [],
+	  imageSrc:[],
+	  imageIds:[],
+	  currentIndex: uni.getStorageSync("currentIndex")?uni.getStorageSync("currentIndex"):0,
+	  //轮播图
+	  circular: true, 
+	  //是否显示画板指示点
+	  indicatorDots: false,
+	  //选中点的颜色
+	  colors: '#5D59EC',
+	  //未选中点的颜色
+	  color: '#fff',
+	  //是否竖直
+	  vertical: false,
+	  //是否自动切换
+	  autoplay: true, 
+	  //自动切换的间隔
+	  interval: 5000,
+	  //滑动动画时长毫秒
+	  duration: 1000,
+	  malllist: [
+	      {
+	          id: 0,
+	          name: '银行转账'
+	      },
+	      {
+	          id: 1,
+	          name: '收款码'
+	      },
+	      // {
+	      //     id: 2,
+	      //     name: '淘宝店铺'
+	      // }
+	  ],
     };
   },
   /**
    * 生命周期函数--监听页面加载
-   */ onLoad(options) {
+   */ 
+  onLoad(options) {
     var that = this;
     that.optionsid= options.yue
-    console.log(options.yue, "yue");
+	this.getBalancePaySetting();
   },
   onShow() {
-    this.getBalancePaySetting();
-    var that = this;
+	var that = this;
     that.Recharge();
+	this.getBankCardList();
+	this.getBankImageList();
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -199,6 +397,108 @@ export default {
    */
   onShareAppMessage: function () {},
   methods: {
+	  getBankCardList() {
+	  	var that = this;
+	  	var url = 'index.php?s=/api/page/bankCardList';
+	  	var data = {};
+	  	request.post(url + `&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+	  		if (res.data.code == 1) {
+	  			if (that.page > res.data.data.last_page) {
+	  				that.ispage = false
+	  			} else {
+	  				that.banklist = that.banklist.concat(res.data.data.data.data)
+	  			}
+	  		}
+	  	});
+	  },
+	  getBankImageList() {
+	  	var that = this;
+	  	var url = 'index.php?s=/api/page/bankCardImageList';
+	  	var data = {};
+	  	request.post(url + `&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+	  		if (res.data.code == 1) {
+	  			if (that.page > res.data.data.last_page) {
+	  				that.ispage = false
+	  			} else {
+	  				that.bankimagelist = that.bankimagelist.concat(res.data.data.data.data)
+	  			}
+	  		}
+	  	});
+	  },
+	  //swiper单击事件
+	  getcurrentid(e) {
+	  	this.currentIndex= e.currentTarget.dataset.id
+	  	uni.setStorageSync("currentIndex",this.currentIndex);
+	  },
+	  deleteimg(e){
+			console.log(e,99000);
+			var that = this;
+			var imglist = that.imageSrc;
+			var index = e.currentTarget.dataset.index;
+			//splice会改变原数组
+			var imageIdlist = that.imageIds;
+			console.log(imgid,99001);
+			imglist.splice(index, 1)
+			imageIdlist.splice(index, 1)
+			this.imageIds = imageIdlist
+			console.log(this.imageIds,999)
+	  },
+	  toSelectImage(){
+	  	var that = this;
+	  	uni.chooseImage({
+	  			count: 1, // 最多可以选择的图片张数，默认9
+	  			sizeType: ['original', 'compressed'], //original 原图，compressed 压缩图，默认二者都有
+	  			sourceType: ['album', 'camera'], 
+	  			success: function(res) {
+	  				//判断图片格式
+	  				uni.showLoading({
+	  					title:'上传中...'
+	  				})
+	  				console.log(res)
+	  				for(var i=0;i<res.tempFiles.length;i++){
+	  					if(res.tempFiles[0]['size']>2*1024*1024){
+	  						uni.showToast({
+	  							title: '图片大小不能超过2M',
+	  							icon: 'none',
+	  							duration: 3000
+	  						});
+	  						return;
+	  					}
+	  						if(that.imageSrc.length>=1){
+	  							uni.showToast({
+	  								title: '只能上传一张凭证',
+	  								icon: 'none',
+	  								duration: 3000
+	  							});
+	  							return;
+	  						}
+	  					that.uploadImgFile(res.tempFiles[0])
+	  				}	
+	  			}
+	  		});
+	  },
+	  uploadImgFile(filePath){
+	  	 var that = this;
+	  	 console.log(filePath,77)
+	  	 uni.uploadFile({
+	  			url:app.globalData['url']+"/index.php?s=/api/upload/image&wxapp_id="+ uni.getStorageSync('web_id')+"&token="+uni.getStorageSync('token'),
+	  			filePath: filePath.path,
+	  			name: 'iFile',
+	  			success: response => {
+	  				let res = JSON.parse(response.data);
+	  				uni.hideLoading();
+	  				console.log(res,987654)
+	  				if (res.code == 1) {
+	  					that.imageSrc.push(res.data.file_path);
+	  					that.imageIds.push(res.data.file_id);
+	  				}
+	  				console.log(that.imageIds, '--666--res');
+	  			},
+	  			fail: err => {
+	  				uni.hideLoading()
+	  			}
+	  	    });
+	  },
     planname(e) {
       var that = this;
       console.log(e.currentTarget.dataset.type, 666);
@@ -206,6 +506,35 @@ export default {
 	  that.chongzhi= e.currentTarget.dataset.jin
 	  that.planId= e.currentTarget.dataset.id
     },
+	postSubmit() {
+		var that = this;
+		var data = {
+			token: uni.getStorageSync('token'),
+			amount: this.amount,
+			coin_type: this.coinIndex,
+			dates: this.datetime,
+			imageIds: this.imageIds
+		};
+		var url = 'index.php?s=/api/user/certificate';
+		request.post(url + `&wxapp_id=` + uni.getStorageSync('web_id'), data).then(function(res) {
+			if (res.data.code == 1) {
+				console.log(res, 'add');
+				uni.showToast({
+					title: res.data.data
+				});
+				setTimeout(() => {
+					uni.navigateBack({
+						delta: 0
+					});
+				}, 1000);
+			} else {
+				uni.showToast({
+					title: res.data.msg,
+					icon: 'none'
+				});
+			}
+		});
+	},
     querenchongzhi() {
       if (this.chongzhi < 0.1) {
         uni.showToast({
@@ -262,12 +591,34 @@ export default {
     jumpzuo() {
       uni.navigateBack();
     },
-
+	bindCopy(e) {
+		var card = e.currentTarget.dataset.card;
+		uni.setClipboardData({
+			data: card,
+			success: function(res) {
+				uni.getClipboardData({
+					success: function(res) {
+						uni.showToast({
+							title: '复制成功'
+						});
+					}
+				});
+			}
+		});
+	},
     chongzhiFun(e) {
       this.chongzhi= e.detail.value
       this.planId= ""
+	  this.amount = e.detail.value;
       console.log(this.chongzhi, 666);
     },
+	previewImagebank(e) {
+	  var artimages = e.currentTarget.dataset.url.image.file_path
+	  uni.previewImage({
+	    current: 0,
+	    urls: [artimages],
+	  });
+	},
   },
 };
 </script>

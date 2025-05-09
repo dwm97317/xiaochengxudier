@@ -27,4 +27,5 @@ export default {
 export const PAYMENTSCENARIO = {
   TOPUP: "top-up", // 支付
   PAY: "pay", // 充值
+  GRADE: "grade", // VIP购买
 };

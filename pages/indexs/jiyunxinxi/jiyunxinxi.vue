@@ -34,27 +34,67 @@
 						<view class="ths">{{ $t('page_jiyunxinxi.calculation_rule') }}</view>
 						<view class="ths">{{ $t('page_jiyunxinxi.expense') }}</view>
 					</view>
+					<!-- 首续重 -->
 					<view class="thh" v-if="xiangqingdetails.free_mode == 2" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
-						<view class="ths">{{ $t('page_jiyunxinxi.head_weight') }}{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</view>
-						<view class="ths">{{ price_mode.unit }}{{ item.first_price }}/{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</view>
-						<view class="ths"></view>
-					</view>
-					<view class="thh" v-if="xiangqingdetails.free_mode == 2" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
-						<view class="ths">{{ $t('page_jiyunxinxi.reweight') }}{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</view>
-						<view class="ths">{{ price_mode.unit }}{{ item.next_price }}/{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</view>
-						<view class="ths"></view>
+						<view class="ths">
+							<text style="display: block;">{{ $t('page_jiyunxinxi.head_weight') }}{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+							<text>{{ price_mode.unit }}{{ item.first_price }}/{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+						</view>
+						<view class="ths">
+							<text style="display: block;">{{ $t('page_jiyunxinxi.reweight') }}{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+							<text>{{ price_mode.unit }}{{ item.next_price }}/{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+						</view>
+						<view class="ths"> - </view>
 					</view>
 					<!-- 重量区间计费 -->
 					<view class="thh" v-if="xiangqingdetails.free_mode == 1 || xiangqingdetails.free_mode == 4" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
 						<view class="ths">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{ xiangqingdetails.line_type_unit_name }}</view>
-						<view class="ths">{{ price_mode.unit }}{{ item.weight_price }}/{{ xiangqingdetails.line_type_unit_name }}</view>
-						<view class="ths"></view>
+						<view class="ths">{{ price_mode.unit }}{{ item.weight_price }}/{{ item.weight_unit}}{{ xiangqingdetails.line_type_unit_name }}</view>
+						<view class="ths"> - </view>
 					</view>
 					<!-- 区间计费 -->
 					<view class="thh" v-if="xiangqingdetails.free_mode == 3" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
 						<view class="ths">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{ xiangqingdetails.line_type_unit_name }}</view>
 						<view class="ths">{{ price_mode.unit }}{{ item.weight_price }}</view>
-						<view class="ths"></view>
+						<view class="ths"> - </view>
+					</view>
+					<!-- 混合计费 -->
+					<view v-if="xiangqingdetails.free_mode == 5" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
+						<view class="thh" v-if="item.type==1">
+							<view class="ths">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{ xiangqingdetails.line_type_unit_name }}</view>
+							<view class="ths">
+								<text style="display: block;">{{ $t('page_jiyunxinxi.head_weight') }}{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+								<text>{{ price_mode.unit }}{{ item.first_price }}/{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+							</view>
+							<view class="ths">
+								<text style="display: block;">{{ $t('page_jiyunxinxi.reweight') }}{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+								<text>{{ price_mode.unit }}{{ item.next_price }}/{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+							</view>
+						</view>
+						<view class="thh" v-if="item.type== 2">
+							<view class="ths">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{ xiangqingdetails.line_type_unit_name }}</view>
+							<view class="ths">{{ price_mode.unit }}{{ item.weight_price }}/{{ xiangqingdetails.line_type_unit_name }}</view>
+							<view class="ths"> - </view>
+						</view>
+						<view class="thh" v-if="item.type==3">
+							<view class="ths">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{ xiangqingdetails.line_type_unit_name }}</view>
+							<view class="ths">{{ price_mode.unit }}{{ item.weight_price }}</view>
+							<view class="ths"> - </view>
+						</view>
+					</view>
+					<!-- 阶梯首续重计费 -->
+					<view v-if="xiangqingdetails.free_mode == 6" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
+						<view class="thh">
+							<view class="ths">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{ xiangqingdetails.line_type_unit_name }}</view>
+							<view class="ths">
+								<text style="display: block;">{{ $t('page_jiyunxinxi.head_weight') }}{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+								<text>{{ price_mode.unit }}{{ item.first_price }}/{{ item.first_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+							</view>
+							<view class="ths">
+								<text style="display: block;">{{ $t('page_jiyunxinxi.reweight') }}{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+								<text>{{ price_mode.unit }}{{ item.next_price }}/{{ item.next_weight }}{{ xiangqingdetails.line_type_unit_name }}</text>
+							</view>
+						</view>
 					</view>
 					<view class="thh">
 						<view class="tch"></view>
@@ -81,15 +121,6 @@
 						<view class="ths ftc">{{ weight ? weight : 0 }}{{ xiangqingdetails.line_type_unit_name }}</view>
 						<view class="ths ftc">{{ price_mode.unit }}{{ price ? price : '' }}</view>
 					</view>
-
-					<!--    <view class="jiyunxinxi_item2_dis" v-if="xiangqingdetails.free_mode==1 || xiangqingdetails.free_mode==4" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
-                        <view class="jiyunxinxi_item1_t2">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{xiangqingdetails.line_type_unit_name}}</view>
-                        <view class="jiyunxinxi_item1_t2">{{price_mode.unit}}{{ item.weight_price }}/{{xiangqingdetails.line_type_unit_name}}</view>
-                    </view> -->
-					<!-- 	<view class="jiyunxinxi_item2_dis" v-if="xiangqingdetails.free_mode==3" v-for="(item, index) in xiangqingdetails.free_rule" :key="index">
-					    <view class="jiyunxinxi_item1_t2">{{ item.weight[0] }}{{ item.weight[1] ? '-' + item.weight[1] : '' }}{{xiangqingdetails.line_type_unit_name}}</view>
-					    <view class="jiyunxinxi_item1_t2">{{price_mode.unit}}{{ item.weight_price }}</view>
-					</view> -->
 				</view>
 				<view class="jiyunxinxi_item1" v-if="xiangqingdetails.line_special">
 					<view class="jiyunxinxi_item1_t1">{{ $t('page_jiyunxinxi.lineCharacteristics') }}</view>
@@ -134,7 +165,7 @@ export default {
 			setting: uni.getStorageSync('setting'),
 			weight_mode: uni.getStorageSync('weight_mode'),
 			price_mode: uni.getStorageSync('price_mode'),
-			modelname: ['阶梯计费', '首续重计费', '范围区间计费', '重量区间计费'],
+			modelname: ['阶梯计费', '首续重计费', '范围区间计费', '重量区间计费','混合计费模式','阶梯首续重计费'],
 			xiangqingdetails: {
 				name: '',
 				free_mode: '',

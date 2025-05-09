@@ -100,6 +100,17 @@
 							<input type="text" :placeholder="$t('page_pintuans_dizhi_add.placeholder7')" :value="userstree" @input="userstreeFun" />
 						</view>
 					</view>
+					
+					<view class="dizhi_add_cont" v-if="address_setting.is_usermark == 1">
+						<view class="dizhi_add_cont_t1">
+							<span class="bitian">*</span>
+							{{ $t('page_pintuans_dizhi_add.usermark') }}
+						</view>
+						<view class="dizhi_add_cont_r">
+							<input type="text" :placeholder="$t('page_pintuans_dizhi_add.placeholderusermark')" :value="usermark" @input="usermarkFun" />
+						</view>
+					</view>
+					
 					<view class="dizhi_add_cont" v-if="address_setting.is_door == 1">
 						<view class="dizhi_add_cont_t1">
 							<span class="bitian">*</span>
@@ -180,6 +191,7 @@ export default {
 			usersheng: '',
 			userchengshi: '',
 			userstree: '',
+			usermark:'',
 			useraddress: '',
 			identitycard: '',
 			usercode: '',
@@ -280,6 +292,10 @@ export default {
 
 		userstreeFun(e) {
 			this.userstree= e.detail.value
+		},
+		
+		usermarkFun(e) {
+			this.usermark= e.detail.value
 		},
 
 		useraddressFun(e) {
@@ -438,6 +454,15 @@ export default {
 						return;
 					}
 				}
+				if (that.address_setting.usermark == 1) {
+					if (data.usermark == ' ' || data.usermark == 0) {
+						uni.showToast({
+							title: '唛头必填',
+							icon: 'none'
+						});
+						return;
+					}
+				}
 
 				request.post(`index.php?s=/api/address/add&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 					if (res.data.code == 1) {
@@ -472,6 +497,7 @@ export default {
 					userstree: that.userstree,
 					code: that.usercode,
 					email: that.useremils,
+					usermark: that.usermark,
 					token: uni.getStorageSync('token'),
 					address_id: that.optionsid
 				};
@@ -629,6 +655,7 @@ export default {
 					that.usercode= xinxi.code
 					that.userdoor= xinxi.door
 					that.useremils= xinxi.email
+					that.usermark= xinxi.usermark
 					that.guojianame= xinxi.country
 					console.log(res, ';ressssssss');
 				}

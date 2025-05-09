@@ -102,6 +102,30 @@ const aggregatePayMixins = {
           .catch(reject);
       });
     },
+	getGradeOption(data) {
+	  return new Promise((resolve, reject) => {
+	    uni.showLoading({
+	      title: "正在处理...",
+	    });
+	    request
+	      .post(
+	        `index.php?s=/api/user.user_grade_order/createOrder&wxapp_id=` +
+	          uni.getStorageSync("web_id"),
+	        data
+	      )
+	      .then((res) => {
+	        if (res.data.code === 1) {
+	          resolve(res.data);
+	        } else {
+	          uni.showToast({
+	            title: res.data.msg,
+	            icon: "none",
+	          });
+	        }
+	      })
+	      .catch(reject);
+	  });
+	},
     /**
      * @method 聚合支付入口
      * @param token
@@ -121,6 +145,8 @@ const aggregatePayMixins = {
         res = await this.getPayOption(options);
       } else if (paymentScenario == PAYMENTSCENARIO.TOPUP) {
         res = await this.getTopUpOption(options);
+      }else if (paymentScenario == PAYMENTSCENARIO.GRADE) {
+        res = await this.getGradeOption(options);
       }
 
       const { payment } = res.data;

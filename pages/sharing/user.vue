@@ -152,13 +152,6 @@ export default {
 				});
 				return;
 			}
-			if (!this.sumbitCheckMobile(form)) {
-				uni.showToast({
-					icon: 'none',
-					title: '请输入正确的手机号'
-				});
-				return;
-			}
 			var that = this;
 			uni.showLoading({
 				title: '提交资料中'
@@ -191,13 +184,6 @@ export default {
 				if (form[_k] == '') {
 					return false;
 				}
-			}
-			return true;
-		},
-
-		sumbitCheckMobile(form) {
-			if (!/^1[3456789]\d{9}$/.test(form['mobile'])) {
-				return false;
 			}
 			return true;
 		}

@@ -98,6 +98,9 @@ export default {
 			var data = {
 				token: uni.getStorageSync('token')
 			};
+			if(uni.getStorageSync("usermark")){
+				data['usermark'] = uni.getStorageSync("usermark").mark;
+			}
 			request.post(`index.php?s=/api/page/storageList&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.cangkulist = res.data.data

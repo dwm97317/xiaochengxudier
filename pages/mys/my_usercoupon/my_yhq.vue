@@ -25,14 +25,14 @@
 										<view class="my_yhq_list" v-if="list.length != 0">
 											<view class="my_yhq_cont" :data-id="item.coupon_id" @tap="xuanze"
 												v-for="(item, index) in list" :key="index"
-												:style="item.state.value == '' ? 'filter: grayscale(1)' : ''">
-												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color.value == 10">
+												:style="item.state?(item.state.value == '' ? 'filter: grayscale(1)' : ''):''">
+												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color && item.color.value == 10">
 												</image>
-												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color.value == 20"
+												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color && item.color.value == 20"
 													style="filter: hue-rotate(100deg)"></image>
-												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color.value == 30"
+												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color && item.color.value == 30"
 													style="filter: hue-rotate(20deg)"></image>
-												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color.value == 40"
+												<image :src="imgUrl + '/dzx_img139.png'" v-if="item.color && item.color.value == 40"
 													style="filter: hue-rotate(200deg)"></image>
 												<view class="my_yhq_cont_txt">
 													<view class="my_yhq_cont_l">
@@ -172,14 +172,12 @@
 			},
 
 			xuanze(e) {
-				if (this.type == 'xuanze') {
-					var pages = getCurrentPages();
-					var prevPage = pages[pages.length - 2];
-					prevPage.data.coupon_id= e.currentTarget.dataset.id
-					uni.navigateBack({
-						delta: 1
-					});
-				}
+				var pages = getCurrentPages();
+				var prevPage = pages[pages.length - 2];
+				prevPage.coupon_id= e.currentTarget.dataset.id
+				uni.navigateBack({
+					delta: 1
+				});
 			},
 
 			//swiper切换时会调用
@@ -213,10 +211,8 @@
 			changeline: function(e) {
 				const query = uni.createSelectorQuery();
 				var that = this;
-				console.log(e);
 				query.select('.mall_on').boundingClientRect();
 				query.exec(function(res) {
-					console.log(res, '????');
 					if (res[0] != null) {
 						that.left= res[0].left
 						that.width= res[0].width

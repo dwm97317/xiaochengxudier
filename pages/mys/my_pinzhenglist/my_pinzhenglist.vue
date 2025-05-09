@@ -29,13 +29,7 @@
 									<view :class="'index_list_heji' + index">
 										<view class="my_pinzhenglist_list">
 											<view class="my_pinzhenglist_cont" v-for="(items, index) in clist" :key="index">
-												<!-- 		<view class="my_pinzhenglist_cont_title">
-													<image :src="imgUrl+'/dzx_img47.png'"></image>
-													<text style="color:#00aa00;" v-if="items.cert_status==1">待审核</text>
-													<text style="color:#F3304E;" v-if="items.cert_status==2">充值成功</text>
-													<text style="color:#F3304E;" v-if="items.cert_status==3">充值失败</text>
-												</view> -->
-												<view class="my_pinzhenglist_cont_dis">
+												<view v-if="items.cert_order" class="my_pinzhenglist_cont_dis">
 													<view class="my_pinzhenglist_cont_t1">
 														{{ $t('page_my_pinzhenglist.order_number') }}：
 														<text>{{ items.cert_order }}</text>
@@ -206,12 +200,12 @@ export default {
 				data.cur = this.cur;
 			}
 			request.post(url + `&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
-				console.log(res.data.data.data.list.data, 77888);
+				console.log(res.data.data.data, 77888);
 				if (res.data.code == 1) {
 					if (that.page > res.data.data.data.last_page) {
 						that.ispage = false
 					} else {
-						that.clist = that.clist.concat(res.data.data.data.list.data)
+						that.clist = that.clist.concat(res.data.data.data)
 						setTimeout(() => {
 							that.swiperhegiht(that.currentIndex);
 						}, 300);

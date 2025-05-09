@@ -15,19 +15,21 @@ export default {
     return {};
   },
   onLaunch(query) {
-	  console.log(query.scene,111111111);
 	this.globalData.getLangPackage();
     // 展示本地存储能力
-    const logs = uni.getStorageSync("logs") || [];
-    logs.unshift(Date.now());
-    uni.setStorageSync("logs", logs);
+    // const logs = uni.getStorageSync("logs") || [];
+    // logs.unshift(Date.now());
+    // uni.setStorageSync("logs", logs);
+	uni.setStorageSync("bannerlog", 1);
     uni.setStorageSync("web_id", siteinfo.uniacid);
-    uni.setStorageSync("referee_id", "");
 	if(util.scene_decode(query.query.scene).uid >0){
 		uni.setStorageSync("referee_id", util.scene_decode(query.query.scene).uid);
 	}
-    this.globalData.top = wx.getMenuButtonBoundingClientRect().top;
-    this.globalData.height = wx.getMenuButtonBoundingClientRect().height;
+	// #ifdef MP-WEIXIN
+	this.globalData.top = wx.getMenuButtonBoundingClientRect().top;
+	this.globalData.height = wx.getMenuButtonBoundingClientRect().height;
+	// #endif
+
     uni.getSystemInfo({
       success: (res) => {
         this.globalData.navHeight = res.statusBarHeight; // 赋值导航高度
@@ -41,6 +43,17 @@ export default {
         // 发送 res.code 到后台换取 openId, sessionKey, unionId
       },
     });
+	
+	this.setLangLocalData()
+  },
+  methods:{
+	  setLangLocalData(){
+		  // if(uni.getStorageSync("lang") != ''){
+		  // 	this.$i18n.locale = uni.getStorageSync("lang")
+		  // 	this.$i18n.setLocaleMessage(uni.getStorageSync('langData'));
+		  // }
+	  }
+
   },
   globalData: {
     payTypes: {
@@ -75,7 +88,7 @@ export default {
     user_id: null,
 	uniacid:siteinfo.uniacid,
     // api地址
-    api_root: siteinfo.siteroot + "index.php?s=/api/",
+    api_root: siteinfo.siteroot + "/index.php?s=/api/",
     /**
      * 小程序启动场景
      */
@@ -135,7 +148,7 @@ export default {
      * 当前用户id
      */
     getUserId() {
-      return uni.getStorageSync("user_id");
+      return uni.getStorageSync("userInfo").user_id;
     },
 
     /**
@@ -546,6 +559,9 @@ export default {
 	getLangPackage() {
 		let that = this
 		var wxapp_id = siteinfo.uniacid
+
+		//动态插入内容到i18n
+		// wx.$vm.$i18n.setLocaleMessage(type,resE.data.data);
 		request.get(`index.php?s=/api/page/getLangSetting&wxapp_id=` + wxapp_id).then(res => {
 			if (res.data.code == 1) {
 					const that = this;
@@ -560,10 +576,12 @@ export default {
 						.then(resE => {
 							if (resE.data.code == 1) {
 								console.log(resE.data.data,23)
+								uni.setStorageSync('langData',resE.data.data)
 								//动态插入内容到i18n
 								wx.$vm.$i18n.setLocaleMessage(type,resE.data.data);
 								//本地语言开关切换
 								wx.$vm.$i18n.locale = type;
+								uni.setStorageSync('lang',type)
 							}
 							uni.hideLoading();
 						});

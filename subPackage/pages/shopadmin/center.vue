@@ -68,14 +68,14 @@
 
 				<view class="my_fenxiao_item2">
 					<view class="my_fenxiao_item2_list">
-						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/pages/shopadmin/my_balancedetail/my_balancedetail">
+						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/subPackage/pages/shopadmin/my_balancedetail/my_balancedetail">
 							<view class="my_fenxiao_item2_cont_l">
 								<image :src="imgUrl + '/dzx_img151.png'"></image>
 								<text>{{ words.withdraw_list.title.value }}</text>
 							</view>
 							<view class="my_fenxiao_item2_cont_r"><image :src="imgUrl + '/dzx_img25.png'"></image></view>
 						</view>
-						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/pages/shopadmin/my_tixian/my_tixian">
+						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/subPackage/pages/shopadmin/my_tixian/my_tixian">
 							<view class="my_fenxiao_item2_cont_l">
 								<image :src="imgUrl + '/dzx_img152.png'"></image>
 								<text>{{ words.withdraw_apply.title.value }}</text>
@@ -85,21 +85,21 @@
 								<image :src="imgUrl + '/dzx_img25.png'"></image>
 							</view>
 						</view>
-						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/pages/shopadmin/my_order/my_order">
+						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/subPackage/pages/shopadmin/my_order/my_order">
 							<view class="my_fenxiao_item2_cont_l">
 								<image :src="imgUrl + '/dzx_img153.png'"></image>
 								<text>{{ words.order.title.value }}</text>
 							</view>
 							<view class="my_fenxiao_item2_cont_r"><image :src="imgUrl + '/dzx_img25.png'"></image></view>
 						</view>
-						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/pages/shopadmin/my_worker/my_worker">
+						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/subPackage/pages/shopadmin/my_worker/my_worker">
 							<view class="my_fenxiao_item2_cont_l">
 								<image :src="imgUrl + '/dzx_img154.png'"></image>
 								<text>{{ words.team.title.value }}</text>
 							</view>
 							<view class="my_fenxiao_item2_cont_r"><image :src="imgUrl + '/dzx_img25.png'"></image></view>
 						</view>
-						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/pages/shopadmin/my_shop/my_shop">
+						<view class="my_fenxiao_item2_cont" @tap="gotiaozhuan" data-url="/subPackage/pages/shopadmin/my_shop/my_shop">
 							<view class="my_fenxiao_item2_cont_l">
 								<image :src="imgUrl + '/dzx_img114.png'"></image>
 								<text>{{ words.shop.title.value }}</text>
@@ -123,7 +123,7 @@
 // pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
 
-let request = require('../../utils/require');
+let request = require('../../../utils/require');
 
 export default {
 	data() {

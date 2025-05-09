@@ -1,5 +1,5 @@
 <template>
-	<view class="indexs" style="    position: relative;max-width: 400px;">
+	<view class="indexs" style="    position: relative;max-width: 500px;">
 		<view class="header header_lan" :style="'padding-top: ' + navH + 'px;'">
 			<view class="header_height"
 				:style="'height:' + gaodu + 'px;line-height:' + gaodu + 'px;top:' + gaodutops + 'px;'">
@@ -21,12 +21,12 @@
 							<block v-for="(item, index) in malllist" :key="index">
 								<view :data-id="index" :data-type="item.type"
 									:class="'mall_dis ' + (currentIndex == index ? 'mall_on' : '')" @tap="getcurrentid">
-									<view class="mall_t1">{{ item.name }}</view>
+									<view class="mall_t1">{{ item.name }}({{ item.count}})</view>
 								</view>
 							</block>
-							<view class="mys_xians_po" :style="'width:' + width + 'px;left:' + left + 'px;'">
+							<!-- <view class="mys_xians_po" :style="'width:' + width + 'px;left:' + left + 'px;'">
 								<view class="mys_xians"></view>
-							</view>
+							</view> -->
 						</view>
 						<!--内容布局-->
 						<view class="index_list">
@@ -49,13 +49,17 @@
 																{{ $t('page_my_dingdan.to_be_checked') }}
 															</view>
 															<view class="my_dingdan_r"
-																v-if="item.status == 2 && item.is_pay == 2"
+																v-if="item.is_pay == 1">
+																{{ $t('page_my_dingdan.paid') }}
+															</view>
+															<view class="my_dingdan_r"
+																v-if="item.is_pay == 2"
 																style="color: #f33653">
 																{{ $t('page_my_dingdan.to_be_paid') }}
 															</view>
 															<view class="my_dingdan_r"
-																v-if="item.status == 3 && item.is_pay == 1">
-																{{ $t('page_my_dingdan.paid') }}
+																v-if="item.is_pay == 3">
+																{{ $t('page_my_dingdan.支付待审核') }}
 															</view>
 															<view class="my_dingdan_r" v-if="item.status == 4">
 																{{ $t('page_my_dingdan.picking') }}
@@ -109,17 +113,9 @@
 																			long: `${item.length}${setting.size_mode.unit}`,
 																			width: `${item.width}${setting.size_mode.unit}`,
 																			height: `${item.height}${setting.size_mode.unit}`,
-																			weight: `${item.cale_weight}${weight_mode.unit}`
+																			weight: `${item.cale_weight}${item.weight_unit[item.line?item.line.line_type_unit:10]}`
 																		})
 																	}}
-																	<!-- 长{{ item.length
-                                  }}{{ setting.size_mode.unit }} 宽{{
-                                    item.width
-                                  }}{{ setting.size_mode.unit }} 高{{
-                                    item.height
-                                  }}{{ setting.size_mode.unit }} 重量{{
-                                    item.cale_weight
-                                  }}{{ weight_mode.unit }} -->
 																</text>
 															</view>
 															<view class="my_dingdan_txtcont" v-if="item.status != 1">
@@ -130,10 +126,23 @@
 																{{ $t('page_my_dingdan.reporting_time') }}：
 																<text>{{ item.created_time }}</text>
 															</view>
+															<view class="my_dingdan_txtcont" v-if="item.sendout_time">
+																{{ $t('myorder.发货时间') }}：
+																<text>{{ item.sendout_time }}</text>
+															</view>
+															<view class="my_dingdan_txtcont" v-if="item.shoprk_time">
+																{{ $t('myorder.到货时间') }}：
+																<text>{{ item.shoprk_time }}</text>
+															</view>
 															<view v-if="item.status == 2" class="my_dingdan_txtcont">
 																{{ $t('page_my_dingdan.payment_amount') }}：
 																<text style="color: #f33653">{{ item.total_free }}{{ price_mode.unit }}</text>
 															</view>
+															<view v-if="item.remark" class="my_dingdan_txtcont">
+																{{ $t('page_checkorderdetail.order_note') }}：
+																<text style="color: #f33653">{{ item.remark }}</text>
+															</view>
+															
 														</view>
 
 														<view class="my_dingdan_btns">
@@ -147,16 +156,15 @@
 																:data-id="item.id">
 																{{ $t('page_my_dingdan.check_details') }}
 															</view>
-															<view class="my_dingdan_btns1" @tap="fuzhi"
-																:data-name="item.t_order_sn">
+															<view v-if="item.t_order_sn" class="my_dingdan_btns1" @click="fuzhi" :data-name="item.t_order_sn">
 																{{ $t('page_my_dingdan.copy_tracking_number') }}
 															</view>
 															<view class="my_dingdan_btns2" @tap="chakanxq"
 																:data-id="item.id"
-																v-if="item.status == 2 || (item.status != 1 && item.is_pay == 2)">
+																v-if="item.status != 1 && item.is_pay == 2">
 																{{ $t('page_my_dingdan.to_pay') }}
 															</view>
-															<view class="my_dingdan_btns2" v-if="item.status == 7"
+															<view class="my_dingdan_btns2" v-if="item.status>5 && item.is_comment == 0"
 																@tap="qupinglun" :data-id="item.id">
 																{{ $t('page_my_dingdan.to_comment') }}
 															</view>
@@ -202,33 +210,45 @@
 				setting: uni.getStorageSync('setting'),
 				malllist: [{
 						id: 1,
-						name: '全部',
-						type: 'all'
+						name: this.$t('myorder.全部'),
+						type: 'all',
+						count:0
 					},
 					{
 						id: 2,
-						name: '待查验',
-						type: 'verify'
+						name: this.$t('myorder.待查验'),
+						type: 'verify',
+						count:0
 					},
 					{
 						id: 3,
-						name: '待付款',
-						type: 'nopay'
+						name: this.$t('myorder.待付款'),
+						type: 'nopay',
+						count:0
 					},
 					{
 						id: 4,
-						name: '待发货',
-						type: 'no_send'
+						name: this.$t('myorder.待发货'),
+						type: 'no_send',
+						count:0
 					},
 					{
 						id: 5,
-						name: '已发货',
-						type: 'send'
+						name: this.$t('myorder.已发货'),
+						type: 'send',
+						count:0
+					},
+					{
+						id: 7,
+						name: this.$t('myorder.已到货'),
+						type: 'reach',
+						count:0
 					},
 					{
 						id: 6,
-						name: '已完成',
-						type: 'complete'
+						name: this.$t('myorder.已完成'),
+						type: 'complete',
+						count:0
 					}
 				],
 
@@ -272,7 +292,10 @@
 			} else if (that.rtype == 10) {
 				that.baoguolist(that.type);
 			}
-			that.changeline();
+			// #ifdef H5
+			that.baoguolist(that.type);
+			// #endif
+			that.shujutongji();
 		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成
@@ -283,6 +306,7 @@
 			that.ispage = true
 			that.arrlist = []
 			that.swipertrue = false
+			// that.changeline();
 		},
 		/**
 		 * 生命周期函数--监听页面隐藏
@@ -310,9 +334,30 @@
 		 */
 		onShareAppMessage: function() {},
 		methods: {
+			//数据统计
+			shujutongji() {
+				var that = this;
+				var data = {
+					token: uni.getStorageSync('token')
+				};
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
+				request.get(`index.php?s=/api/package/packTotal&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					if (res.data.code == 1) {
+						var countlist = res.data.data;
+						var list = that.malllist;
+						for (var i = 0; i < list.length; i++) {
+							list[i].count = countlist[list[i].type]
+						}
+						that.malllist = list;
+					}
+				});
+			},
 			//复制
 			fuzhi: function(e) {
 				var that = this;
+				console.log(e,867543)
 				uni.setClipboardData({
 					data: e.currentTarget.dataset.name,
 					success: function(res) {
@@ -337,7 +382,7 @@
 				uni.showModal({
 					title: '提示',
 					content: '确认签收该包裹？',
-
+					
 					success(res) {
 						if (res.confirm) {
 							var data = {
@@ -371,47 +416,6 @@
 					}
 				});
 			},
-			// quzhifu(e) {
-			//     var that = this;
-			//     uni.showModal({
-			//         title: '提示',
-			//         content: '确认是否支付？',
-
-			//         success(res) {
-			//             if (res.confirm) {
-			//                 var data = {
-			//                     token: uni.getStorageSync('token'),
-			//                     id: e.currentTarget.dataset.id
-			//                 };
-			//                 request.post(`index.php?s=/api/package/doPay&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
-			//                     if (res.data.code == 1) {
-			//                         uni.showToast({
-			//                             title: res.data.data
-			//                         });
-			//                         setTimeout(() => {
-			//                             that.setData({
-			//                                 page: 1,
-			//                                 ispage: true,
-			//                                 arrlist: []
-			//                             });
-			//                             that.baoguolist(that.type);
-			//                         }, 1000);
-			//                     } else {
-			//                         uni.showToast({
-			//                             title: res.data.msg,
-			//                             icon: 'none'
-			//                         });
-			//                     }
-			//                 });
-			//             } else {
-			//                 if (res.cancel) {
-			//                     console.log('用户点击取消');
-			//                 }
-			//             }
-			//         }
-			//     });
-			// },
-
 			//取消订单
 			quxiaodingdan(e) {
 				var that = this;
@@ -420,11 +424,12 @@
 					id: e.currentTarget.dataset.id
 				};
 				uni.showModal({
-					title: '提示',
-					content: '取消该订单仍可能会产生额外的费用',
-
+					title: '取消订单提示',
+					editable:true,
+					placeholderText:"请输入取消原因...",
 					success(res) {
 						if (res.confirm) {
+							data.reason = res.content;
 							request.post(`index.php?s=/api/package/canclePack&wxapp_id=` + uni.getStorageSync(
 								'web_id'), data).then(res => {
 								if (res.data.code == 1) {
@@ -458,7 +463,10 @@
 					token: uni.getStorageSync('token'),
 					page: that.page
 				};
-				request.get(`index.php?s=/api/package/packagelist&wxapp_id=` + uni.getStorageSync('web_id'), data).then(
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
+				request.get(`index.php?s=/api/package/packageListPlus&wxapp_id=` + uni.getStorageSync('web_id'), data).then(
 					res => {
 						console.log(res.data.data.last_page, 8899);
 
@@ -498,7 +506,9 @@
 					that.optionsid = e.detail.current
 					that.swipershow = true
 					that.baoguolist(that.type);
-					that.changeline();
+					// that.$nextTick(() => {
+					//   that.changeline();
+					// });
 				}, 100);
 			},
 
@@ -520,12 +530,10 @@
 			},
 
 			//下标线左右滑动效果
-			changeline: function(e) {
-				const query = uni.createSelectorQuery();
+			changeline: function() {
+				const query = uni.createSelectorQuery().in(this);
 				var that = this;
-				console.log(e);
 				query.select('.mall_on').boundingClientRect();
-				
 				query.exec(function(res) {
 					console.log(res, '????');
 					if (res[0] != null) {

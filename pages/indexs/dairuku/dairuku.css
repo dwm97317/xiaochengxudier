@@ -1,13 +1,14 @@
 .cangkuyuan_baoguoliebiao_item2 {
     padding: 20rpx 0;
     background: #fff;
-    display: flex;
+    display: -webkit-inline-box;
+    overflow: scroll;
     align-items: center;
 }
 .cangkuyuan_baoguoliebiao_item2_t1 {
     font-size: 28rpx;
     font-weight: 600;
-    width: 50%;
+    width: 25%;
     text-align: center;
     color: #006efe;
     line-height: 42rpx;
@@ -15,7 +16,8 @@
 .cangkuyuan_baoguoliebiao_item2_t2 {
     font-size: 28rpx;
     font-weight: 600;
-    width: 50%;
+    width: 25%;
+	    justify-content: space-between;
     text-align: center;
     color: #777;
     line-height: 42rpx;

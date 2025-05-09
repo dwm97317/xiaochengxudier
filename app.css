@@ -37,7 +37,7 @@ padding: 20rpx;text-align: center;}
     background: #fff;
 }
 /* #ifdef H5 */
-.menu_content {	max-width: 400px;
+.menu_content {	max-width: 500px;
 }
 /* #endif */
 .menu_content_img i {
@@ -132,7 +132,7 @@ padding: 20rpx;text-align: center;}
 }
 /* #ifdef H5 */
 .header {
-	max-width: 400px;
+	max-width: 500px;
 }
 /* #endif */
 
@@ -191,13 +191,13 @@ image {
     height: 32rpx;
 }
 .index_wenben {
-    width: 63%;
+    width: 100%;
     text-align: center;
     position: absolute;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    margin-left: 45px;
+    /* margin-left: 45px; */
 }
 
 /* 按钮 */
@@ -209,7 +209,7 @@ image {
     background: #fff;
     box-shadow: 0px -1px 2px 0px rgba(237, 237, 237, 0.5);
 }
-/* #ifdef H5 */.baoguo_btns {	max-width: 400px;
+/* #ifdef H5 */.baoguo_btns {	max-width: 500px;
 }/* #endif */
 
 .baoguo_btns_posi {

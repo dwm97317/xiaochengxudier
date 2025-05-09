@@ -36,15 +36,17 @@ export default {
 			xiangqing: {
 				article_title: ''
 			},
-
+			rtype:1,
 			article_content: ''
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad(options) {
+	 */ 
+	onLoad(options) {
 		var that = this;
 		that.optionsid = options.id
+		that.rtype = options.rtype
 		that.xinshouwenti();
 	},
 	onShow() {
@@ -70,10 +72,50 @@ export default {
 	 * 页面上拉触底事件的处理函数
 	 */
 	onReachBottom: function() {},
+	//分享
+	onShareAppMessage: function(options) {
+		var that = this;
+		var thisUserInfo = uni.getStorageSync('userInfo');
+		var shareObj = {
+			title: xiangqing.article_title,
+			desc: xiangqing.article_title,
+			// 默认是小程序的名称(可以写slogan等)
+			path: '/pages/mys/my_jinyun_details/my_jinyun_details?id=' + that.optionsid  + '&rtype=10&scene=uid%3A' + thisUserInfo.user_id,
+			// thisUserInfo.user_id
+			// scene: "uid%3A15027"
+			// 默认是当前页面，必须是以‘/’开头的完整路径
+			imageUrl: '',
+			//自定义图片路径，可以是本地文件路径、代码包文件路径或者网络图片路径，支持PNG及JPG，不传入 imageUrl 则使用默认截图。显示图片长宽比是 5:4
+			success: function(res) {
+				// 转发成功之后的回调
+				if (res.errMsg == 'shareAppMessage:ok') {
+				}
+			},
+			fail: function() {
+				// 转发失败之后的回调
+				if (res.errMsg == 'shareAppMessage:fail cancel') {
+					// 用户取消转发
+				} else {
+					if (res.errMsg == 'shareAppMessage:fail') {
+					}
+				}
+			}
+		};
+		return shareObj;
+	},
 	/**
 	 * 用户点击右上角分享
 	 */
-	onShareAppMessage: function() {},
+	onShareTimeline: function() {
+		var that = this;
+		return {
+			title: xiangqing.article_title,
+			query: {
+				key: '/pages/mys/my_jinyun_details/my_jinyun_details?id=' + that.optionsid  + '&rtype=10'
+			},
+			imageUrl: ''
+		};
+	},
 	methods: {
 		//新手详情
 		xinshouwenti() {
@@ -93,8 +135,13 @@ export default {
 				}
 			});
 		},
-
 		jumpzuo() {
+			console.log(898988);
+			if (this.rtype == 10) {
+				uni.navigateTo({
+					url: '/pages/index/index'
+				});
+			}
 			uni.navigateBack();
 		}
 	}

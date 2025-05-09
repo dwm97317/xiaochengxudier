@@ -1,9 +1,8 @@
 <template>
 	<view style="margin-top:30px;">
-		<view class="logintitle">注册</view> 
+		<view class="logintitle">{{ $t('register.注册') }}</view> 
 		<!-- <image :src="imgUrl+'icon2.png'" mode="aspectFit" class="logo"></image> -->
 		<view class="img_small">
-			<!-- 大快头集运 -->
 		</view>
 		<view class="inputword">
 				<view class="flex">
@@ -14,57 +13,57 @@
 					</view>
 					
 					<view class="phonecode">
-						<input border="none" v-model="phone" class=""  placeholder="请输入手机号" ></input>
+						<input border="none" v-model="phone" class=""  :placeholder="$t('login.请输入手机号')" ></input>
 					</view>
 				</view>
 				<view class="flex" v-if="setting.checkphone==20">
-					<input v-model="code" class="code" placeholder="请输入手机验证码"
+					<input v-model="code" class="code" :placeholder="$t('login.请输入验证码')"
 						border="none"></input>
-						<view v-if="!smsState" @click="getCode(phone)">获取验证码</view>
-						<text v-else class="un-activate">重新发送({{ times }})秒</text>
+						<view v-if="!smsState" @click="getCode(phone)">{{ $t('login.获取验证码') }}</view>
+						<text v-else class="un-activate">{{ $t('login.重新发送') }}({{ times }}){{ $t('login.秒') }}</text>
 				</view>
 				<view class="flex" >
 					<view class="phonecode">
-						<input border="none" v-model="email" class=""  placeholder="请输入邮箱" ></input>
+						<input border="none" v-model="email" class=""  :placeholder="$t('register.请输入邮箱')" ></input>
 					</view>
 				</view>
 				<view class="flex" v-if="setting.checkphone==10">
-					<input v-model="code" class="code" placeholder="请输入邮箱验证码"
+					<input v-model="code" class="code" :placeholder="$t('register.请输入邮箱验证码')"
 						border="none"></input>
-						<view v-if="!smsState" @click="getEmail(phone)">获取验证码</view>
-						<text v-else class="un-activate">重新发送({{ times }})秒</text>
+						<view v-if="!smsState" @click="getEmail(phone)">{{ $t('login.获取验证码') }}</view>
+						<text v-else class="un-activate">{{ $t('login.重新发送') }}({{ times }}){{ $t('login.秒') }}</text>
 				</view>
 				
 				<view class="flex">
 					<input v-model="password"
 						disabledColor="#ffffff" 
 						class=""
-						placeholder="请输入密码"
+						:placeholder="$t('register.请输入密码')"
 						border="none"></input>
 				</view>
 				<view class="flex" @click="tojump">
 					<input v-model="surepassword"
 						disabledColor="#ffffff" 
 						class=""
-						placeholder="请输入确认密码"
+						:placeholder="$t('register.请输入确认密码')"
 						border="none"></input>
 				</view>
-				<view class="login" @click="register(phone,code)">注册</view>
+				<view class="login" @click="register(phone,code)">{{$t('register.注册')}}</view>
 				<view class="agree">
 					<checkbox color="#F6C416" :checked="checkagree" style="transform:scale(0.7)" />
-					我已同意<text @click='guizeshows'>『用户隐私协议』</text>
+					{{$t('login.我已同意')}}<text @click='guizeshows'>『{{$t('login.用户隐私协议')}}』</text>
 				</view>
-				<view class="smallgray" @click="loginjump">已有账号,立即登录</view> 
+				<view class="smallgray" @click="loginjump">{{$t('register.已有账号,立即登录')}}</view> 
 				<view class="logotwo">
 					<!-- #ifdef MP-WEIXIN -->
 					<view @click="loginChange">
 						<image src="../../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
-						<text>微信登录</text>
+						<text>{{$t('login.微信登录')}}</text>
 					</view>
 					 <!-- #endif -->
 					 <view v-if="platfrom == 'H5-WEIXIN'"  @click="H5weixinChange">
 					 	<image src="../../../../static/pages/images/wxlogin.png" mode="aspectFit"></image>
-					 	<text>微信登录</text>
+					 	<text>{{$t('login.微信登录')}}</text>
 					 </view>
 				<!-- 	<view style="margin-left: 50px;" @click="phonelogin">
 						<image src="../../../static/pages/images/account.png" mode="aspectFit"></image>
@@ -80,7 +79,7 @@
 					<rich-text :nodes="article_content"></rich-text>
 				</view>
 		        <view class="baoguo_guize_btns" @tap="isguizeshows">
-		            <view class="baoguo_guize_btns_txt">我知道了</view>
+		            <view class="baoguo_guize_btns_txt">{{$t('login.我知道了')}}</view>
 		        </view>
 		    </view>
 		</view>
@@ -251,7 +250,7 @@
 									});
 								} else {
 									uni.showToast({
-										title: '网络似乎开小差了！',
+										title: this.$t('login.网络似乎开小差了'),
 										icon: 'none',
 										duration: 2000
 									});
@@ -261,7 +260,7 @@
 					},
 					fail: res => {
 						uni.showToast({
-							title: '您没有登录，将无法使用部分功能！',
+							title: this.$t('login.您没有登录，将无法使用部分功能'),
 							icon: 'none',
 							duration: 2000
 						});
@@ -281,7 +280,7 @@
 			 			}
 						
 						uni.showToast({
-						    title: '登录成功',
+						    title: this.$t('login.登录成功'),
 						    icon: 'success',
 						    duration: 2000
 						});
@@ -298,7 +297,7 @@
 				// var reg_tel = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
 				if(!e){
 					uni.showToast({
-					    title: '请输入手机号',
+					    title: this.$t('login.请输入手机号'),
 					    icon: 'none',
 					    duration: 2000
 					});
@@ -349,8 +348,6 @@
 				})
 			},
 			pickerConfirm(e) {
-			   // 点击确定
-			   console.log("点击确定", e);
 				 this.defaultIndex = e.detail.value;
 			     this.searchForm.searchMatterEnumCode = this.columns[e.detail.value].areanum;
 			     this.searchForm.searchMatterEnumName = this.columns[e.detail.value].cname;
@@ -378,7 +375,7 @@
 				}
 				if(this.password != this.surepassword){
 					uni.showToast({
-					    title: "两次密码不一致",
+					    title: this.$t('register.两次密码不一致'),
 					    icon: 'none',
 					    duration: 2000
 					});
@@ -409,7 +406,7 @@
 				// var reg_tel = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
 				if(!this.bangdinphone){
 					uni.showToast({
-					    title: '请输入手机号',
+					    title: this.$t('login.请输入手机号'),
 					    icon: 'none',
 					    duration: 2000
 					});
@@ -435,7 +432,7 @@
 				// var reg_tel = /^(13[0-9]|14[01456879]|15[0-35-9]|16[2567]|17[0-8]|18[0-9]|19[0-35-9])\d{8}$/;
 				if(!this.phone){
 					uni.showToast({
-					    title: '请输入手机号',
+					    title:  this.$t('login.请输入手机号'),
 					    icon: 'none',
 					    duration: 2000
 					});
@@ -468,7 +465,7 @@
 				var reg_tel = /^(?!_)\w+([\.-]?\w+)*@(?!_)\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 				if(!reg_tel.test(this.email)){
 					uni.showToast({
-					    title: '邮箱格式错误',
+					    title:  this.$t('register.邮箱格式错误'),
 					    icon: 'none',
 					    duration: 2000
 					});
@@ -476,7 +473,7 @@
 				}
 				if(!this.email){
 					uni.showToast({
-					    title: '请输入邮箱',
+					    title: this.$t('register.请输入邮箱'),
 					    icon: 'none',
 					    duration: 2000
 					});

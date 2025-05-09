@@ -9,6 +9,7 @@
 			</view>
 			<view class="coloe_title">s</view>
 		</view>
+		
 		<view class="index_center" :style="'padding-top:' + (navH + 50) + 'px;padding-bottom:140rpx;'">
 			<view class="shenqingdb_center">
 				<view class="shenqingdb_item1">
@@ -17,12 +18,17 @@
 						<text>{{ $t('page_shenqingdb.hint_text') }}</text>
 					</view>
 				</view>
-				<!-- <view class="shenqingdb_center2">
-        <view class="shenqingdb_center2_txt">
-          <image src="../../images/dzx_img37.png'"></image>
-          <text>暂无数据</text>
-        </view>
-      </view> -->
+				<view class="filter-bar">
+				    <picker mode="selector" :range="categorylist" range-key="name" @change="onFilterChange">
+					<view class="filter-input">
+					  <text>{{ currentCategory.name || '全部分类' }}</text>
+					  <image :src="imgUrl + '/dzx_img17.png'" style="width: 12px; height: 12px; margin-left: 5px;"></image>
+					</view>
+				  </picker>
+				  <view class="weight-info">
+					总重量: {{ totalWeight }} kg
+				  </view>
+				</view>
 				<view class="shenqingdb_item2">
 					<view class="shenqingdb_item2_list" v-if="arrlist.length != 0">
 						<view class="shenqingdb_item2_cont" v-for="(item, index) in arrlist" :key="index">
@@ -33,7 +39,7 @@
 									</view>
 									<view class="shenqingdb_item2_t_txt">
 										<image :src="imgUrl + '/dzx_img24.png'"></image>
-										<text>{{ item.storage.shop_name }}</text>
+										<text>{{ item.storage?item.storage.shop_name:'' }}</text>
 									</view>
 								</view>
 								<view class="shenqingdb_item2_t_r" @tap="tiaozhuan" :data-id="item.id">
@@ -123,6 +129,9 @@ export default {
 			weight: [] ,//重量
 			artimages: [],
 			imgindex: 0,
+			totalWeight:0,
+			categorylist:[],
+			currentCategory:{}
 		};
 	},
 	/**
@@ -139,7 +148,8 @@ export default {
 		that.page= 1
 		that.isshows= false
 		that.arrlist= []
-		that.shangpinpinlei();
+		that.getUnpackageList();
+		that.getParentCategory();
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -163,7 +173,7 @@ export default {
 	onReachBottom: function() {
 		if (this.ispage) {
 			this.page = this.page + 1
-			this.shangpinpinlei();
+			this.getUnpackageList();
 		}
 	},
 	/**
@@ -171,8 +181,28 @@ export default {
 	 */
 	onShareAppMessage: function() {},
 	methods: {
+		// 新增筛选方法
+		onFilterChange(e) {
+		  var that = this;
+		  const index = e.detail.value;
+		  that.currentCategory = that.categorylist[index];
+		  that.arrlist = [];
+		  that.getUnpackageList();
+		},
 		getIndex(e) {
 			this.imgindex = e.currentTarget.dataset.index
+		},
+		//校验是否填写完成必填项目
+		getParentCategory() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.post(`index.php?s=/api/category/getParentCategory&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					that.categorylist = res.data.data.list
+				}
+			});
 		},
 		previewImage(e) {
 			var len = e.currentTarget.dataset.url.packageimage.length;
@@ -284,18 +314,23 @@ export default {
 			});
 		},
 
-		shangpinpinlei() {
+		getUnpackageList() {
 			var that = this;
 			var data = {
 				token: uni.getStorageSync('token'),
+				category_id:that.currentCategory['category_id'],
 				page: this.page
 			};
-			request.post(`index.php?s=/api/package/unpack&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+			if(uni.getStorageSync("usermark")){
+				data['usermark'] = uni.getStorageSync("usermark").mark;
+			}
+			request.post(`index.php?s=/api/package/getUnpackageList&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					if (that.page > res.data.data.last_page) {
 						that.ispage = false
 					} else {
-						that.arrlist = that.arrlist.concat(res.data.data.data)
+						that.arrlist = res.data.data.data.data
+						that.totalWeight = res.data.data.totalWeight
 					}
 				}
 			});

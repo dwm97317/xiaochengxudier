@@ -74,6 +74,7 @@
 							that.$i18n.locale = type;
 							//设置本地存储
 							uni.setStorageSync("lang",type);
+							uni.setStorageSync('langData',res.data.data)
 							that.jumpzuo();
 						}
 						uni.hideLoading();

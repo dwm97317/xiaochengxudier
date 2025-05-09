@@ -14,7 +14,14 @@ let i18nConfig = {
   locale:"zhHans",
   messages,
 };
-
+let type = uni.getStorageSync("lang")
+console.log(type,'typetype')
+if(type != ''){
+	i18nConfig.locale = type
+	i18nConfig.messages={
+		[type]:uni.getStorageSync('langData')
+	}
+  }
 
 // #ifndef VUE3
 import Vue from "vue";

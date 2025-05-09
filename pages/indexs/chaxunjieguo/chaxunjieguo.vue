@@ -68,7 +68,7 @@
 			</view>
 			
 			
-			<view class="index_item4" v-if="setting.is_line_show==1 && zuijiaxianlu.length>0">
+			<view class="index_item4" v-if="userclient.line && userclient.line.is_service == 1 && zuijiaxianlu.length>0">
 				<view class="index_item4_title">
 					<view class="index_item4_l">
 						<image :src="imgUrl + '/dzx_img14.png'"></image>
@@ -77,11 +77,11 @@
 				</view>
 				<view :class="'index_item4_list index_list_heji' + index">
 					<view class="index_item4_cont" @tap="goluxian" :data-yprice="items.price"  :data-price="items.price" :data-weight="optionsdata.weigth" :data-id="items.id" v-for="(items, index1) in zuijiaxianlu" :key="index1">
-						<view class="index_item4_cont_l"><image :src="items.image.file_path" mode="aspectFill"></image></view>
+						<view class="index_item4_cont_l"><image :src="items.image?items.image.file_path:''" mode="aspectFill"></image></view>
 
 						<view class="index_item4_cont_r">
 							<view class="index_item4_cont_r_t1">
-								{{ items.name }}({{ $t('page_index.aging') }}：{{ items.limitationofdelivery }} {{ $t('page_index.day') }})
+								{{ items.name }}({{ $t('page_index.aging') }}：{{ items.limitationofdelivery }})
 							</view>
 							<view class="index_item4_cont_r_dis">
 								<!--      <view class="index_item4_cont_r_t2">
@@ -124,6 +124,7 @@
 				price_mode: uni.getStorageSync('price_mode'),
 				setting: uni.getStorageSync('setting'),
 				zuijiaxianlu:[],
+				userclient:[],
 				optionsdata: {
 					guojianame: '',
 					weigth: '',
@@ -146,6 +147,7 @@
 		onShow() {
 			var that = this;
 			that.getAllline();
+			that.settingFun();
 		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成
@@ -172,6 +174,23 @@
 		 */
 		onShareAppMessage: function() {},
 		methods: {
+			//设置
+			settingFun() {
+				var that = this;
+				var data = {
+					token: uni.getStorageSync('token')
+				};
+				request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+					if (res.data.code == 1) {
+						that.userclient = res.data.data.userclient;
+					} else {
+						uni.showToast({
+							title: res.data.msg,
+							icon: 'none'
+						});
+					}
+				});
+			},
 			goluxian(e) {
 				console.log(e,9896)
 				uni.navigateTo({
@@ -211,7 +230,8 @@
 					freeType: that.optionsdata.freeType,
 					class_ids: that.optionsdata.class_ids,
 					height: that.optionsdata.height,
-					service: that.optionsdata.service
+					service: that.optionsdata.service,
+					linecategory:that.optionsdata.linecategory,
 				};
 				request.post(`index.php?s=/api/page/getfree&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 					if (res.data.code == 1) {

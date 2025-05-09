@@ -147,10 +147,7 @@ export default {
      */
     onShow() {
         let _this = this;
-
-        _this.setData({
-            isLogin: app.globalData.checkIsLogin()
-        });
+        _this.isLogin = app.globalData.checkIsLogin()
 		console.log(_this.isLogin,"?")
 // 获取购物车列表
           _this.getCartList();   
@@ -179,10 +176,19 @@ export default {
          */
         getCartList() {
             let _this = this;
-
-            app.globalData._get('cart/lists', {}, (result) => {
-                _this._initGoodsChecked(result.data);
-            });
+			var data = {
+				token: uni.getStorageSync('token')
+			}
+			request.post(`index.php?s=/api/cart/lists&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
+			    if (res.data.code == 1) {
+					_this._initGoodsChecked(res.data.data);
+			    } else {
+			        uni.showToast({
+			            title: res.data.msg,
+			            icon: 'none'
+			        });
+			    }
+			});
 			
         },
 
@@ -197,13 +203,11 @@ export default {
             data.goods_list.forEach((item) => {
                 item.checked = Util.inArray(`${item.goods_id}_${item.goods_sku_id}`, checkedData);
             });
-
-            _this.setData({
-                goods_list: data.goods_list,
-                order_total_price: data.order_total_price,
-                action: 'complete',
-                checkedAll: checkedData.length == data.goods_list.length
-            }); // 更新购物车已选商品总价格
+                _this.goods_list = data.goods_list;
+                _this.order_total_price = data.order_total_price;
+                _this.action = 'complete';
+                _this.checkedAll = checkedData.length == data.goods_list.length;
+          // 更新购物车已选商品总价格
 
             _this.updateTotalPrice();
         },
@@ -218,14 +222,9 @@ export default {
             let goods = _this.goods_list[index];
             let checked = !goods.checked; // 选中状态
             _this.goods_list[index].checked = checked;
-
             _this.onUpdateChecked(); // 更新购物车已选商品总价格
-
             _this.updateTotalPrice(); // 更新全选状态
-
-            _this.setData({
-                checkedAll: _this.getCheckedData().length == _this.goods_list.length
-            });
+            _this.checkedAll = _this.getCheckedData().length == _this.goods_list.length
         },
 
         /**
@@ -246,14 +245,10 @@ export default {
             goodsList.forEach((item) => {
                 item.checked = !_this.checkedAll;
             });
-
-            _this.setData({
-                goods_list: goodsList,
-                checkedAll: !_this.checkedAll
-            }); // 更新购物车已选商品总价格
-
+            _this.goods_list = goodsList,
+            _this.checkedAll = !_this.checkedAll
+            // 更新购物车已选商品总价格
             _this.updateTotalPrice(); // 更新选中记录
-
             _this.onUpdateChecked();
         },
 
@@ -262,14 +257,12 @@ export default {
          */
         onUpdateChecked() {
             let _this = this;
-
             let checkedData = [];
             _this.goods_list.forEach((item) => {
                 if (item.checked == true) {
                     checkedData.push(`${item.goods_id}_${item.goods_sku_id}`);
                 }
             });
-
             uni.setStorageSync('checkedData', checkedData);
         },
 
@@ -278,10 +271,7 @@ export default {
          */
         switchAction(e) {
             let _this = this;
-
-            _this.setData({
-                action: e.currentTarget.dataset.action
-            });
+            _this.action = e.currentTarget.dataset.action
         },
 
         /**
@@ -289,33 +279,31 @@ export default {
          */
         onDelete() {
             let _this = this;
-
             let cartIds = _this.getCheckedIds();
-
             if (!cartIds.length) {
                 app.globalData.showError(_this.$t('gouwuches.weishangpin'));
                 return false;
             }
-
-            console.log(cartIds);
             uni.showModal({
                 title: _this.$t('gouwuches.tishi'),
                 content: _this.$t('gouwuches.weiyichu'),
-
                 success(e) {
                     if (e.confirm) {
-                        app.globalData._post_form(
-                            'cart/delete',
-                            {
-                                goods_sku_id: cartIds
-                            },
-                            (result) => {
-                                // 删除选中的商品
-                                _this.onDeleteEvent(cartIds); // 获取购物车列表
-
-                                _this.getCartList();
-                            }
-                        );
+						var data = {
+							  goods_sku_id: cartIds,
+							  token: uni.getStorageSync('token')
+						}
+						request.post(`index.php?s=/api/cart/delete&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
+						    if (res.data.code == 1) {
+								_this.onDeleteEvent(cartIds);
+								 _this.getCartList();
+						    } else {
+						        uni.showToast({
+						            title: res.data.msg,
+						            icon: 'none'
+						        });
+						    }
+						});
                     }
                 }
             });
@@ -326,7 +314,6 @@ export default {
          */
         onDeleteEvent(cartIds) {
             let _this = this;
-
             cartIds.forEach((cartIndex) => {
                 _this.goods_list.forEach((item, goodsIndex) => {
                     if (cartIndex == `${item.goods_id}_${item.goods_sku_id}`) {
@@ -371,9 +358,7 @@ export default {
                 }
             });
 
-            _this.setData({
-                cartTotalPrice: Number(cartTotalPrice).toFixed(2)
-            });
+            _this.cartTotalPrice = Number(cartTotalPrice).toFixed(2)
         },
 
         /**
@@ -381,7 +366,6 @@ export default {
          */
         onAddCount(e) {
             let _this = this;
-
             let index = e.currentTarget.dataset.index;
             let goodsSkuId = e.currentTarget.dataset.skuId;
             let goods = _this.goods_list[index]; // order_total_price = _this.data.order_total_price;
@@ -391,23 +375,23 @@ export default {
                 title: _this.$t('m.jiazai'),
                 mask: true
             });
-
-            app.globalData._post_form(
-                'cart/add',
-                {
-                    goods_id: goods.goods_id,
-                    goods_num: 1,
-                    goods_sku_id: goodsSkuId
-                },
-                () => {
-                    // 获取购物车列表
-                    _this.getCartList();
-                },
-                null,
-                () => {
-                    uni.hideLoading();
-                }
-            );
+			var data = {
+				 goods_id: goods.goods_id,
+				 goods_num: 1,
+				 goods_sku_id: goodsSkuId,
+				 token: uni.getStorageSync('token')
+			}
+			request.post(`index.php?s=/api/cart/add&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
+			    if (res.data.code == 1) {	
+					_this.getCartList();
+			    } else {
+			        uni.showToast({
+			            title: res.data.msg,
+			            icon: 'none'
+			        });
+			    }
+			});
+			
         },
 
         /**
@@ -425,22 +409,26 @@ export default {
                     title: _this.$t('m.jiazai'),
                     mask: true
                 });
-
-                app.globalData._post_form(
-                    'cart/sub',
-                    {
-                        goods_id: goods.goods_id,
-                        goods_sku_id: goodsSkuId
-                    },
-                    () => {
-                        // 获取购物车列表
-                        _this.getCartList();
-                    },
-                    null,
-                    () => {
-                        uni.hideLoading();
-                    }
-                );
+				var data = {
+					token: uni.getStorageSync('token'),
+					goods_id : goods.goods_id,
+					goods_sku_id : goodsSkuId
+				}
+				request.post(`index.php?s=/api/cart/sub&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
+				    if (res.data.code == 1) {
+						uni.showToast({
+						    title: res.data.msg,
+						    icon: 'none'
+						});
+						
+						_this.getCartList();
+				    } else {
+				        uni.showToast({
+				            title: res.data.msg,
+				            icon: 'none'
+				        });
+				    }
+				});
             }
         },
 

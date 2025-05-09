@@ -24,18 +24,20 @@
 					<view class="pintuan_details_item2_list">
 						<view class="pintuan_details_item2_cont">
 							<view class="pintuan_details_item2_t1">{{ $t('page_sharing_order_detail_join.consolidation_warehouse') }}</view>
-							<view class="pintuan_details_item2_t2">{{ xiangqingdetail['storage']['shop_name'] }}</view>
+							<view class="pintuan_details_item2_t2">{{ xiangqingdetail['storage']?xiangqingdetail['storage']['shop_name']:"" }}</view>
 						</view>
 						<view class="pintuan_details_item2_cont">
 							<view class="pintuan_details_item2_t1">{{ $t('page_sharing_order_detail_join.Receiving_address') }}</view>
 							<view class="pintuan_details_item2_t2">
-								{{ xiangqingdetail.address['country'] }}{{ xiangqingdetail.address['province'] }}{{ xiangqingdetail.address['city']
-								}}{{ xiangqingdetail.address['region'] }}
+								{{ xiangqingdetail.address?xiangqingdetail.address['country']:"" }}
+								{{ xiangqingdetail.address?xiangqingdetail.address['province']:"" }}
+								{{ xiangqingdetail.address?xiangqingdetail.address['city']:""}}
+								{{ xiangqingdetail.address?xiangqingdetail.address['region']:"" }}
 							</view>
 						</view>
 						<view class="pintuan_details_item2_cont">
 							<view class="pintuan_details_item2_t1">{{ $t('page_sharing_order_detail_join.Express_way') }}</view>
-							<view class="pintuan_details_item2_t2">{{ xiangqingdetail['line']['name'] }}</view>
+							<view class="pintuan_details_item2_t2">{{ xiangqingdetail['line']?xiangqingdetail['line']['name']:"" }}</view>
 						</view>
 						<view class="pintuan_details_item2_cont">
 							<view class="pintuan_details_item2_t1">{{ $t('page_sharing_order_detail_join.Opening_time') }}</view>
@@ -85,21 +87,24 @@
 							<image :src="imgUrl + '/dzx_img26.png'"></image>
 							<text>{{ $t('page_sharing_order_detail_join.Express_information') }}</text>
 						</view>
-						<view class="pintuan_details_item3_dis" @tap="gojiyunxq" :data-id="xiangqingdetail.line.id">
+						<view class="pintuan_details_item3_dis" @tap="gojiyunxq" :data-id="xiangqingdetail.line?xiangqingdetail.line.id:0">
 							<view class="pintuan_details_item3_dis_l"><image :src="imgUrl + '/dzx_img15.png'"></image></view>
 							<view class="pintuan_details_item3_dis_r">
 								<view class="pintuan_details_item3_t1">
-									<text>{{ xiangqingdetail['line']['name'] }}</text>
+									<text>{{ xiangqingdetail['line']?xiangqingdetail['line']['name']:"" }}</text>
 									<image :src="imgUrl + '/dzx_img42.png'"></image>
 								</view>
 								<view class="pintuan_details_item3_t2_dis">
 									<view class="pintuan_details_item3_t2">
 										{{ $t('page_sharing_order_detail_join.shixiao') }}
-										<text>{{ xiangqingdetail['line']['limitationofdelivery'] }}{{ $t('page_sharing_order_detail_join.day') }}</text>
+										<text>{{ xiangqingdetail['line']?xiangqingdetail['line']['limitationofdelivery']:"" }}
+										{{ $t('page_sharing_order_detail_join.day') }}</text>
 									</view>
 									<!-- <view class="pintuan_details_item3_t2" style="margin-left:28rpx;"></view> -->
 								</view>
-								<view class="pintuan_details_item3_t2">{{ $t('page_sharing_order_detail_join.jiesou') }}{{ xiangqingdetail['line']['line_special'] }}</view>
+								<view class="pintuan_details_item3_t2">
+								{{ $t('page_sharing_order_detail_join.jiesou') }}
+								{{ xiangqingdetail['line']?xiangqingdetail['line']['line_special']:"" }}</view>
 							</view>
 						</view>
 					</view>

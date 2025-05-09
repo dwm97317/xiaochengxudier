@@ -12,18 +12,23 @@
 			<view class="coloe_title">s</view>
 		</view>
 		<view class="index_center">
-			<view class="pintuan_dingdan_details" :style="'padding-top: ' + 50 + navH + 'px;'">
+			<view class="pintuan_dingdan_details" :style="'padding-top: ' + 50  + 'px;'">
 				<block v-for="(item, index) in arrlist" v-key="index">
-					<view class="pintuan_dingdan_details_item1" v-if="item.id == xiangqingdetail.status.value"><image :src="imgUrl + '/' + item['img']"></image></view>
+					<view class="pintuan_dingdan_details_item1" v-if="item.id == (xiangqingdetail.status?xiangqingdetail.status.value:0)"><image :src="imgUrl + '/' + item['img']"></image></view>
 				</block>
 				<view class="pintuan_dingdan_details_item2">
 					<view class="pintuan_dingdan_details_item2_l">
 						<image :src="imgUrl + '/dzx_img45.png'"></image>
 						<view class="pintuan_dingdan_details_item2_l_txt">
-							<view class="pintuan_dingdan_details_item2_l1">{{ xiangqingdetail.address.name }} {{ xiangqingdetail.address.phone }}</view>
+							<view class="pintuan_dingdan_details_item2_l1">
+							{{ xiangqingdetail.address?xiangqingdetail.address.name:'' }} 
+							{{ xiangqingdetail.address?xiangqingdetail.address.phone:"" }}</view>
 							<view class="pintuan_dingdan_details_item2_l2">
-								{{ xiangqingdetail.address.country }}{{ xiangqingdetail.address.province }}{{ xiangqingdetail.address.city }}{{ xiangqingdetail.address.region
-								}}{{ xiangqingdetail.address.address }}
+								{{ xiangqingdetail.address?xiangqingdetail.address.country:"" }}
+								{{ xiangqingdetail.address?xiangqingdetail.address.province:"" }}
+								{{ xiangqingdetail.address?xiangqingdetail.address.city:"" }}
+								{{ xiangqingdetail.address?xiangqingdetail.address.region:""}}
+								{{ xiangqingdetail.address?xiangqingdetail.address.address:"" }}
 							</view>
 						</view>
 					</view>
@@ -42,11 +47,11 @@
 					<view class="pintuan_dingdan_details_item4_list">
 						<view class="pintuan_dingdan_details_item4_cont">
 							<view class="pintuan_dingdan_details_item4_t1">{{ $t('page_sharing_order_detail.consolidation_warehouse') }}</view>
-							<view class="pintuan_dingdan_details_item4_t2">{{ xiangqingdetail.storage['shop_name'] }}</view>
+							<view class="pintuan_dingdan_details_item4_t2">{{ xiangqingdetail.storage?xiangqingdetail.storage['shop_name']:"" }}</view>
 						</view>
 						<view class="pintuan_dingdan_details_item4_cont">
 							<view class="pintuan_dingdan_details_item4_t1">{{ $t('page_sharing_order_detail.Express_way') }}</view>
-							<view class="pintuan_dingdan_details_item4_t2">{{ xiangqingdetail.line['name'] }}</view>
+							<view class="pintuan_dingdan_details_item4_t2">{{ xiangqingdetail.line?xiangqingdetail.line['name']:"" }}</view>
 						</view>
 						<view class="pintuan_dingdan_details_item4_cont">
 							<view class="pintuan_dingdan_details_item4_t1">{{ $t('page_sharing_order_detail.Opening_time') }}</view>
@@ -70,14 +75,14 @@
 					<view class="pintuan_dingdan_details_item5_dis">
 						<image :src="imgUrl + '/dzx_img15.png'" mode="aspectFill"></image>
 						<view class="pintuan_dingdan_details_item5_txt">
-							<view class="pintuan_dingdan_details_item5_t1">{{ xiangqingdetail.line['name'] }}</view>
+							<view class="pintuan_dingdan_details_item5_t1">{{ xiangqingdetail.line?xiangqingdetail.line['name']:"" }}</view>
 							<view class="pintuan_dingdan_details_item5_t2">
 								{{ $t('page_sharing_order_detail.ts') }}
-								<text>{{ xiangqingdetail.line['line_special'] }}</text>
+								<text>{{ xiangqingdetail.line?xiangqingdetail.line['line_special']:"" }}</text>
 							</view>
 							<view class="pintuan_dingdan_details_item5_t2">
 								{{ $t('page_sharing_order_detail.time_delivery') }}
-								<text>{{ xiangqingdetail.line['limitationofdelivery'] }}{{ $t('page_sharing_order_detail.dw') }}</text>
+								<text>{{ xiangqingdetail.line?xiangqingdetail.line['limitationofdelivery']:"" }}{{ $t('page_sharing_order_detail.dw') }}</text>
 							</view>
 						</view>
 					</view>
@@ -138,7 +143,7 @@ export default {
 		return {
 			navH: app.globalData.navHeight,
 			gaodu: app.globalData.height,
-			gaodutops: app.globalData.top,
+			gaodutops: app.globalData?app.globalData.top:0,
 			imgUrl: app.globalData.imgUrl,
 			urlimg: app.globalData.urlimg,
 			weight_mode: uni.getStorageSync('weight_mode'),
@@ -177,7 +182,7 @@ export default {
 
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
-		if (currPage.data.address_id) {
+		if (currPage.data && currPage.data.address_id) {
 			console.log(this, '222222222222222222');
 			this.address_id= currPage.data.address_id
 		}

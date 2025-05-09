@@ -5,6 +5,7 @@ page {
     align-items: center;
     justify-content: space-between;
     padding-bottom: 32rpx;
+
 }
 .yunfeigusuan_item2_cont {
 	width: 96%;
@@ -168,9 +169,6 @@ page {
     text-align: right;
     color: #666666;
 }
-.baoguo_item2_cont2 {
-    padding: 30rpx 0;
-}
 .baoguo_item2_cont_txttb {
     padding: 12rpx 0;
     border-radius: 10rpx;
@@ -327,9 +325,4 @@ page{background: #F4F8FB;}
 }
 .baoguo_item2_cont2 {
     padding: 30rpx 0;
-}
-.baoguo_item2_cont_r image {
-    width: 14rpx;
-    height: 24rpx;
-    margin-left: 14rpx;
 }

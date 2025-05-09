@@ -27,7 +27,7 @@
 							<text>{{ $t('page_baoguoyg.shipping_country') }}</text>
 						</view>
 						<view class="baoguo_item2_cont_r">
-							<text>{{ guojiaid>=0 ? guojianame : $t('page_baoguoyg.choose_country') }}</text>
+							<text>{{ guojiaid > 0 ? guojianame : $t('page_baoguoyg.choose_country') }}</text>
 							<image :src="imgUrl + '/dzx_img25.png'"></image>
 						</view>
 					</view>
@@ -66,6 +66,18 @@
 							<input type="text" :placeholder="$t('page_baoguoyg.please_enter_tracking_number')" @input="kuaididanhaoFun" :value="kuaididanhao" />
 						</view>
 					</view>
+					<view class="baoguo_item2_cont" v-if="userclient.yubao.is_userremark==1">
+						<view class="baoguo_item2_cont_l">
+							<image :src="imgUrl + '/dzx_img26.png'"></image>
+							<text>{{ $t('page_baoguoyg.usermark') }}</text>
+						</view>
+						<picker @change="bindusermarkChange" :value="index" :range="usermarkarray">
+							<view class="baoguo_item2_cont_r">
+								<text>{{ usermarkarray[indexusermark] }}</text>
+								<image :src="imgUrl + '/dzx_img25.png'"></image>
+							</view>
+						</picker>
+					</view>
 					<view class="baoguo_item2_cont2" v-if="userclient.yubao.is_goodslist==1">
 						<view class="baoguo_item2_cont_l">
 							<view class="">
@@ -79,7 +91,7 @@
 						<view class="baoguo_item2_cont_txttb" >
 							<view  class="yunfeigusuan_item2_list" v-for="(goods,index) in goodslist">
 								<uni-collapse ref="collapse" v-model="value">
-									<uni-collapse-item :title="goods.pinming?goods.pinming:'请输入物品名称'" open="true" show-animation="true">
+									<uni-collapse-item :title="goods.pinming?goods.pinming:$t('page_baoguoyg.goodsinformationpol')" open="true" show-animation="true">
 										<view class="yunfeigusuan_item2_cont">
 											<input v-if="userclient.goods.is_barcode==1" type="text" :placeholder="$t('page_baoguoyg.barcode')" :data-index="index" :value="goods.barcode" @input="barcodeFun"/>
 											<view style="margin-right: 5px;">
@@ -279,11 +291,12 @@ export default {
 			imgUrl: app.globalData.imgUrl,
 			baoguo_on: 0,
 			isshow: false,
-			guojiaid: '',
-			guojianame: '请选择国家',
+			guojiaid: 0,
+			guojianame: "",
 			cangkuarray: [],
 			index: 0,
 			kuaidirray: [],
+			usermarkarray:[],
 			goodslist:[{
 				barcode:'',
 				pinming:'',
@@ -300,6 +313,7 @@ export default {
 				shuliang:1,
 				}],
 			indexkd: 0,
+			indexusermark:0,
 			shangpinids: '',
 			shangpinnames: '请选择商品品类',
 			guizeshow: false,
@@ -322,54 +336,57 @@ export default {
 			imageIds: [],
 			sku_id:0,
 			sku_index:0,
+			country_id:0,
 			setting: uni.getStorageSync('price_mode'),
 			userclient: uni.getStorageSync('userclient')
 		};
 	},
 	/**
 	 * 生命周期函数--监听页面加载
-	 */ onLoad() {
+	 */ 
+	onLoad() {
 		var that = this;
 		if(that.userclient.yubao.is_single==0){
 			that.baoguo_on = 1
 		}
 		that.servicesetting();
-		// that.getCountryName();
 	},
 	onShow() {
 		var that = this;
 		that.getSubTemplate();
 		that.cangkulist();
 		that.kuaidilistFun();
+		that.usermarkFun();
 		that.guize(); //返回国家id
 		that.tijiaoshow = true;
 		let pages = getCurrentPages();
 		let currPage = pages[pages.length - 1];
+		console.log(currPage,9778765)
 		if (currPage.options.from == 'sharp' && currPage.options.share_id) {
 			this.share_id = currPage.options.share_id;
 			this.initShareData(this.share_id);
 		}
-		// #ifdef MP-WEIXIN
-		if (currPage.data && currPage.data.sku_id) {
-			that.sku_id = currPage.data.sku_id;
-			that.getSkuplus(that.sku_index,that.sku_id);
+	
+		if(platfrom.default=="MP-WEIXIN"){
+			if (currPage.data && currPage.data.sku_id) {
+				this.sku_id = currPage.data.sku_id;
+				this.getSkuplus(that.sku_index,that.sku_id);
+			}
 		}
-		// #endif
 		// #ifdef H5
 		if (currPage && currPage.sku_id) {
-			that.sku_id = currPage.data.sku_id
-			that.getSkuplus(that.sku_index,that.sku_id);
+			this.sku_id = currPage.sku_id
+			this.getSkuplus(that.sku_index,that.sku_id);
 		}
 		// #endif
-		that.guojiaid = currPage.guojiaid || ''
-		that.guojianame = currPage.guojianame || ''
+		that.guojianame = currPage.guojianame?currPage.guojianame:'';
+		that.guojiaid = currPage.guojiaid?currPage.guojiaid:0;
 		that.sku_id = '';
-		console.log(that.sku_id,9778765)
 		if (currPage.ids) {
 			this.shangpinids = currPage.ids
 			this.shangpinnames = currPage.names //返回商品品类
 		}
-		
+		console.log(this.guojiaid,99909955);
 	},
 	/**
 	 * 生命周期函数--监听页面初次渲染完成
@@ -511,9 +528,10 @@ export default {
 			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
 				if (res.data.code == 1) {
 					that.userclient = res.data.data.userclient
-					that.guojiaid = res.data.data.country.id
-					that.guojianame = res.data.data.country.title
-					that.country_id = res.data.data.country.id
+					that.guojiaid = res.data.data.country?res.data.data.country.id:0;
+					that.guojianame = res.data.data.country?res.data.data.country.title:'';
+					that.country_id = res.data.data.country?res.data.data.country.id:0;
+					console.log(res.data.data ,99888);
 				} else {
 					uni.showToast({
 						title: res.data.msg,
@@ -805,8 +823,7 @@ export default {
 						this.guojiaid = uni.getStorageSync('country')['id']
 						this.guojianame = uni.getStorageSync('country')['title']
 					}
-					
-					console.log(that.guojiaid, 87654);
+
 				}
 			});
 		},
@@ -817,11 +834,13 @@ export default {
 			var data = {
 				country_id: that.guojiaid,
 				//国家id
-				express_id: that.kuaidilist[that.indexkd].express_id,
+				express_id: that.kuaidilist.length>0?that.kuaidilist[that.indexkd].express_id:0,
 				//快递id
 				storage_id: that.cangkuarr[that.index].shop_id,
 				//仓库id
 				class_ids: that.shangpinids,
+				//唛头
+				usermark: that.usermarkarray.length>0?that.usermarkarray[that.indexusermark]:'',
 				//物品品类
 				price: that.wupinjiazhi,
 				//物品价值
@@ -837,10 +856,7 @@ export default {
 			if (this.share_id) {
 				data['share_id'] = this.share_id;
 				data['is_share'] = 1;
-				// data['address_id'] = this.address_id;
 			};
-
-			
 			if (that.guojiaid=='' && that.userclient.yubao.is_country==1 && that.userclient.yubao.is_country_force==1) {
 				uni.showToast({
 					title: '目标国家/地区不能为空',
@@ -848,6 +864,7 @@ export default {
 				});
 				return;
 			};
+			console.log(that.guojiaid,99999);
 			if (data.storage_id=='' && that.userclient.yubao.is_shop && that.userclient.yubao.is_shop_force==1) {
 				uni.showToast({
 					title: '目标仓库不能为空',
@@ -972,9 +989,18 @@ export default {
 					}
 				}
 			};
+			
 			if (that.shangpinids=='' && that.userclient.yubao.is_category==1 && that.userclient.yubao.is_category_force==1) {
 				uni.showToast({
 					title: '物品分类不能为空',
+					icon: 'none'
+				});
+				return;
+			};
+			
+			if (that.usermark=='' && that.userclient.yubao.is_userremark==1 && that.userclient.yubao.is_userremark_force==1) {
+				uni.showToast({
+					title: '唛头不能为空',
 					icon: 'none'
 				});
 				return;
@@ -1254,6 +1280,27 @@ export default {
 				}
 			});
 		},
+		
+		//唛头列表
+		usermarkFun() {
+			var that = this;
+			var data = {
+				token: uni.getStorageSync('token')
+			};
+			request.get(`index.php?s=/api/user/getusermark&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					var arrlist = [];
+					for (var i = 0; i < res.data.data.length; i++) {
+						if(uni.getStorageSync("usermark") && (res.data.data[i].mark == uni.getStorageSync("usermark").mark)){
+							that.indexusermark = i;
+							console.log(i,9987)
+						}
+						arrlist.push(res.data.data[i].mark);
+					}
+					this.usermarkarray = arrlist
+				}
+			});
+		},
 
 		//仓库列表
 		cangkulist() {
@@ -1289,6 +1336,13 @@ export default {
 		bindKuaidiChange: function(e) {
 			this.indexkd = e.detail.value
 		},
+		
+		//选择唛头
+		bindusermarkChange: function(e) {
+			console.log(e,7654);
+			this.indexusermark = e.detail.value
+		},
+		
 
 		//选择仓库
 		bindPickerChange: function(e) {

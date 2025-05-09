@@ -231,7 +231,6 @@ export default {
 			});
 		},
 		jump_indexs(e) {
-			console.log('sssssss');
 			uni.reLaunch({
 				url: '/pages/index/index'
 			});

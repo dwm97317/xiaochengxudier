@@ -132,6 +132,7 @@ page {
     align-items: center;
     padding: 20rpx 0;
     position: relative;
+	width: 85px;
 }
 .mall_t1 {
     font-size: 28rpx;
@@ -164,7 +165,7 @@ page {
 }
 .mall_on {
     color: #ff6647;
-	max-width: 400px;
+	max-width: 500px;
 }
 .mall_banner {
     background: #ff6647;
@@ -183,12 +184,13 @@ page {
     position: relative;
 }
 .index_title {
-    display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 28rpx;
     background: #fff;
     position: relative;
+	display: -webkit-inline-box;
+	overflow: scroll;
+	width: 100%;
 }
 .index_imgs_i {
     transition: all 0.3s linear;
@@ -216,7 +218,7 @@ page {
     margin-left: 8rpx;
 }
 .index_list{
-	max-width: 400px;
+	max-width: 500px;
 }
 .index_lists {
     padding: 40rpx 0;

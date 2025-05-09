@@ -45,9 +45,7 @@
 		 */
 		onLoad: function(options) {
 			// 当前页面参数
-			this.setData({
-				options
-			}); // 加载页面数据
+			this.options = options;
 
 			this.getPageData();
 			this.kefulistFun()
@@ -56,12 +54,32 @@
 		 * 分享当前页面
 		 */
 		onShareAppMessage() {
-			let _this = this;
-
-			return {
-				title: _this.page.params.share_title,
-				path: '/pages/home/index?' + app.globalData.getShareUrlParams()
+			var thisUserInfo = uni.getStorageSync('userInfo');
+			var sett =  uni.getStorageSync('setting');
+			var shareObj = {
+				title: sett.name,
+				desc: sett.desc,
+				// 默认是小程序的名称(可以写slogan等)
+				path: '/pages/home/index?scene=uid%3A' + thisUserInfo.user_id,
+				// 默认是当前页面，必须是以‘/’开头的完整路径
+				imageUrl: '',
+				//自定义图片路径，可以是本地文件路径、代码包文件路径或者网络图片路径，支持PNG及JPG，不传入 imageUrl 则使用默认截图。显示图片长宽比是 5:4
+				success: function(res) {
+					// 转发成功之后的回调
+					if (res.errMsg == 'shareAppMessage:ok') {
+					}
+				},
+				fail: function() {
+					// 转发失败之后的回调
+					if (res.errMsg == 'shareAppMessage:fail cancel') {
+						// 用户取消转发
+					} else {
+						if (res.errMsg == 'shareAppMessage:fail') {
+						}
+					}
+				}
 			};
+			return shareObj;
 		},
 		/**
 		 * 下拉刷新
@@ -98,9 +116,7 @@
 			    };
 			    request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then((res) => {
 			        if (res.data.code == 1) {
-			            that.setData({
-			                kefulist: res.data.data.values
-			            });
+			            that.kefulist =  res.data.data.values
 						uni.setStorageSync('service_phone',res.data.data.values.service_phone)
 			            console.log(res, 'kefu');
 			        } else {
@@ -117,31 +133,22 @@
 			 */
 			getPageData: function(callback) {
 				let that = this;
-				app.globalData._get(
-					'page/index', {
-						page_id: that.options.page_id || 0
-					},
-					function(result) {
-						// 设置顶部导航栏栏
-						that.setPageBar(result.data.page);
-						that.setData(result.data); // 回调函数
-						that.items = result.data.items;
+				request.get(`index.php?s=/api/page/index&wxapp_id=` + uni.getStorageSync('web_id'), {page_id: that.options.page_id || 10001}).then(result => {
+					if (result.data.code == 1) {
+						that.setPageBar(result.data.data.page);
+						that.items = result.data.data.items;
 						if (typeof callback === 'function') {
 							callback();
 						}
 					}
-				);
+				});
 			},
 			tankuangguanbi() {
-				this.setData({
-					tankuangisshows: false
-				});
+				this.tankuangisshows = false
 			},
 
 			tankuang() {
-				this.setData({
-					tankuangisshows: true
-				});
+				this.tankuangisshows = true
 			},
 			/**
 			 * 设置顶部导航栏

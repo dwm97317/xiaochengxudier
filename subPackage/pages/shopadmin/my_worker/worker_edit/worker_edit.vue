@@ -72,7 +72,7 @@
 </template>
 <script>
 const app = getApp();
-let request = require('../../../../utils/require');
+let request = require('../../../../../utils/require');
 
 	export default {
 		data() {

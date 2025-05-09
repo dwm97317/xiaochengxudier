@@ -56,16 +56,16 @@
 						<!--内容布局-->
 						<view class="index_list">
 							<swiper class="swiper paid_list_cont" @change="pagechange" :style="'height:' + height">
-								<view v-for="(item, index) in malllist" :key="index">
+								<block v-for="(item, index) in malllist" :key="index" class="aaaa">
 									<swiper-item>
 										<view :class="'index_list_heji' + index">
 											<view class="pintuan_item4_list">
 												<view class="pintuan_item4_cont" :data-id="itemp.order_id"
-													@tap="goDetail" v-for="(itemp, index) in list" :key="itemp.order_id">
+													@tap="goDetail" v-for="(itemp,index) in list" :key="itemp.order_id">
 													<view class="pintuan_item4_top">
 														<view class="pintuan_item4_l">
 															<image :src="imgUrl + '/dzx_img27.png'"></image>
-															<text>{{ itemp["title"] }}</text>
+															<text>{{ itemp.title}}</text>
 														</view>
 													</view>
 													<view class="pintuan_item4_cent" style="margin-top: 24rpx">
@@ -98,7 +98,7 @@
 											</view>
 										</view>
 									</swiper-item>
-								</view>
+								</block>
 							</swiper>
 						</view>
 					</view>
@@ -158,7 +158,8 @@
 				receiving_address,
 				haichai,
 				pmhcheng,
-				pmhtuanzhong
+				pmhtuanzhong,
+				banertrue:false,
 			};
 		},
 		onPageScroll: function(e) {
@@ -251,27 +252,39 @@
 					country_id: this.countryIndex == 0 ?
 						0 : this.country[this.countryIndex - 1]["id"],
 				};
-				request
-					.get(
-						`index.php?s=/api/sharp.order/center&wxapp_id=` +
-						uni.getStorageSync("web_id"),
-						data
-					)
-					.then((res) => {
+				request.get(`index.php?s=/api/sharp.order/center&wxapp_id=` +uni.getStorageSync("web_id"),data).then((res) => {
 						if (res.data.code == 1) {
 							this.list = res.data.data.list.data;
 						}
+						console.log(this.list,9999999)
 						setTimeout(() => {
 							that.swiperhegiht(this.currentIndex);
-						}, 30);
+						}, 300);
 					});
+			},
+			//swiper选项卡的高度
+			swiperhegiht(es) {
+				var that = this;
+				var query = uni.createSelectorQuery(this);
+				query.selectAll(".index_list_heji" + es).boundingClientRect();
+				query.exec((res) => {
+					console.log(res,98898);
+					if(res[0] &&　res[0][0]){
+						var listHeight = res[0][0].height;
+						that.height= listHeight + "px"
+						that.heights= res[0]
+					}
+				
+				});
 			},
 			//swiper切换时会调用
 			pagechange: function(e) {
 				var that = this;
 				that.currentIndex= e.detail.current
-				that.swiperhegiht(e.detail.current);
-				that.changeline();
+				setTimeout(() => {
+					that.swiperhegiht(e.detail.current);
+					that.changeline();
+				}, 100);
 			},
 			//swiper单击事件
 			getcurrentid(e) {
@@ -282,20 +295,10 @@
 				this.countryIndex= e.currentTarget.dataset.id
 				this.getList();
 			},
-			//swiper选项卡的高度
-			swiperhegiht(es) {
-				var that = this;
-				var query = wx.createSelectorQuery();
-				query.selectAll(".index_list_heji" + es).boundingClientRect();
-				query.exec((res) => {
-					var listHeight = res[0][0].height;
-					that.height= listHeight + "px"
-					that.heights= res[0]
-				});
-			},
+			
 			//下标线左右滑动效果
 			changeline: function(e) {
-				const query = wx.createSelectorQuery();
+				const query = uni.createSelectorQuery();
 				var _this = this;
 				console.log(e);
 				query.select(".mall_on").boundingClientRect();

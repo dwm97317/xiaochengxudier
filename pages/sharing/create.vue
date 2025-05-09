@@ -243,23 +243,12 @@
 			let currPage = pages[pages.length - 1];
 			console.log(currPage,9765)
 			that.guize();
-			if (currPage.data.guojiaid == undefined || currPage.data.guojianame == "") {} else {
-				this.form["country_id"] = currPage.data.guojiaid;
-				this.guojianame= currPage.data.guojianame
-				console.log(this.form, "this.form");
-			}
-			
-			if (currPage.guojiaid == undefined || currPage.guojianame == "") {} else {
-				this.form["country_id"] = currPage.guojiaid;
-				this.guojianame= currPage.guojianame
-				console.log(this.guojianame, "this.form");
-			}
-			
-			if (currPage.data.address_id) {
+			that.guojianame = currPage.guojianame;
+			that.form.country_id = currPage.guojiaid;
+			if (currPage.data && currPage.data.address_id) {
 				this.form["address_id"] = currPage.data.address_id;
 				this.dizhilist();
 			}
-			console.log(this.form, "222");
 		},
 		/**
 		 * 生命周期函数--监听页面初次渲染完成

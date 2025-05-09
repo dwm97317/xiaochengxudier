@@ -228,6 +228,9 @@
 					id: that.optionsid,
 					token: uni.getStorageSync("token"),
 				};
+				if(uni.getStorageSync("usermark")){
+					data['usermark'] = uni.getStorageSync("usermark").mark;
+				}
 				request
 					.get(
 						`index.php?s=/api/page/storageDetails&wxapp_id=` +
@@ -237,16 +240,15 @@
 					.then((res) => {
 						if (res.data.code == 1) {
 							var items =
-								"收件人：" +
 								res.data.data.linkman +
-								",手机号码：" +
+								"," +
 								res.data.data.phone +
-								",收件地址：" +
+								"," +
 								res.data.data.region.province +
 								res.data.data.region.city +
 								res.data.data.region.region +
 								res.data.data.address +
-								",邮编：" +
+								"," +
 								res.data.data.post;
 								that.cangkudetails = res.data.data
 								that.wenben = items

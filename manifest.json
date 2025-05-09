@@ -51,7 +51,8 @@
                         "UniversalLinks" : ""
                     }
                 },
-                "payment" : {}
+                "payment" : {},
+                "maps" : {}
             },
             "icons" : {
                 "android" : {
@@ -89,12 +90,15 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wxfa1d3adc938d47d9",
+        "appid" : "wxf85ea928352c0ca7",
         "setting" : {
             "urlCheck" : true,
             "minified" : true,
             "postcss" : true,
             "es6" : true
+        },
+        "optimization" : {
+            "subPackages" : true
         },
         "usingComponents" : true,
         "permission" : {},

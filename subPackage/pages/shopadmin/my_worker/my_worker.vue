@@ -62,7 +62,7 @@
 // pages/shouye/shouye_zkc/shouye_zkc.js
 const app = getApp();
 
-let request = require('../../../utils/require');
+let request = require('../../../../utils/require');
 
 export default {
 	data() {
@@ -133,7 +133,7 @@ export default {
 		//编辑会员
 		editWorker(e) {
 			uni.navigateTo({
-				url: '/pages/shopadmin/my_worker/worker_edit/worker_edit?id=' + e.currentTarget.dataset.id
+				url: '/subPackage/pages/shopadmin/my_worker/worker_edit/worker_edit?id=' + e.currentTarget.dataset.id
 			});
 		},
 		//swiper切换时会调用
