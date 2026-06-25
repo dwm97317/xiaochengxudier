@@ -24,12 +24,18 @@ page {
 }
 
 .warehouse-detail-nav-title {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
 	font-size: 32rpx;
 	font-weight: 700;
 	color: #152238;
 	line-height: 88rpx;
 	padding: 0 120rpx;
 	box-sizing: border-box;
+	pointer-events: none;
 }
 
 .warehouse-detail-help {
@@ -49,6 +55,11 @@ page {
 	justify-content: center;
 	flex-shrink: 0;
 	z-index: 2;
+}
+
+.warehouse-detail-nav .index_wenben_img {
+	position: relative;
+	z-index: 3;
 }
 
 .warehouse-detail-content {

@@ -71,38 +71,38 @@
 
 					<view class="warehouse-info">
 						<view class="warehouse-info-row" v-if="item.linkman">
-							<text class="warehouse-info-label">收件人</text>
+							<text class="warehouse-info-label">{{ getItemLabel(item, 'linkman', '收件人') }}</text>
 							<view class="warehouse-info-value">
 								<text>{{ item.linkman }}</text>
-								<view class="warehouse-copy-mini" @tap="copyField(item.linkman, '收件人已复制')">复制</view>
+								<view class="warehouse-copy-mini" @tap="copyField(item.linkman, getItemLabel(item, 'linkman', '收件人') + '已复制')">复制</view>
 							</view>
 						</view>
 						<view class="warehouse-info-row">
-							<text class="warehouse-info-label">电话</text>
+							<text class="warehouse-info-label">{{ getItemLabel(item, 'phone', '电话') }}</text>
 							<view class="warehouse-info-value">
 								<text>{{ item.phone || '--' }}</text>
-								<view class="warehouse-copy-mini" @tap="copyField(item.phone || '', '电话已复制')">复制</view>
+								<view class="warehouse-copy-mini" @tap="copyField(item.phone || '', getItemLabel(item, 'phone', '电话') + '已复制')">复制</view>
 							</view>
 						</view>
 						<view class="warehouse-info-row warehouse-info-row-address">
-							<text class="warehouse-info-label">地址</text>
+							<text class="warehouse-info-label">{{ getItemLabel(item, 'address', '地址') }}</text>
 							<view class="warehouse-info-value warehouse-info-value-block">
 								<text>{{ getAddressText(item) }}</text>
-								<view class="warehouse-copy-mini" @tap="copyField(getAddressText(item), '地址已复制')">复制</view>
+								<view class="warehouse-copy-mini" @tap="copyField(getAddressText(item), getItemLabel(item, 'address', '地址') + '已复制')">复制</view>
 							</view>
 						</view>
 						<view class="warehouse-info-row" v-if="item.post">
-							<text class="warehouse-info-label">邮编</text>
+							<text class="warehouse-info-label">{{ getItemLabel(item, 'post', '邮编') }}</text>
 							<view class="warehouse-info-value">
 								<text>{{ item.post }}</text>
-								<view class="warehouse-copy-mini" @tap="copyField(item.post, '邮编已复制')">复制</view>
+								<view class="warehouse-copy-mini" @tap="copyField(item.post, getItemLabel(item, 'post', '邮编') + '已复制')">复制</view>
 							</view>
 						</view>
 					</view>
 
 					<view class="warehouse-tip">
 						<view class="warehouse-tip-dot"></view>
-						<text>购物平台的姓名、地址、备注信息请完整填写，备注栏记得写专属唛头。</text>
+						<text>{{ item.important_notice || '购物平台的姓名、地址、备注信息请完整填写，备注栏记得写专属唛头。' }}</text>
 					</view>
 
 					<view class="warehouse-actions">
@@ -226,7 +226,16 @@ export default {
 			var region = item && item.region ? item.region : {};
 			return [region.province || '', region.city || '', region.region || '', item.address || ''].join('');
 		},
+		getItemLabel(item, key, fallback) {
+			if (!item) {
+				return fallback;
+			}
+			return item['translation_' + key] || fallback;
+		},
 		getWarehouseSubtitle(item) {
+			if (item && item.summary) {
+				return item.summary;
+			}
 			var city = item && item.region ? (item.region.city || item.region.region || '') : '';
 			if (!city) {
 				return 'Warehouse Hub';
@@ -236,14 +245,17 @@ export default {
 		getFullCopyText(item) {
 			var list = [];
 			if (item.linkman) {
-				list.push('收件人：' + item.linkman);
+				list.push(this.getItemLabel(item, 'linkman', '收件人') + '：' + item.linkman);
 			}
 			if (item.phone) {
-				list.push('电话：' + item.phone);
+				list.push(this.getItemLabel(item, 'phone', '电话') + '：' + item.phone);
 			}
-			list.push('地址：' + this.getAddressText(item));
+			list.push(this.getItemLabel(item, 'address', '地址') + '：' + this.getAddressText(item));
 			if (item.post) {
-				list.push('邮编：' + item.post);
+				list.push(this.getItemLabel(item, 'post', '邮编') + '：' + item.post);
+			}
+			if (item.important_notice) {
+				list.push(item.important_notice);
 			}
 			return list.join('\n');
 		},
