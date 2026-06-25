@@ -1,268 +1,285 @@
 <template>
-	<view class="indexs">
-		<view class="header header_wi" :style="'padding-top: ' + navH + 'px;'">
-			<view class="header_height" :style="
-          'height:' +
-          gaodu +
-          'px;line-height:' +
-          gaodu +
-          'px;top:' +
-          gaodutops +
-          'px;'
-        ">
-				<view class="index_h_cont3">
+	<view class="warehouse-detail-page">
+		<view class="header header_wi warehouse-detail-header" :style="'padding-top: ' + navH + 'px;'">
+			<view class="header_height" :style="'height:' + gaodu + 'px;line-height:' + gaodu + 'px;top:' + gaodutops + 'px;'">
+				<view class="index_h_cont3 warehouse-detail-nav">
 					<view class="index_wenben_img" @tap="jumpzuo">
 						<image :src="imgUrl + '/dzx_img33.png'" mode="widthFix"></image>
 					</view>
-					<view class="index_wenben">{{
-            $t("page_cangkudizhi.warehouse_address")
-          }}</view>
+					<view class="index_wenben warehouse-detail-nav-title">仓库地址详情</view>
+					<view class="warehouse-detail-help" @tap="openCourse">?</view>
 				</view>
 			</view>
 			<view class="coloe_title">s</view>
 		</view>
-		<view class="index_center" :style="'padding-top:' + (navH + 50) + 'px;'">
-			<view class="cangkudizhi_center">
-				<view class="cangkudizhi_item1">
-					<view class="cangkudizhi_item1_list">
-						<view class="cangkudizhi_item1_cont">
-							<view class="cangkudizhi_item1_t1">{{
-                $t("page_cangkudizhi.recipient")
-              }}</view>
-							<view class="cangkudizhi_item1_t2">{{
-                cangkudetails.linkman
-              }}</view>
-							<view class="cangkudizhi_item1_t3" @tap="fuzhi" :data-name="cangkudetails.linkman">
-								{{ $t("page_cangkudizhi.copy") }}
-							</view>
-						</view>
-						<view class="cangkudizhi_item1_cont">
-							<view class="cangkudizhi_item1_t1">{{
-                $t("page_cangkudizhi.phone_number")
-              }}</view>
-							<view class="cangkudizhi_item1_t2">{{
-                cangkudetails.phone
-              }}</view>
-							<view class="cangkudizhi_item1_t3" @tap="fuzhi" :data-name="cangkudetails.phone">
-								{{ $t("page_cangkudizhi.copy") }}
-							</view>
-						</view>
-						<view class="cangkudizhi_item1_cont">
-							<view class="cangkudizhi_item1_t1">{{
-                $t("page_cangkudizhi.pecipient_address")
-              }}</view>
-							<view class="cangkudizhi_item1_t2">
-								{{ cangkudetails.region.province }}{{ cangkudetails.region.city
-                }}{{ cangkudetails.region.region }}{{ cangkudetails.address }}
-							</view>
-							<view class="cangkudizhi_item1_t3" @tap="fuzhi" :data-name="
-                  cangkudetails.region.province +
-                  cangkudetails.region.city +
-                  cangkudetails.region.region +
-                  cangkudetails.address
-                ">
-								{{ $t("page_cangkudizhi.copy") }}
-							</view>
-						</view>
-						<view class="cangkudizhi_item1_cont">
-							<view class="cangkudizhi_item1_t1">{{
-                $t("page_cangkudizhi.post_code")
-              }}</view>
-							<view class="cangkudizhi_item1_t2">{{ cangkudetails.post }}</view>
-							<view class="cangkudizhi_item1_t3" @tap="fuzhi" :data-name="cangkudetails.post">
-								{{ $t("page_cangkudizhi.copy") }}
-							</view>
+
+		<view class="warehouse-detail-content" :style="'padding-top:' + (navH + 60) + 'px;'">
+			<view class="warehouse-summary-card">
+				<view class="warehouse-summary-top">
+					<view>
+						<view class="warehouse-summary-title">{{ cangkudetails.shop_name || '仓库地址' }}</view>
+						<view class="warehouse-summary-subtitle">{{ regionText || 'Warehouse Hub' }}</view>
+					</view>
+					<view class="warehouse-summary-status">正常收货</view>
+				</view>
+				<view class="warehouse-summary-tags">
+					<text class="warehouse-summary-tag warehouse-summary-tag-primary">支持预报</text>
+					<text class="warehouse-summary-tag warehouse-summary-tag-soft">可复制地址</text>
+					<text class="warehouse-summary-tag warehouse-summary-tag-soft" v-if="cangkudetails.post">邮编完整</text>
+				</view>
+				<view class="warehouse-summary-tip">
+					<view class="warehouse-summary-tip-dot"></view>
+					<text>下单收件信息请与此页面保持一致，备注栏请填写专属唛头，避免包裹入库异常。</text>
+				</view>
+			</view>
+
+			<view class="warehouse-copy-card">
+				<view class="warehouse-block-title">完整收货信息</view>
+				<view class="warehouse-copy-list">
+					<view class="warehouse-copy-row" v-if="cangkudetails.linkman">
+						<text class="warehouse-copy-label">{{ $t('common.收件人') }}</text>
+						<view class="warehouse-copy-value">
+							<text>{{ cangkudetails.linkman }}</text>
+							<view class="warehouse-copy-mini" @tap="fuzhi" :data-name="cangkudetails.linkman">复制</view>
 						</view>
 					</view>
-					<view class="cangkudizhi_item1_btn" @tap="fuzhi" :data-name="wenben">
-						{{ $t("page_cangkudizhi.one_click_copy") }}
+					<view class="warehouse-copy-row">
+						<text class="warehouse-copy-label">{{ $t('common.手机号码') }}</text>
+						<view class="warehouse-copy-value">
+							<text>{{ cangkudetails.phone || '--' }}</text>
+							<view class="warehouse-copy-mini" @tap="fuzhi" :data-name="cangkudetails.phone">复制</view>
+						</view>
+					</view>
+					<view class="warehouse-copy-row">
+						<text class="warehouse-copy-label">{{ $t('common.收件地址') }}</text>
+						<view class="warehouse-copy-value warehouse-copy-value-block">
+							<text>{{ addressText }}</text>
+							<view class="warehouse-copy-mini" @tap="fuzhi" :data-name="addressText">复制</view>
+						</view>
+					</view>
+					<view class="warehouse-copy-row" v-if="cangkudetails.post">
+						<text class="warehouse-copy-label">{{ $t('common.邮编') }}</text>
+						<view class="warehouse-copy-value">
+							<text>{{ cangkudetails.post }}</text>
+							<view class="warehouse-copy-mini" @tap="fuzhi" :data-name="cangkudetails.post">复制</view>
+						</view>
 					</view>
 				</view>
-				<view class="cangkudizhi_item2">
-					<view class="cangkudizhi_item2_title">
-						<image :src="imgUrl + '/dzx_img30.png'"></image>
-						<text>{{ $t("page_cangkudizhi.operation_guide") }}</text>
-					</view>
-					<view class="cangkudizhi_item2_list">
-						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{ newuserprocess.first_title }}</view>
-							<view class="cangkudizhi_item2_t2">{{ newuserprocess.first_remark }}</view>
-						</view>
-						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{ newuserprocess.second_title }}</view>
-							<view class="cangkudizhi_item2_t2">{{ newuserprocess.second_remark }}</view>
-						</view>
-						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{ newuserprocess.third_title }}</view>
-							<view class="cangkudizhi_item2_t2">{{ newuserprocess.third_remark }}</view>
-						</view>
-						<view class="cangkudizhi_item2_cont">
-							<view class="cangkudizhi_item2_t1">{{ newuserprocess.fourth_title }}</view>
-							<view class="cangkudizhi_item2_t2">{{ newuserprocess.fourth_remark }}</view>
+				<view class="warehouse-copy-all" @tap="fuzhi" :data-name="wenben">一键复制完整收货信息</view>
+			</view>
+
+			<view class="warehouse-guide-card">
+				<view class="warehouse-block-title">操作指引</view>
+				<view class="warehouse-guide-list">
+					<view class="warehouse-guide-row" v-for="(guide, index) in guideList" :key="index">
+						<view class="warehouse-guide-number">{{ index + 1 }}</view>
+						<view class="warehouse-guide-body">
+							<view class="warehouse-guide-row-title">{{ guide.title }}</view>
+							<view class="warehouse-guide-row-text">{{ guide.remark }}</view>
 						</view>
 					</view>
 				</view>
 			</view>
+
+			<view class="warehouse-faq-card">
+				<view class="warehouse-block-title">温馨提醒</view>
+				<view class="warehouse-faq-tip">
+					<text>1. 购物平台姓名、电话、地址请与本页保持一致。</text>
+					<text>2. 备注栏务必填写唛头，便于仓库快速识别包裹。</text>
+					<text>3. 如平台限制字符长度，优先保留姓名和唛头信息。</text>
+				</view>
+				<view class="warehouse-faq-actions">
+					<view class="warehouse-faq-action" @tap="openCourse">
+						<text>查看新手教程</text>
+						<text class="warehouse-faq-arrow">></text>
+					</view>
+					<view class="warehouse-faq-action" @tap="callService">
+						<text>联系专属客服</text>
+						<text class="warehouse-faq-arrow">></text>
+					</view>
+				</view>
+			</view>
 		</view>
+
+		<view class="warehouse-detail-footer">
+			<view class="warehouse-detail-footer-btn warehouse-detail-footer-btn-primary" @tap="fuzhi" :data-name="wenben">一键复制</view>
+			<view class="warehouse-detail-footer-btn warehouse-detail-footer-btn-secondary" @tap="callService">联系客服</view>
+		</view>
+
+		<view class="warehouse-detail-toast" v-if="toastVisible">{{ toastText }}</view>
 	</view>
 </template>
 
 <script>
-	// pages/shouye/shouye_zkc/shouye_zkc.js
-	const app = getApp();
+const app = getApp();
+let request = require('../../../utils/require');
 
-	let request = require("../../../utils/require");
-
-	export default {
-		data() {
-			return {
-				navH: app.globalData.navHeight,
-				gaodu: app.globalData.height,
-				gaodutops: app.globalData.top,
-				imgUrl: app.globalData.imgUrl,
-
-				cangkudetails: {
-					shop_name: "",
-					phone: "",
-					linkman: "",
-					region: {
-						province: "",
-						city: "",
-						region: "",
-					},
-
-					address: "",
-					post: "",
+export default {
+	data() {
+		return {
+			navH: app.globalData.navHeight,
+			gaodu: app.globalData.height,
+			gaodutops: app.globalData.top,
+			imgUrl: app.globalData.imgUrl,
+			cangkudetails: {
+				shop_name: '',
+				phone: '',
+				linkman: '',
+				region: {
+					province: '',
+					city: '',
+					region: ''
 				},
-
-				wenben: "",
-				optionsid: "",
-				newuserprocess:''
+				address: '',
+				post: ''
+			},
+			wenben: '',
+			optionsid: '',
+			newuserprocess: {},
+			servicePhone: uni.getStorageSync('service_phone') || '',
+			toastVisible: false,
+			toastText: '',
+			toastTimer: null
+		};
+	},
+	computed: {
+		addressText() {
+			var region = this.cangkudetails.region || {};
+			return [region.province || '', region.city || '', region.region || '', this.cangkudetails.address || ''].join('');
+		},
+		regionText() {
+			var region = this.cangkudetails.region || {};
+			return region.city || region.province || '';
+		},
+		guideList() {
+			var process = this.newuserprocess || {};
+			return [
+				{ title: process.first_title, remark: process.first_remark },
+				{ title: process.second_title, remark: process.second_remark },
+				{ title: process.third_title, remark: process.third_remark },
+				{ title: process.fourth_title, remark: process.fourth_remark }
+			].filter(item => item.title || item.remark);
+		}
+	},
+	onLoad(options) {
+		this.optionsid = options.id;
+		this.cangkuxq();
+	},
+	onShow() {
+		this.settingFun();
+		this.servicePhone = uni.getStorageSync('service_phone') || '';
+	},
+	beforeDestroy() {
+		if (this.toastTimer) {
+			clearTimeout(this.toastTimer);
+		}
+	},
+	methods: {
+		showToast(text) {
+			this.toastText = text;
+			this.toastVisible = true;
+			if (this.toastTimer) {
+				clearTimeout(this.toastTimer);
+			}
+			this.toastTimer = setTimeout(() => {
+				this.toastVisible = false;
+			}, 1800);
+		},
+		settingFun() {
+			var data = {
+				token: uni.getStorageSync('token')
 			};
-		},
-		/**
-		 * 生命周期函数--监听页面加载
-		 */
-		onLoad(options) {
-			var that = this;
-			that.optionsid = options.id
-			that.cangkuxq();
-		},
-		onShow() {
-			var that = this;
-			that.settingFun();
-		},
-		/**
-		 * 生命周期函数--监听页面初次渲染完成
-		 */
-		onReady: function() {},
-		/**
-		 * 生命周期函数--监听页面隐藏
-		 */
-		onHide: function() {},
-		/**
-		 * 生命周期函数--监听页面卸载
-		 */
-		onUnload: function() {},
-		/**
-		 * 页面相关事件处理函数--监听用户下拉动作
-		 */
-		onPullDownRefresh: function() {},
-		/**
-		 * 页面上拉触底事件的处理函数
-		 */
-		onReachBottom: function() {},
-		/**
-		 * 用户点击右上角分享
-		 */
-		onShareAppMessage: function() {},
-		methods: {
-			//设置
-			settingFun() {
-				var that = this;
-				var data = {
-					token: uni.getStorageSync('token')
-				};
-				request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
-					if (res.data.code == 1) {
-						that.newuserprocess= res.data.data.userclient.newuserprocess
-						uni.setStorageSync('setting', res.data.data.values);
-						uni.setStorageSync('paytype', res.data.data.paytype);
-						uni.setStorageSync('copyright', res.data.data.copyright);
-						uni.setStorageSync('userclient', res.data.data.userclient);
-						uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
-						uni.setStorageSync('price_mode', res.data.data.values.price_mode);
-						uni.setStorageSync('appname', res.data.data.values.name);
-						uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
-						uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
-						uni.setStorageSync('address_setting', res.data.data.values.address_setting);
-						uni.setStorageSync('menu_type', res.data.data.values.menu_type);
-					} else {
-						uni.showToast({
-							title: res.data.msg,
-							icon: 'none'
-						});
-					}
-				});
-			},
-			//复制
-			fuzhi: function(e) {
-				var that = this;
-				uni.setClipboardData({
-					data: e.currentTarget.dataset.name,
-					success: function(res) {
-						uni.getClipboardData({
-							success: function(res) {
-								uni.showToast({
-									title: "复制成功",
-								});
-							},
-						});
-					},
-				});
-			},
-
-			cangkuxq() {
-				var that = this;
-				var data = {
-					id: that.optionsid,
-					token: uni.getStorageSync("token"),
-				};
-				if(uni.getStorageSync("usermark")){
-					data['usermark'] = uni.getStorageSync("usermark").mark;
-				}
-				request
-					.get(
-						`index.php?s=/api/page/storageDetails&wxapp_id=` +
-						uni.getStorageSync("web_id"),
-						data
-					)
-					.then((res) => {
-						if (res.data.code == 1) {
-							var items =
-								res.data.data.linkman +
-								"," +
-								res.data.data.phone +
-								"," +
-								res.data.data.region.province +
-								res.data.data.region.city +
-								res.data.data.region.region +
-								res.data.data.address +
-								"," +
-								res.data.data.post;
-								that.cangkudetails = res.data.data
-								that.wenben = items
-							console.log(res.data, "re?????");
-						}
+			request.post(`index.php?s=/api/page/service&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					this.newuserprocess = res.data.data.userclient.newuserprocess || {};
+					this.servicePhone = res.data.data.values.service_phone || '';
+					uni.setStorageSync('service_phone', this.servicePhone);
+					uni.setStorageSync('setting', res.data.data.values);
+					uni.setStorageSync('paytype', res.data.data.paytype);
+					uni.setStorageSync('copyright', res.data.data.copyright);
+					uni.setStorageSync('userclient', res.data.data.userclient);
+					uni.setStorageSync('weight_mode', res.data.data.values.weight_mode);
+					uni.setStorageSync('price_mode', res.data.data.values.price_mode);
+					uni.setStorageSync('appname', res.data.data.values.name);
+					uni.setStorageSync('is_packagestation', res.data.data.values.is_packagestation);
+					uni.setStorageSync('is_categorysearch', res.data.data.values.is_categorysearch);
+					uni.setStorageSync('address_setting', res.data.data.values.address_setting);
+					uni.setStorageSync('menu_type', res.data.data.values.menu_type);
+				} else {
+					uni.showToast({
+						title: res.data.msg,
+						icon: 'none'
 					});
-			},
-
-			jumpzuo() {
-				uni.navigateBack();
-			},
+				}
+			});
 		},
-	};
+		fuzhi(e) {
+			var text = e.currentTarget.dataset.name;
+			if (!text) {
+				uni.showToast({
+					title: '暂无可复制内容',
+					icon: 'none'
+				});
+				return;
+			}
+			uni.setClipboardData({
+				data: text,
+				success: () => {
+					this.showToast(this.$t('common.复制成功'));
+				}
+			});
+		},
+		cangkuxq() {
+			var data = {
+				id: this.optionsid,
+				token: uni.getStorageSync('token')
+			};
+			if (uni.getStorageSync('usermark')) {
+				data.usermark = uni.getStorageSync('usermark').mark;
+			}
+			request.get(`index.php?s=/api/page/storageDetails&wxapp_id=` + uni.getStorageSync('web_id'), data).then(res => {
+				if (res.data.code == 1) {
+					var detail = res.data.data || {};
+					this.cangkudetails = detail;
+					this.wenben = [
+						detail.linkman || '',
+						detail.phone || '',
+						(detail.region ? detail.region.province : '') || '',
+						(detail.region ? detail.region.city : '') || '',
+						(detail.region ? detail.region.region : '') || '',
+						detail.address || '',
+						detail.post || ''
+					]
+						.filter(Boolean)
+						.join(',');
+				}
+			});
+		},
+		callService() {
+			var phone = this.servicePhone || uni.getStorageSync('service_phone');
+			if (!phone) {
+				uni.showToast({
+					title: '暂无客服热线',
+					icon: 'none'
+				});
+				return;
+			}
+			uni.makePhoneCall({
+				phoneNumber: phone
+			});
+		},
+		openCourse() {
+			uni.navigateTo({
+				url: '/pages/newusercourse'
+			});
+		},
+		jumpzuo() {
+			uni.navigateBack();
+		}
+	}
+};
 </script>
+
 <style>
-	@import "./cangkudizhi.css";
+@import './cangkudizhi.css';
 </style>
