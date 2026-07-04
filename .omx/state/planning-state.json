@@ -1,0 +1,12 @@
+{
+  "task": "address-management-redesign",
+  "phase": "deep-interview",
+  "status": "in_progress",
+  "goal": "Redesign address management UI to match reference while preserving existing APIs and backend-controlled address fields.",
+  "open_questions": [],
+  "constraints": [
+    "Keep existing address APIs and navigation flows",
+    "Keep backend-controlled field visibility/required behavior",
+    "Do not add UI entry points for unsupported capabilities"
+  ]
+}

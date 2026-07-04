@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>添加地址</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-styling">
+    body {
+      background-color: #f7f8fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .ios-switch:checked + div {
+      background-color: #3b82f6;
+    }
+    .ios-switch:checked + div div {
+      transform: translateX(1.25rem);
+    }
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-800">
+<!-- BEGIN: MainHeader -->
+<header class="bg-white px-4 pt-12 pb-4 sticky top-0 z-50">
+<div class="flex items-center justify-between">
+<button class="p-2 -ml-2" data-purpose="back-button">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="text-center">
+<h1 class="text-lg font-bold">添加地址</h1>
+<p class="text-xs text-gray-400 font-normal">请准确填写地址，便于仓库顺利收货</p>
+</div>
+<div class="flex items-center space-x-2 bg-gray-100 rounded-full px-2 py-1 border border-gray-200">
+<span class="text-xl font-bold leading-none">...</span>
+<div class="h-4 w-px bg-gray-300"></div>
+<div class="w-4 h-4 rounded-full border-2 border-black flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-black"></div>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: ScrollContent -->
+<main class="flex-1 overflow-y-auto px-4 pb-32 no-scrollbar">
+<!-- BEGIN: SmartIdentifySection -->
+<section class="mt-4 bg-blue-50 rounded-lg p-3 flex items-center justify-between border border-blue-100" data-purpose="smart-identify">
+<div class="flex items-start">
+<div class="mt-1 mr-2 text-blue-500">
+<svg class="h-4 w-4" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M11.3 1.047a1 1 0 00-1.1 0l-7 4.666A1 1 0 002.75 6.54v6.92a1 1 0 00.45.832l7 4.666a1 1 0 001.1 0l7-4.666a1 1 0 00.45-.832V6.54a1 1 0 00-.45-.832l-7-4.666zM10 2.457L15.314 6 10 9.543 4.686 6 10 2.457zm-6.25 5.56L9 11.357v6.186l-5.25-3.5V8.017zm7.5 9.543V11.357l5.25-3.34v6.92l-5.25 3.5z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<p class="text-xs text-gray-500 leading-tight">
+<span class="text-gray-700 font-medium">智能识别：</span>粘贴中国地址，自动识别姓名、电话和地址信息
+        </p>
+</div>
+<button class="flex items-center text-blue-500 border border-blue-500 rounded px-2 py-1 text-xs bg-white whitespace-nowrap ml-2">
+<svg class="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+        从剪贴板识别
+      </button>
+</section>
+<!-- END: SmartIdentifySection -->
+<!-- BEGIN: AddressTypeToggle -->
+<section class="mt-4 bg-white rounded-xl p-4 shadow-sm">
+<label class="block text-sm font-medium mb-3">地址类型</label>
+<div class="flex gap-4">
+<!-- Active Tab -->
+<button class="flex-1 flex items-center justify-center py-2.5 px-4 rounded border border-blue-500 text-blue-500 bg-white" data-purpose="type-tab-receiver">
+<div class="mr-2">
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z"></path>
+<path clip-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-sm">收件地址</span>
+</button>
+<!-- Inactive Tab -->
+<button class="flex-1 flex items-center justify-center py-2.5 px-4 rounded border border-gray-200 text-gray-400 bg-white" data-purpose="type-tab-sender">
+<div class="mr-2">
+<svg class="h-5 w-5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+</svg>
+</div>
+<span class="text-sm">寄件地址</span>
+</button>
+</div>
+</section>
+<!-- END: AddressTypeToggle -->
+<!-- BEGIN: AddressForm -->
+<section class="mt-4 bg-white rounded-xl overflow-hidden shadow-sm">
+<!-- Country/Region -->
+<div class="p-4 border-b border-gray-50">
+<label class="block text-sm font-medium mb-2">国家/地区</label>
+<div class="flex items-center justify-between border border-gray-200 rounded p-3 bg-white">
+<div class="flex items-center">
+<img alt="CN Flag" class="w-6 h-6 rounded-full mr-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMZc-XTG6wDDApAC6rOIuKYGOrj_Z5ruFhm4Qx0gbxatMOdeZzx66wUhvvtKbmCQKPhK2k8Fs0lTYUUryWcWtNyih-8ONwZbq-9fRhsfUTsh1gUBOCM44eSo984V8PYcz7kicEU43YJ2rqawlMmNPVJU2RLLM2Y_7J60MeLbCukLlKHA1wQ7MkJvUrOKqDpH4XaoohZCwHqZmWzQ1Ccu6-AJXpN35LPKdW-VCp-Sv_QmwfyE9yr-Psvdvzj0SGihYZD7lBvFnz52XL"/>
+<span class="text-sm">中国</span>
+</div>
+<svg class="h-4 w-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Contact Name -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<label class="w-20 text-sm">联系人 <span class="text-red-500">*</span></label>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="请输入收件人姓名" type="text"/>
+</div>
+<!-- Mobile Number -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<label class="w-20 text-sm">手机号 <span class="text-red-500">*</span></label>
+<div class="flex-1 flex items-center">
+<div class="relative">
+<select class="appearance-none bg-gray-50 border border-gray-200 rounded px-2 py-1 text-xs pr-6 focus:ring-0">
+<option>+86 中国大陆</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<input class="ml-2 flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="请输入手机号" type="tel"/>
+</div>
+</div>
+<!-- Region Selection -->
+<div class="p-4 border-b border-gray-50">
+<div class="flex justify-between items-center mb-2">
+<label class="text-sm">地区 <span class="text-red-500">*</span></label>
+<button class="text-blue-500 text-xs flex items-center">
+<svg class="h-3 w-3 mr-0.5" fill="currentColor" viewbox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" fill-rule="evenodd"></path>
+</svg>
+            选择地区
+          </button>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="relative">
+<select class="w-full appearance-none bg-gray-50 border border-gray-100 rounded px-2 py-2 text-xs text-gray-400 focus:ring-0">
+<option>请选择省</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="relative">
+<select class="w-full appearance-none bg-gray-50 border border-gray-100 rounded px-2 py-2 text-xs text-gray-400 focus:ring-0">
+<option>请选择市</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="relative">
+<select class="w-full appearance-none bg-gray-50 border border-gray-100 rounded px-2 py-2 text-xs text-gray-400 focus:ring-0">
+<option>请选择区/县</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+<svg class="h-3 w-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Street / Community -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<label class="w-20 text-sm">街道/乡镇</label>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="请输入街道、乡镇或社区" type="text"/>
+</div>
+<!-- Detail Address -->
+<div class="p-4 border-b border-gray-50 flex flex-col">
+<div class="flex items-start">
+<label class="w-20 text-sm mt-1">详细地址 <span class="text-red-500">*</span></label>
+<textarea class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300 min-h-[60px] resize-none" placeholder="请输入详细地址，例如：XX路XX号XX小区XX栋XX室"></textarea>
+</div>
+<div class="text-right text-[10px] text-gray-300 mt-1">0/200</div>
+</div>
+<!-- Postcode -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<label class="w-20 text-sm">邮政编码</label>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填，如 510000" type="text"/>
+</div>
+<!-- Door Number -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<label class="w-32 text-sm">门牌号/房号</label>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填，如 201室" type="text"/>
+</div>
+<!-- Clearance Code -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<div class="w-32 flex items-center">
+<span class="text-sm">通关代码</span>
+<svg class="h-3 w-3 text-gray-400 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填（部分国家/地区需要）" type="text"/>
+</div>
+<!-- ID Card -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<div class="w-32 flex items-center">
+<span class="text-sm">身份证号</span>
+<svg class="h-3 w-3 text-gray-400 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填（部分国家/地区需要）" type="text"/>
+</div>
+<!-- Email -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<label class="w-32 text-sm">邮箱</label>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填" type="email"/>
+</div>
+<!-- User Mark -->
+<div class="p-4 border-b border-gray-50 flex items-center">
+<div class="w-32 flex items-center">
+<span class="text-sm">唛头 (usermark)</span>
+<svg class="h-3 w-3 text-gray-400 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填，如：ABC123" type="text"/>
+</div>
+<!-- Remark -->
+<div class="p-4 border-b border-gray-50 flex flex-col">
+<div class="flex items-center">
+<label class="w-32 text-sm">备注</label>
+<input class="flex-1 border-none focus:ring-0 text-sm py-1 placeholder-gray-300" placeholder="选填，如：请下午送达" type="text"/>
+</div>
+<div class="text-right text-[10px] text-gray-300 mt-1">0/100</div>
+</div>
+</section>
+<!-- END: AddressForm -->
+<!-- BEGIN: DefaultSetting -->
+<section class="mt-4 bg-white rounded-xl p-4 shadow-sm flex items-center justify-between" data-purpose="default-address-toggle">
+<div>
+<h4 class="text-sm font-medium">设为默认地址</h4>
+<p class="text-xs text-gray-400 mt-0.5">保存后将自动设为默认地址</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only ios-switch" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 rounded-full transition duration-200 ease-in-out">
+<div class="absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full shadow transition-transform duration-200 ease-in-out"></div>
+</div>
+</label>
+</section>
+<!-- END: DefaultSetting -->
+</main>
+<!-- END: ScrollContent -->
+<!-- BEGIN: BottomActionBar -->
+<footer class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-4 pb-8 flex gap-3">
+<button class="flex-1 py-3 border border-blue-500 text-blue-500 rounded-lg text-sm font-medium" data-purpose="cancel-btn">
+      取消
+    </button>
+<button class="flex-[2] py-3 bg-blue-600 text-white rounded-lg text-sm font-medium shadow-md shadow-blue-200" data-purpose="save-btn">
+      保存地址
+    </button>
+</footer>
+<!-- END: BottomActionBar -->
+</body></html>

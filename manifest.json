@@ -1,9 +1,9 @@
 {
-    "name" : "XSJY",
-    "appid" : "__UNI__7BFA25C",
+    "name" : "泰华集运",
+    "appid" : "__UNI__F1AE490",
     "description" : "",
-    "versionName" : "V2.2.38",
-    "versionCode" : 238,
+    "versionName" : "V6.28",
+    "versionCode" : 281,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,
@@ -48,8 +48,9 @@
                 "oauth" : {
                     "weixin" : {
                         "appid" : "wx237535b06f4bd616",
-                        "UniversalLinks" : ""
-                    }
+                        "UniversalLinks" : "https://zhuanyun.sllowly.cn/app"
+                    },
+                    "apple" : {}
                 },
                 "payment" : {},
                 "maps" : {}
@@ -90,18 +91,26 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wxf85ea928352c0ca7",
+        "appid" : "wx10433a122bdda3df",
         "setting" : {
             "urlCheck" : true,
             "minified" : true,
             "postcss" : true,
             "es6" : true
         },
+        "requiredPrivateInfos" : [
+            "chooseLocation",
+            "getLocation"
+        ],
         "optimization" : {
             "subPackages" : true
         },
         "usingComponents" : true,
-        "permission" : {},
+        "permission" : {
+            "scope.userLocation" : {
+                "desc" : "用于地图选点、当前位置定位和地址自动回填"
+            }
+        },
         "plugins" : {},
         "unipush" : {
             "enable" : false
@@ -139,4 +148,3 @@
 // "devServer" : {
 //     "port" : 8020
 // }
-
