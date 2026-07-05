@@ -6,7 +6,7 @@
 					<view class="address-nav__back" @tap="jumpzuo">
 						<image :src="imgUrl + '/dzx_img33.png'" mode="widthFix"></image>
 					</view>
-					<view class="address-nav__title">地址管理</view>
+					<view class="address-nav__title">{{ $t('common.地址管理') }}</view>
 					<view class="address-nav__spacer"></view>
 				</view>
 			</view>
@@ -16,7 +16,7 @@
 		<view class="address-body" :style="'padding-top:' + (navH + 58) + 'px;'">
 			<view class="address-hero">
 				<view class="address-hero__title">{{ $t('common.地址管理') }}</view>
-				<view class="address-hero__desc">管理收件地址，方便打包发货</view>
+				<view class="address-hero__desc">{{ $t('common.管理收件地址，方便打包发货') }}</view>
 			</view>
 
 			<view class="address-tabs">
@@ -32,7 +32,7 @@
 
 			<view class="address-notice">
 				<text class="address-notice__icon">!</text>
-				<text class="address-notice__text">地址信息仅用于物流运输，请放心填写。</text>
+				<text class="address-notice__text">{{ $t('common.地址信息仅用于物流运输，请放心填写。') }}</text>
 			</view>
 
 			<view v-if="arrlist.length" class="address-list">
@@ -49,12 +49,12 @@
 							<view class="address-card__identity">
 								<view class="address-card__name-row">
 									<text class="address-card__name">{{ item.name || '--' }}</text>
-									<view v-if="address_id == item.address_id" class="address-card__badge">默认</view>
+									<view v-if="address_id == item.address_id" class="address-card__badge">{{ $t('common.默认') }}</view>
 								</view>
 								<view class="address-card__phone">{{ formatPhoneLine(item) }}</view>
 							</view>
 						</view>
-						<view class="address-card__edit" @tap.stop.prevent="bianji" :data-id="item.address_id">编辑</view>
+						<view class="address-card__edit" @tap.stop.prevent="bianji" :data-id="item.address_id">{{ $t('common.编辑') }}</view>
 					</view>
 
 					<view class="address-card__location">
@@ -73,8 +73,8 @@
 					</view>
 
 					<view class="address-card__actions">
-						<view class="address-action" @tap.stop.prevent="bianji" :data-id="item.address_id">编辑</view>
-						<view class="address-action address-action--danger" @tap.stop.prevent="shanchu" :data-id="item.address_id">删除</view>
+						<view class="address-action" @tap.stop.prevent="bianji" :data-id="item.address_id">{{ $t('common.编辑') }}</view>
+						<view class="address-action address-action--danger" @tap.stop.prevent="shanchu" :data-id="item.address_id">{{ $t('common.删除') }}</view>
 						<view
 							v-if="address_id != item.address_id"
 							class="address-action address-action--primary"
@@ -83,16 +83,16 @@
 						>
 							{{ $t('common.设为默认') }}
 						</view>
-						<view v-else class="address-action address-action--success">默认地址</view>
+						<view v-else class="address-action address-action--success">{{ $t('common.默认地址') }}</view>
 					</view>
 				</view>
 			</view>
 
 			<view v-else class="address-empty">
 				<image class="address-empty__image" :src="imgUrl + '/dzx_img80.png'" mode="aspectFit"></image>
-				<view class="address-empty__title">还没有保存地址</view>
-				<view class="address-empty__desc">添加常用收件地址，打包发货时可以直接选择。</view>
-				<view class="address-empty__button" @tap="goadddizhi">添加第一个地址</view>
+				<view class="address-empty__title">{{ $t('common.还没有保存地址') }}</view>
+				<view class="address-empty__desc">{{ $t('common.添加常用收件地址，打包发货时可以直接选择。') }}</view>
+				<view class="address-empty__button" @tap="goadddizhi">{{ $t('common.添加第一个地址') }}</view>
 			</view>
 		</view>
 
@@ -147,16 +147,16 @@ export default {
 		getMetaList(item) {
 			const metas = [];
 			if (item.usermark) {
-				metas.push({ label: '唛头', value: item.usermark });
+				metas.push({ label: this.$t('common.唛头'), value: item.usermark });
 			}
 			if (item.identitycard) {
-				metas.push({ label: '身份证', value: item.identitycard });
+				metas.push({ label: this.$t('common.身份证'), value: item.identitycard });
 			}
 			if (item.clearancecode) {
-				metas.push({ label: '通关代码', value: item.clearancecode });
+				metas.push({ label: this.$t('common.通关代码'), value: item.clearancecode });
 			}
 			if (item.code) {
-				metas.push({ label: '邮编', value: item.code });
+				metas.push({ label: this.$t('common.邮编'), value: item.code });
 			}
 			return metas;
 		},

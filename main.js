@@ -8,6 +8,18 @@ import Mixin from "./polyfill/mixins";
 import aggregatePay from "@/mixins/aggregatePay";
 
 import messages, { langEnum } from "./common/lang/index";
+import { normalizeLangData } from "./common/lang/normalize";
+
+function isValidLangData(data) {
+  return !!(
+    data &&
+    typeof data === "object" &&
+    !Array.isArray(data) &&
+    Object.keys(data).length > 0 &&
+    data.common &&
+    typeof data.common === "object"
+  );
+}
 
 let i18nConfig = {
   // locale:localStorage.getItem('getLangSetting') ||  "zhHans",
@@ -15,13 +27,17 @@ let i18nConfig = {
   messages,
 };
 let type = uni.getStorageSync("lang")
+const langData = normalizeLangData(uni.getStorageSync("langData"), type);
 console.log(type,'typetype')
-if(type != ''){
+if(type != '' && isValidLangData(langData)){
 	i18nConfig.locale = type
-	i18nConfig.messages={
-		[type]:uni.getStorageSync('langData')
+	i18nConfig.messages = {
+		...messages,
+		[type]: langData
 	}
-  }
+} else if (type && messages[type]) {
+	i18nConfig.locale = type
+}
 
 // #ifndef VUE3
 import Vue from "vue";

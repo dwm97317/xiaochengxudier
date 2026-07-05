@@ -8,7 +8,7 @@
 					</view>
 					<view class="address-form-nav__center">
 						<view class="address-form-nav__title">{{ type == 0 ? $t('common.添加地址') : $t('common.修改地址') }}</view>
-						<view class="address-form-nav__desc">请准确填写地址，便于仓库顺利收货</view>
+						<view class="address-form-nav__desc">{{ $t('common.请准确填写地址，便于仓库顺利收货') }}</view>
 					</view>
 					<view class="address-form-nav__spacer"></view>
 				</view>
@@ -18,7 +18,7 @@
 
 		<view class="address-form-body" :style="'padding-top:' + (navH + 60) + 'px;'">
 			<view class="address-form-card">
-				<view class="address-form-card__title">地址类型</view>
+				<view class="address-form-card__title">{{ $t('common.地址类型') }}</view>
 				<view class="address-type-tabs">
 					<view class="address-type-tab address-type-tab--active">
 						<text class="address-type-tab__icon">S</text>
@@ -34,23 +34,23 @@
 			<view class="address-form-card address-form-card--quick">
 				<view class="address-quick">
 					<view class="address-quick__main">
-						<view class="address-quick__title">地址解析</view>
+						<view class="address-quick__title">{{ $t('common.地址解析') }}</view>
 						<input
 							class="address-quick__input"
 							type="text"
 							:value="aiRawText"
-							placeholder="请输入或粘贴完整地址文本"
+							:placeholder="$t('common.请输入或粘贴完整地址文本')"
 							@input="aiRawTextFun"
 						/>
 						<view class="address-quick__actions">
-							<view class="address-quick__button" @tap="readClipboardText">读取剪贴板</view>
-							<view class="address-quick__button address-quick__button--primary" @tap="parseAiAddress">智能解析</view>
+							<view class="address-quick__button" @tap="readClipboardText">{{ $t('common.读取剪贴板') }}</view>
+							<view class="address-quick__button address-quick__button--primary" @tap="parseAiAddress">{{ $t('common.智能解析') }}</view>
 						</view>
 					</view>
 					<view class="address-quick__divider"></view>
 					<view class="address-quick__side" @tap="pickLocationAddress">
 						<view class="address-quick__loc-icon"></view>
-						<view class="address-quick__loc-text">当前定位</view>
+						<view class="address-quick__loc-text">{{ $t('common.当前定位') }}</view>
 					</view>
 				</view>
 			</view>
@@ -58,7 +58,7 @@
 			<view class="address-form-card address-form-fields">
 				<view class="address-form-section">
 					<view class="address-form-row address-form-row--stack" @tap="guojiatz">
-						<view class="address-form-label">国家/地区</view>
+						<view class="address-form-label">{{ $t('common.国家/地区') }}</view>
 						<view class="address-picker">
 							<view class="address-picker__value">{{ guojianame }}</view>
 							<image class="address-picker__arrow" :src="imgUrl + '/dzx_img25.png'"></image>
@@ -66,44 +66,44 @@
 					</view>
 
 					<view class="address-form-row">
-						<view class="address-form-label">联系人 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.联系人') }} <text class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请填写收件人')" :value="username" @input="usernameFun" />
 					</view>
 
 					<view v-if="address_setting.is_tel_code == 1" class="address-form-row">
-						<view class="address-form-label">电话区号 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.电话区号') }} <text class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入电话区号')" :value="telcode" @input="telcodeFun" />
 					</view>
 
 					<view class="address-form-row">
-						<view class="address-form-label">手机号 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.手机号') }} <text class="address-required">*</text></view>
 						<input class="address-form-input" type="number" :placeholder="$t('common.请填写联系电话')" :value="userphones" @input="userphonesFun" />
 					</view>
 				</view>
 
 				<view class="address-form-section">
 					<view v-if="address_setting.is_province == 1" class="address-form-row">
-						<view class="address-form-label">州/省 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.州/省') }} <text class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请填写州/省')" :value="usersheng" @input="usershengFun" />
 					</view>
 
 					<view v-if="address_setting.is_city == 1" class="address-form-row">
-						<view class="address-form-label">城市 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.城市') }} <text class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入城市')" :value="userchengshi" @input="userchengshiFun" />
 					</view>
 
 					<view v-if="address_setting.is_region == 1" class="address-form-row">
-						<view class="address-form-label">地区 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.区') }} <text class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入区')" :value="district" @input="districtFun" />
 					</view>
 
 					<view v-if="address_setting.is_street == 1" class="address-form-row">
-						<view class="address-form-label">街道/乡镇 <text v-if="isRequired('is_street')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.街道/乡镇') }} <text v-if="isRequired('is_street')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入街道')" :value="userstree" @input="userstreeFun" />
 					</view>
 
 					<view v-if="address_setting.is_detail == 1" class="address-form-row address-form-row--textarea">
-						<view class="address-form-label">详细地址 <text class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.详细地址') }} <text class="address-required">*</text></view>
 						<view class="address-form-textarea-wrap">
 							<textarea
 								class="address-form-textarea"
@@ -117,45 +117,45 @@
 					</view>
 
 					<view v-if="address_setting.is_door == 1" class="address-form-row">
-						<view class="address-form-label">门牌号/房号 <text v-if="isRequired('is_door')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.门牌号/房号') }} <text v-if="isRequired('is_door')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入门牌号')" :value="userdoor" @input="userdoorFun" />
 					</view>
 				</view>
 
 				<view class="address-form-section">
 					<view v-if="address_setting.is_clearancecode == 1" class="address-form-row">
-						<view class="address-form-label">通关代码 <text v-if="isRequired('is_clearancecode')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.通关代码') }} <text v-if="isRequired('is_clearancecode')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请填写个人通关代码')" :value="clearancecode" @input="clearancecodeFun" />
 					</view>
 
 					<view v-if="address_setting.is_identitycard == 1" class="address-form-row">
-						<view class="address-form-label">身份证号 <text v-if="isRequired('is_identitycard')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.身份证号') }} <text v-if="isRequired('is_identitycard')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请填写身份证号')" :value="identitycard" @input="identitycardFun" />
 					</view>
 
 					<view v-if="address_setting.is_code == 1" class="address-form-row">
-						<view class="address-form-label">邮政编码 <text v-if="isRequired('is_code')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.邮政编码') }} <text v-if="isRequired('is_code')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入邮编')" :value="usercode" @input="usercodeFun" />
 					</view>
 
 					<view v-if="address_setting.is_email == 1" class="address-form-row">
-						<view class="address-form-label">邮箱 <text v-if="isRequired('is_email')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.邮箱') }} <text v-if="isRequired('is_email')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入您的邮箱')" :value="useremils" @input="useremilsFun" />
 					</view>
 
 					<view v-if="address_setting.is_usermark == 1" class="address-form-row">
-						<view class="address-form-label">唛头 <text v-if="isRequired('is_usermark')" class="address-required">*</text></view>
+						<view class="address-form-label">{{ $t('common.唛头') }} <text v-if="isRequired('is_usermark')" class="address-required">*</text></view>
 						<input class="address-form-input" type="text" :placeholder="$t('common.请输入唛头')" :value="usermark" @input="usermarkFun" />
 					</view>
 
 					<view v-if="address_setting.is_remark == 1" class="address-form-row address-form-row--textarea">
-						<view class="address-form-label">备注</view>
+						<view class="address-form-label">{{ $t('common.备注') }}</view>
 						<view class="address-form-textarea-wrap">
 							<textarea
 								class="address-form-textarea address-form-textarea--small"
 								:value="remarkText"
 								@input="remarkFun"
-								:placeholder="address_setting.remark || '请输入备注'"
+								:placeholder="address_setting.remark || $t('common.请输入备注')"
 								maxlength="100"
 							></textarea>
 							<view class="address-form-counter">{{ remarkText.length }}/100</view>
@@ -168,7 +168,7 @@
 		<view class="address-form-footer">
 			<view class="address-form-footer__ghost"></view>
 			<view class="address-form-footer__actions">
-				<view class="address-form-footer__button address-form-footer__button--secondary" @tap="jumpzuo">取消</view>
+				<view class="address-form-footer__button address-form-footer__button--secondary" @tap="jumpzuo">{{ $t('common.取消') }}</view>
 				<view class="address-form-footer__button address-form-footer__button--primary" @tap="baocun" :data-id="type == 0 ? 0 : 1">
 					{{ type == 0 ? $t('common.保存地址') : $t('common.修改地址') }}
 				</view>
@@ -190,7 +190,7 @@ export default {
 			imgUrl: app.globalData.imgUrl,
 			address_setting: uni.getStorageSync('address_setting'),
 			guojiaid: '',
-			guojianame: this.$t('请选择国家'),
+			guojianame: this.$t('common.请选择国家'),
 			username: '',
 			userphone: '',
 			telcode: '',
@@ -312,19 +312,19 @@ export default {
 					this.aiRawText = res.data || '';
 					if (!this.aiRawText) {
 						uni.showToast({
-							title: '剪贴板暂无内容',
+							title: this.$t('common.剪贴板暂无内容'),
 							icon: 'none'
 						});
 						return;
 					}
 					uni.showToast({
-						title: '已读取剪贴板',
+						title: this.$t('common.已读取剪贴板'),
 						icon: 'success'
 					});
 				},
 				fail: () => {
 					uni.showToast({
-						title: '读取剪贴板失败',
+						title: this.$t('common.读取剪贴板失败'),
 						icon: 'none'
 					});
 				}
@@ -384,7 +384,7 @@ export default {
 		parseAiAddress() {
 			if (!this.aiRawText || this.aiRawText.trim() == '') {
 				uni.showToast({
-					title: '请输入或粘贴地址文本',
+					title: this.$t('common.请输入或粘贴地址文本'),
 					icon: 'none'
 				});
 				return;
@@ -397,12 +397,12 @@ export default {
 				if (res.data.code == 1) {
 					this.fillAddressFields(res.data.data || {});
 					uni.showToast({
-						title: '识别并填入成功',
+						title: this.$t('common.识别并填入成功'),
 						icon: 'success'
 					});
 				} else {
 					uni.showToast({
-						title: res.data.msg || '地址解析失败',
+						title: res.data.msg || this.$t('common.地址解析失败'),
 						icon: 'none'
 					});
 				}
@@ -422,12 +422,12 @@ export default {
 						this.useraddress = fallbackName;
 					}
 					uni.showToast({
-						title: '定位地址已回填',
+						title: this.$t('common.定位地址已回填'),
 						icon: 'success'
 					});
 				} else {
 					uni.showToast({
-						title: res.data.msg || '定位解析失败',
+						title: res.data.msg || this.$t('common.定位解析失败'),
 						icon: 'none'
 					});
 				}
@@ -441,7 +441,7 @@ export default {
 				},
 				fail: () => {
 					uni.showToast({
-						title: '未选择位置',
+						title: this.$t('common.未选择位置'),
 						icon: 'none'
 					});
 				}
@@ -450,13 +450,13 @@ export default {
 			// #ifdef H5
 			if (typeof navigator === 'undefined' || !navigator.geolocation) {
 				uni.showToast({
-					title: '当前环境不支持定位',
+					title: this.$t('common.当前环境不支持定位'),
 					icon: 'none'
 				});
 				return;
 			}
 			uni.showLoading({
-				title: '定位中...'
+				title: this.$t('common.定位中...')
 			});
 			navigator.geolocation.getCurrentPosition(
 				(position) => {
@@ -467,7 +467,7 @@ export default {
 				() => {
 					uni.hideLoading();
 					uni.showToast({
-						title: '定位失败，请检查定位权限',
+						title: this.$t('common.定位失败，请检查定位权限'),
 						icon: 'none'
 					});
 				},
@@ -498,86 +498,86 @@ export default {
 			});
 		},
 		validateBase(data) {
-			if (this.guojianame == '请选择国家' || this.guojianame == '') {
+			if (this.guojianame == this.$t('common.请选择国家') || this.guojianame == '') {
 				uni.showToast({
-					title: this.$t('请选择国家'),
+					title: this.$t('common.请选择国家'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_province == 1 && (!this.usersheng || this.usersheng.trim() == '')) {
 				uni.showToast({
-					title: this.$t('省/州必填'),
+					title: this.$t('common.省/州必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_city == 1 && (!this.userchengshi || this.userchengshi.trim() == '')) {
 				uni.showToast({
-					title: this.$t('城市必填'),
+					title: this.$t('common.城市必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_region == 1 && (!this.district || this.district.trim() == '')) {
 				uni.showToast({
-					title: this.$t('区必填'),
+					title: this.$t('common.区必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (!data.phone || String(data.phone).trim() == '') {
 				uni.showToast({
-					title: this.$t('手机号必填'),
+					title: this.$t('common.手机号必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (!data.name || String(data.name).trim() == '') {
 				uni.showToast({
-					title: this.$t('收件人必填'),
+					title: this.$t('common.收件人必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_clearancecode == 1 && (!data.clearancecode || String(data.clearancecode).trim() == '')) {
 				uni.showToast({
-					title: this.$t('通关代码必填'),
+					title: this.$t('common.通关代码必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_street == 1 && (!data.userstree || String(data.userstree).trim() == '')) {
 				uni.showToast({
-					title: this.$t('街道必填'),
+					title: this.$t('common.街道必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_door == 1 && (!data.door || String(data.door).trim() == '')) {
 				uni.showToast({
-					title: this.$t('门牌号必填'),
+					title: this.$t('common.门牌号必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_code == 1 && (!data.code || String(data.code).trim() == '')) {
 				uni.showToast({
-					title: this.$t('邮编必填'),
+					title: this.$t('common.邮编必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_email == 1 && (!data.email || String(data.email).trim() == '')) {
 				uni.showToast({
-					title: this.$t('邮箱必填'),
+					title: this.$t('common.邮箱必填'),
 					icon: 'none'
 				});
 				return false;
 			}
 			if (this.address_setting.is_usermark == 1 && (!data.usermark || String(data.usermark).trim() == '')) {
 				uni.showToast({
-					title: this.$t('唛头必填'),
+					title: this.$t('common.唛头必填'),
 					icon: 'none'
 				});
 				return false;
